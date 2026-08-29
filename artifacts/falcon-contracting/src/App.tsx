@@ -7,6 +7,10 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import falconLogo from '@assets/Falcon_Contracting_Logo_1787963078644.webp';
+import falconKitchen from '@assets/falcon2_1787964570371.webp';
+import falconLivingRoom from '@assets/Falcon3_1787964656305.webp';
+import falconDeck from '@assets/falcon4_1787964676730.webp';
+import falconExterior from '@assets/falcon6_1787964708171.webp';
 
 const queryClient = new QueryClient();
 const phone = '587-435-7321';
@@ -40,7 +44,7 @@ const pageMeta: Record<string, { title: string; description: string }> = {
   '/services/framing': { title: 'Framing Contractor Calgary | Falcon Contracting', description: 'Straight, dependable framing for residential construction in Calgary.' },
   '/services/roofing': { title: 'Roofing Contractor Calgary | Falcon Contracting', description: 'Dependable residential roofing work from Falcon Contracting Inc.' },
   '/blog': { title: 'The Falcon Field Notes | Calgary Building Advice', description: 'Practical notes on basements, suites, renovations and residential construction in Calgary.' },
-  '/gallery': { title: 'Project Gallery | Falcon Contracting Calgary', description: 'Explore the work Falcon Contracting is building for Calgary homeowners. Project photography coming soon.' },
+  '/gallery': { title: 'Project Gallery | Falcon Contracting Calgary', description: 'Explore interior and exterior residential construction work from Falcon Contracting in Calgary.' },
   '/contact': { title: 'Request a Quote | Falcon Contracting Inc.', description: 'Tell Falcon Contracting about your Calgary residential construction project.' },
 };
 
@@ -271,19 +275,19 @@ function BlogCard({ post, featured = false }: { post: typeof posts[number]; feat
   return <Link href={`/blog/${post.slug}`} className={`group block border border-[hsl(var(--border))] transition-all hover:-translate-y-1 hover:border-[hsl(var(--primary))] ${featured ? 'min-h-[420px] bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]' : ''}`} data-testid={`link-blog-${post.slug}`}><div className={`relative ${featured ? 'min-h-[190px]' : 'min-h-[110px]'} overflow-hidden ${featured ? 'bg-[hsl(var(--secondary))]' : 'bg-[hsl(var(--muted)/.55)]'}`}><div className="absolute inset-0 soft-grid opacity-20" /><span className={`absolute bottom-5 left-5 font-mono-brand text-[10px] uppercase tracking-[.14em] ${featured ? 'text-[hsl(var(--primary))]' : 'text-[hsl(var(--muted-foreground))]'}`}>{post.category}</span><ArrowUpRight className={`absolute right-5 top-5 ${featured ? 'text-[hsl(var(--primary))]' : 'text-[hsl(var(--muted-foreground))]'} transition-transform group-hover:translate-x-1 group-hover:-translate-y-1`} size={18} /></div><div className="p-6 md:p-7"><p className={`text-xs ${featured ? 'text-[hsl(var(--secondary-foreground)/.55)]' : 'text-[hsl(var(--muted-foreground))]'}`}>{post.date} · {post.read}</p><h2 className={`mt-4 font-display text-2xl leading-tight tracking-[-.03em] ${featured ? 'md:text-4xl' : ''}`}>{post.title}</h2><p className={`mt-4 text-sm leading-6 ${featured ? 'text-[hsl(var(--secondary-foreground)/.66)]' : 'text-[hsl(var(--muted-foreground))]'}`}>{post.excerpt}</p><span className={`mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] ${featured ? 'text-[hsl(var(--primary))]' : ''}`}>Read note <ArrowRight size={14} /></span></div></Link>;
 }
 
-const gallerySlots = [
+const galleryItems = [
+  { image: falconKitchen, label: 'Interior · Kitchen renovation', title: 'A kitchen made for the everyday.', alt: 'Bright kitchen renovation with white cabinets, quartz counters and stainless steel appliances.' },
+  { image: falconLivingRoom, label: 'Interior · Main living space', title: 'Room to gather, room to live.', alt: 'Open-concept living and dining room with a fireplace, seating and warm wood floors.' },
+  { image: falconDeck, label: 'Exterior · Deck and backyard', title: 'Outdoor space with a little more purpose.', alt: 'Wood deck with white railings leading into a fenced Calgary backyard.' },
+  { image: falconExterior, label: 'Exterior · Front entry', title: 'The first impression starts outside.', alt: 'Finished residential front entry with landscaping, stone, siding and a wood garage door.' },
   { label: 'Basement development', title: 'Rooms with a reason to exist.' },
   { label: 'Secondary suites', title: 'Space for what comes next.' },
-  { label: 'Home renovations', title: 'A better version of home.' },
-  { label: 'Kitchens & bathrooms', title: 'The rooms that carry the day.' },
-  { label: 'Garages & exteriors', title: 'Useful space, thoughtfully finished.' },
-  { label: 'The work in progress', title: 'Good work takes shape one detail at a time.' },
 ];
 
 function Gallery() {
   return <div className="grain"><Seo title={pageMeta['/gallery'].title} description={pageMeta['/gallery'].description} /><Header /><main>
     <section className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]"><div className="container-wide grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_.8fr] lg:items-end"><div><p className="eyebrow text-[hsl(var(--primary))]">The Falcon gallery</p><h1 className="mt-7 max-w-4xl font-display text-6xl font-semibold leading-[.9] tracking-[-.06em] md:text-8xl">Built to be<br /><span className="text-[hsl(var(--primary))]">lived in.</span></h1></div><p className="max-w-md text-lg leading-8 text-[hsl(var(--secondary-foreground)/.66)]">A growing look at the spaces, details and construction conversations behind Falcon Contracting’s work in Calgary.</p></div></section>
-    <section className="container-wide py-20 md:py-28"><div className="mb-12 grid gap-6 md:grid-cols-[.8fr_1.2fr] md:items-end"><div><p className="eyebrow mb-5">Project photography</p><h2 className="font-display text-4xl leading-tight tracking-[-.04em] md:text-5xl">A place for the work to speak.</h2></div><p className="max-w-xl text-base leading-7 text-[hsl(var(--muted-foreground))]">Project photos will be added here as the gallery grows. Each frame will show the choices, craft and finished spaces that make a residential project feel considered.</p></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{gallerySlots.map((slot, index) => <div key={slot.label} className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}><PhotoReady label={slot.label} className={index === 0 ? 'min-h-[360px]' : 'min-h-[280px]'} /><div className="border-x border-b border-[hsl(var(--border))] px-4 py-4"><p className="font-display text-xl">{slot.title}</p><p className="mt-1 text-xs uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">Photography coming soon</p></div></div>)}</div></section>
+     <section className="container-wide py-20 md:py-28"><div className="mb-12 grid gap-6 md:grid-cols-[.8fr_1.2fr] md:items-end"><div><p className="eyebrow mb-5">Project photography</p><h2 className="font-display text-4xl leading-tight tracking-[-.04em] md:text-5xl">A place for the work to speak.</h2></div><p className="max-w-xl text-base leading-7 text-[hsl(var(--muted-foreground))]">A growing look at interior renovations, outdoor improvements and the details that make a residential project feel considered.</p></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{galleryItems.map((item, index) => <div key={item.label} className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}>{item.image ? <div className={`group relative overflow-hidden bg-[hsl(var(--secondary))] ${index === 0 ? 'min-h-[360px]' : 'min-h-[280px]'}`}><img src={item.image} alt={item.alt} loading={index === 0 ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /><div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/5" /><p className="absolute bottom-5 left-5 font-mono-brand text-[10px] uppercase tracking-[.14em] text-white/80">{item.label}</p><ArrowUpRight size={18} className="absolute right-5 top-5 text-white/80 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></div> : <PhotoReady label={item.label} className={index === 0 ? 'min-h-[360px]' : 'min-h-[280px]'} />}<div className="border-x border-b border-[hsl(var(--border))] px-4 py-4"><p className="font-display text-xl">{item.title}</p><p className="mt-1 text-xs uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{item.image ? item.label : 'Photography coming soon'}</p></div></div>)}</div></section>
     <CtaBand />
   </main><Footer /></div>;
 }
