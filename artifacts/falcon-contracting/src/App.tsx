@@ -28,28 +28,43 @@ const services = [
 ];
 
 const posts = [
-  { slug: 'what-to-know-before-finishing-your-calgary-basement', category: 'Basement development', title: 'What to know before finishing your Calgary basement', excerpt: 'A practical starting point for turning unfinished square footage into a useful part of home.', date: 'May 22, 2024', read: '5 min read' },
-  { slug: 'secondary-suite-planning-in-calgary', category: 'Secondary suites', title: 'Planning a secondary suite in Calgary: the early questions', excerpt: 'Before drawings and demolition, a few decisions shape the whole project.', date: 'April 18, 2024', read: '6 min read' },
-  { slug: 'a-better-way-to-plan-a-home-renovation', category: 'Renovation', title: 'A better way to plan a home renovation', excerpt: 'How a clear scope and a steady conversation can make a renovation feel less overwhelming.', date: 'March 12, 2024', read: '4 min read' },
+  { slug: 'what-to-know-before-finishing-your-calgary-basement', category: 'Basement development', title: 'What to know before finishing your Calgary basement', excerpt: 'A practical starting point for turning unfinished square footage into a useful part of home.', date: 'May 22, 2024', datePublished: '2024-05-22', read: '5 min read' },
+  { slug: 'secondary-suite-planning-in-calgary', category: 'Secondary suites', title: 'Planning a secondary suite in Calgary: the early questions', excerpt: 'Before drawings and demolition, a few decisions shape the whole project.', date: 'April 18, 2024', datePublished: '2024-04-18', read: '6 min read' },
+  { slug: 'a-better-way-to-plan-a-home-renovation', category: 'Renovation', title: 'A better way to plan a home renovation', excerpt: 'How a clear scope and a steady conversation can make a renovation feel less overwhelming.', date: 'March 12, 2024', datePublished: '2024-03-12', read: '4 min read' },
 ];
 
 const pageMeta: Record<string, { title: string; description: string }> = {
-  '/': { title: 'Falcon Contracting Inc. | Calgary General Contractor', description: 'Falcon Contracting Inc. builds dependable basements, secondary suites, renovations, kitchens, bathrooms and more for Calgary homeowners.' },
-  '/services/basement-development': { title: 'Basement Development in Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting Inc.' },
-  '/services/secondary-suites': { title: 'Secondary Suites in Calgary | Falcon Contracting', description: 'Thoughtful secondary suite construction for Calgary homes, handled by Falcon Contracting Inc.' },
-  '/services/home-renovations': { title: 'Home Renovations in Calgary | Falcon Contracting', description: 'Careful, capable home renovation work for Calgary homeowners from Falcon Contracting Inc.' },
-  '/services/kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', description: 'Resolve the hard-working rooms in your home with Falcon Contracting Inc.' },
-  '/services/garages': { title: 'Garage Construction in Calgary | Falcon Contracting', description: 'Durable garage construction and additions for Calgary properties.' },
-  '/services/landscaping': { title: 'Landscaping Construction Calgary | Falcon Contracting', description: 'Complete your property with considered landscaping construction in Calgary.' },
-  '/services/framing': { title: 'Framing Contractor Calgary | Falcon Contracting', description: 'Straight, dependable framing for residential construction in Calgary.' },
-  '/services/roofing': { title: 'Roofing Contractor Calgary | Falcon Contracting', description: 'Dependable residential roofing work from Falcon Contracting Inc.' },
-  '/blog': { title: 'The Falcon Field Notes | Calgary Building Advice', description: 'Practical notes on basements, suites, renovations and residential construction in Calgary.' },
-  '/gallery': { title: 'Project Gallery | Falcon Contracting Calgary', description: 'Explore interior and exterior residential construction work from Falcon Contracting in Calgary.' },
-  '/contact': { title: 'Request a Quote | Falcon Contracting Inc.', description: 'Tell Falcon Contracting about your Calgary residential construction project.' },
+  '/': { title: 'Calgary General Contractor | Falcon Contracting Inc.', description: 'Falcon Contracting builds basements, secondary suites, renovations, kitchens, bathrooms and more for Calgary homeowners and surrounding communities.' },
+  '/services/basement-development': { title: 'Basement Development Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.' },
+  '/services/secondary-suites': { title: 'Secondary Suites Calgary | Falcon Contracting', description: 'Build a thoughtful secondary suite in Calgary with practical layouts, durable finishes and a clear residential construction process.' },
+  '/services/home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting', description: 'Improve the way your Calgary home works with careful renovation planning, direct communication and dependable residential construction.' },
+  '/services/kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary', description: 'Create more functional Calgary kitchens and bathrooms with considered layouts, durable materials and careful renovation workmanship.' },
+  '/services/garages': { title: 'Garage Construction Calgary | Falcon Contracting', description: 'Add useful, durable garage space to your Calgary property with a construction approach shaped around storage, access and everyday use.' },
+  '/services/landscaping': { title: 'Landscaping Construction Calgary | Falcon', description: 'Complete your Calgary property with practical landscaping construction, outdoor spaces, hard-working surfaces and details built for local seasons.' },
+  '/services/framing': { title: 'Framing Contractor Calgary | Falcon Contracting', description: 'Start your residential construction project with accurate, dependable framing for basements, suites, renovations and additions in Calgary.' },
+  '/services/roofing': { title: 'Roofing Contractor Calgary | Falcon Contracting', description: 'Protect your Calgary home with dependable residential roofing work, clear scope and careful installation from Falcon Contracting.' },
+  '/blog': { title: 'Calgary Building Advice | Falcon Field Notes', description: 'Read practical Calgary building advice about basements, secondary suites, renovations and the residential construction decisions before work begins.' },
+  '/gallery': { title: 'Residential Project Gallery Calgary | Falcon', description: 'Explore interior renovations, outdoor improvements and residential construction details from Falcon Contracting projects in Calgary.' },
+  '/contact': { title: 'Contact a Calgary General Contractor | Falcon', description: 'Tell Falcon Contracting about your Calgary residential construction project and get a clear next step for your basement, suite or renovation.' },
 };
 
-function Seo({ title, description, article = false }: { title: string; description: string; article?: boolean }) {
+type SeoProps = {
+  title: string;
+  description: string;
+  schemaType?: 'website' | 'service' | 'article';
+  serviceName?: string;
+  articleDate?: string;
+  articleCategory?: string;
+};
+
+function Seo({ title, description, schemaType = 'website', serviceName, articleDate, articleCategory }: SeoProps) {
+  const [location] = useLocation();
   useEffect(() => {
+    const configuredOrigin = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim();
+    const siteOrigin = (configuredOrigin || window.location.origin).replace(/\/+$/, '');
+    const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+    const pageUrl = `${siteOrigin}${pathname}`;
+    const imageUrl = `${siteOrigin}/og-image.svg`;
     document.title = title;
     const setMeta = (name: string, content: string, property = false) => {
       const selector = property ? `meta[property="${name}"]` : `meta[name="${name}"]`;
@@ -58,20 +73,57 @@ function Seo({ title, description, article = false }: { title: string; descripti
       tag.content = content;
     };
     setMeta('description', description);
+    setMeta('robots', 'index, follow, max-image-preview:large');
     setMeta('og:title', title, true);
     setMeta('og:description', description, true);
-    setMeta('og:type', article ? 'article' : 'website', true);
+    setMeta('og:type', schemaType === 'article' ? 'article' : 'website', true);
+    setMeta('og:url', pageUrl, true);
+    setMeta('og:image', imageUrl, true);
+    setMeta('og:image:alt', 'Falcon Contracting Inc. — Calgary residential construction', true);
+    setMeta('og:site_name', 'Falcon Contracting Inc.', true);
+    setMeta('twitter:card', 'summary_large_image');
+    setMeta('twitter:title', title);
+    setMeta('twitter:description', description);
+    setMeta('twitter:image', imageUrl);
+    setMeta('twitter:image:alt', 'Falcon Contracting Inc. — Calgary residential construction');
     let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
-    canonical.href = window.location.origin + window.location.pathname;
+    canonical.href = pageUrl;
+    const businessId = `${siteOrigin}/#business`;
+    const breadcrumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` }];
+    if (pathname.startsWith('/services/')) {
+      breadcrumbs.push({ '@type': 'ListItem', position: 2, name: 'Services', item: `${siteOrigin}/#services` });
+      breadcrumbs.push({ '@type': 'ListItem', position: 3, name: serviceName || title.split('|')[0].trim(), item: pageUrl });
+    } else if (pathname.startsWith('/blog/')) {
+      breadcrumbs.push({ '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteOrigin}/blog` });
+      breadcrumbs.push({ '@type': 'ListItem', position: 3, name: title.split('|')[0].trim(), item: pageUrl });
+    } else if (pathname !== '/') {
+      breadcrumbs.push({ '@type': 'ListItem', position: 2, name: title.split('|')[0].trim(), item: pageUrl });
+    }
+    const business = {
+      '@type': 'GeneralContractor',
+      '@id': businessId,
+      name: 'Falcon Contracting Inc.',
+      description: 'General contractor serving Calgary and surrounding communities.',
+      telephone: phone,
+      logo: `${siteOrigin}/favicon.svg`,
+      image: imageUrl,
+      address: { '@type': 'PostalAddress', streetAddress: '20 Discovery Ridge Close SW #421', addressLocality: 'Calgary', addressRegion: 'AB', postalCode: 'T3H 5X4', addressCountry: 'CA' },
+      areaServed: ['Calgary', 'surrounding communities'],
+    };
+    const pageEntity = schemaType === 'service'
+      ? { '@type': 'Service', '@id': `${pageUrl}#service`, name: serviceName || title.split('|')[0].trim(), description, provider: { '@id': businessId }, areaServed: 'Calgary and surrounding communities', mainEntityOfPage: pageUrl }
+      : schemaType === 'article'
+        ? { '@type': 'BlogPosting', '@id': `${pageUrl}#article`, headline: title.split('|')[0].trim(), description, datePublished: articleDate, articleSection: articleCategory, author: { '@id': businessId }, publisher: { '@id': businessId }, mainEntityOfPage: pageUrl }
+        : { '@type': 'WebPage', '@id': `${pageUrl}#webpage`, name: title, description, isPartOf: { '@id': `${siteOrigin}/#website` } };
     const scriptId = 'falcon-jsonld';
     document.getElementById(scriptId)?.remove();
     const script = document.createElement('script');
     script.id = scriptId; script.type = 'application/ld+json';
-    script.text = JSON.stringify({ '@context': 'https://schema.org', '@type': article ? 'Article' : 'GeneralContractor', name: 'Falcon Contracting Inc.', description, telephone: phone, address: { '@type': 'PostalAddress', streetAddress: '20 Discovery Ridge Close SW #421', addressLocality: 'Calgary', addressRegion: 'AB', postalCode: 'T3H 5X4', addressCountry: 'CA' }, areaServed: 'Calgary and surrounding communities', url: window.location.href });
+    script.text = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, { '@type': 'WebSite', '@id': `${siteOrigin}/#website`, name: 'Falcon Contracting Inc.', url: `${siteOrigin}/`, publisher: { '@id': businessId } }, pageEntity, { '@type': 'BreadcrumbList', itemListElement: breadcrumbs }] });
     document.head.appendChild(script);
     return () => document.getElementById(scriptId)?.remove();
-  }, [title, description, article]);
+  }, [title, description, schemaType, serviceName, articleDate, articleCategory, location]);
   return null;
 }
 
