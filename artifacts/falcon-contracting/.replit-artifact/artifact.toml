@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Falcon Contracting"
+description = "A conversion-focused website for Falcon Contracting Inc., a Calgary general contractor specializing in basement developments, secondary suites, renovations, and dependable residential construction."
+version = "1.0.0"
+id = "artifacts/falcon-contracting"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22698
+
+[services.development]
+run = "pnpm --filter @workspace/falcon-contracting run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/falcon-contracting", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/falcon-contracting/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22698"
+BASE_PATH = "/"
