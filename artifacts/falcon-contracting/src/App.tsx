@@ -83,15 +83,15 @@ function Header() {
   }, [location]);
   return (
     <header className="sticky top-0 z-40 border-b border-[hsl(var(--border))] bg-[hsl(var(--background)/.94)] backdrop-blur-md">
-      <div className="container-wide relative flex h-[76px] items-center justify-between gap-5">
+      <div className="container-wide relative flex h-[82px] items-center justify-between gap-5">
         <Link href="/" className="flex items-center gap-3" data-testid="link-header-logo">
           <img src={falconLogo} alt="Falcon Contracting Inc. logo" className="h-12 w-12 rounded-full object-cover object-top" data-testid="img-header-logo" />
           <span className="hidden text-[11px] font-bold uppercase tracking-[.22em] text-[hsl(var(--foreground))] sm:block">Falcon<br /><span className="font-mono-brand font-normal tracking-[.12em] text-[hsl(var(--muted-foreground))]">Contracting Inc.</span></span>
         </Link>
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--muted)/.32)] p-1 lg:flex" aria-label="Primary navigation">
           <div className="relative">
-            <button type="button" onClick={() => { setServicesOpen(!servicesOpen); setContactOpen(false); }} className="inline-flex items-center gap-1.5 text-sm font-medium text-[hsl(var(--foreground)/.8)] transition-colors hover:text-[hsl(var(--primary))]" aria-expanded={servicesOpen} aria-haspopup="true" data-testid="button-nav-services">Services <ChevronDown size={15} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
-            {servicesOpen && <div className="absolute left-1/2 top-[calc(100%+1.4rem)] z-50 w-[340px] -translate-x-1/2 border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3 shadow-xl" role="menu" data-testid="menu-services-dropdown">
+            <button type="button" onClick={() => { setServicesOpen(!servicesOpen); setContactOpen(false); }} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${servicesOpen ? 'bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]' : 'text-[hsl(var(--foreground)/.8)] hover:text-[hsl(var(--primary))]'}`} aria-expanded={servicesOpen} aria-haspopup="true" data-testid="button-nav-services">Services <ChevronDown size={15} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
+            {servicesOpen && <div className="absolute left-1/2 top-[calc(100%+1rem)] z-50 w-[340px] -translate-x-1/2 border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3 shadow-xl" role="menu" data-testid="menu-services-dropdown">
               <div className="border-b border-[hsl(var(--border))] px-3 pb-3">
                 <p className="eyebrow text-[hsl(var(--muted-foreground))]">What we build</p>
                 <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">Residential construction for Calgary homes.</p>
@@ -101,16 +101,16 @@ function Header() {
               </div>
             </div>}
           </div>
-          <Link href="/blog" className="text-sm font-medium text-[hsl(var(--foreground)/.8)] transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-nav-blog">Blog</Link>
-          <Link href="/gallery" className="text-sm font-medium text-[hsl(var(--foreground)/.8)] transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-nav-gallery">Gallery</Link>
-          <Link href="/contact" className="text-sm font-medium text-[hsl(var(--foreground)/.8)] transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-nav-contact">Contact us</Link>
+          <Link href="/blog" className="rounded-full px-4 py-2.5 text-sm font-medium text-[hsl(var(--foreground)/.8)] transition-colors hover:bg-[hsl(var(--background))] hover:text-[hsl(var(--primary))]" data-testid="link-nav-blog">Blog</Link>
+          <Link href="/gallery" className="rounded-full px-4 py-2.5 text-sm font-medium text-[hsl(var(--foreground)/.8)] transition-colors hover:bg-[hsl(var(--background))] hover:text-[hsl(var(--primary))]" data-testid="link-nav-gallery">Gallery</Link>
+          <Link href="/contact" className="rounded-full px-4 py-2.5 text-sm font-medium text-[hsl(var(--foreground)/.8)] transition-colors hover:bg-[hsl(var(--background))] hover:text-[hsl(var(--primary))]" data-testid="link-nav-contact">Contact us</Link>
         </nav>
         <div className="flex items-center gap-3">
-          <a href={phoneHref} className="hidden items-center gap-2 text-sm font-semibold lg:flex" data-testid="link-header-phone"><Phone size={15} className="text-[hsl(var(--primary))]" /> {phone}</a>
-          <button type="button" onClick={() => { setContactOpen(!contactOpen); setServicesOpen(false); }} className="hidden items-center gap-2 rounded-sm bg-[hsl(var(--primary))] px-4 py-3 text-xs font-bold uppercase tracking-[.12em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-0.5 md:flex" aria-expanded={contactOpen} aria-haspopup="dialog" data-testid="button-header-contact">Request a quote <ArrowUpRight size={14} /></button>
+          <a href={phoneHref} className="hidden items-center gap-2 text-sm font-semibold xl:flex" data-testid="link-header-phone"><Phone size={15} className="text-[hsl(var(--primary))]" /> {phone}</a>
+          <button type="button" onClick={() => { setContactOpen(!contactOpen); setServicesOpen(false); }} className={`hidden items-center gap-2 rounded-full px-4 py-3 text-xs font-bold uppercase tracking-[.12em] transition-all hover:-translate-y-0.5 md:flex ${contactOpen ? 'bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]' : 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]'}`} aria-expanded={contactOpen} aria-haspopup="dialog" data-testid="button-header-contact">{contactOpen ? 'Close form' : 'Quick quote'} <ArrowUpRight size={14} /></button>
           <button type="button" onClick={() => setOpen(!open)} className="rounded-sm border border-[hsl(var(--border))] p-2.5 lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} data-testid="button-mobile-menu">{open ? <X size={21} /> : <Menu size={21} />}</button>
         </div>
-        {contactOpen && <div className="absolute right-0 top-[calc(100%+1px)] z-50 w-[min(390px,calc(100vw-2rem))] border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-5 shadow-xl md:p-6" role="dialog" aria-label="Request a quote" data-testid="header-contact-panel"><HeaderContactForm /></div>}
+        {contactOpen && <div className="absolute right-0 top-[calc(100%+0.75rem)] z-50 w-[min(390px,calc(100vw-2rem))] border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-5 shadow-xl md:p-6" role="dialog" aria-label="Quick quote contact form" data-testid="header-contact-panel"><HeaderContactForm /></div>}
       </div>
       {open && <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--background))] px-5 py-5 lg:hidden">
         <nav className="container-wide grid gap-1" aria-label="Mobile navigation">
