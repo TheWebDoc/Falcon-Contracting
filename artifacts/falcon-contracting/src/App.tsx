@@ -151,6 +151,40 @@ function HeaderContactForm() {
   </form>;
 }
 
+function HeroContactForm() {
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState(false);
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const requiredFields = ['name', 'phone', 'projectType', 'message'];
+    if (requiredFields.some((field) => !String(form.get(field) ?? '').trim())) {
+      setError(true);
+      setSubmitted(false);
+      return;
+    }
+    setError(false);
+    setSubmitted(true);
+    event.currentTarget.reset();
+  };
+
+  return <div className="relative min-h-[560px] overflow-hidden bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]">
+    <div className="absolute inset-0 soft-grid opacity-20" />
+    <div className="absolute -right-10 -top-16 h-64 w-64 rounded-full border border-[hsl(var(--primary)/.45)]" />
+    <div className="absolute -right-2 -top-8 h-48 w-48 rounded-full border border-[hsl(var(--primary)/.2)]" />
+    <span className="absolute right-7 top-7 font-mono-brand text-5xl text-[hsl(var(--primary)/.22)]">F</span>
+    <div className="relative z-10 flex min-h-[560px] flex-col justify-end p-7 pt-28 md:p-9 md:pt-32">
+      {submitted ? <div className="border-l-2 border-[hsl(var(--primary))] pl-5" data-testid="status-hero-form-success"><p className="eyebrow text-[hsl(var(--primary))]">Message received</p><h2 className="mt-4 max-w-sm font-display text-4xl leading-tight">We have the shape of it.</h2><p className="mt-4 max-w-sm text-sm leading-6 text-[hsl(var(--secondary-foreground)/.68)]">Thanks for reaching out. For anything urgent, call Falcon directly at <a href={phoneHref} className="font-semibold underline">{phone}</a>.</p><button type="button" onClick={() => setSubmitted(false)} className="mt-7 text-xs font-bold uppercase tracking-[.12em] underline underline-offset-4" data-testid="button-hero-submit-another">Send another request</button></div> : <form onSubmit={submit} className="grid gap-3" noValidate>
+        <div className="mb-3 border-l-2 border-[hsl(var(--primary))] pl-4"><p className="eyebrow text-[hsl(var(--primary))]">Start a project conversation</p><h2 className="mt-3 max-w-sm font-display text-3xl leading-tight md:text-4xl">Tell us about the space you have in mind.</h2></div>
+        <div className="grid gap-3 sm:grid-cols-2"><input name="name" required placeholder="Your name" aria-label="Your name" className="h-11 border border-[hsl(var(--secondary-foreground)/.2)] bg-[hsl(var(--secondary-foreground)/.08)] px-3 text-sm text-[hsl(var(--secondary-foreground))] outline-none placeholder:text-[hsl(var(--secondary-foreground)/.55)] focus:border-[hsl(var(--primary))]" data-testid="hero-input-name" /><input name="phone" required placeholder="Phone number" aria-label="Phone number" className="h-11 border border-[hsl(var(--secondary-foreground)/.2)] bg-[hsl(var(--secondary-foreground)/.08)] px-3 text-sm text-[hsl(var(--secondary-foreground))] outline-none placeholder:text-[hsl(var(--secondary-foreground)/.55)] focus:border-[hsl(var(--primary))]" data-testid="hero-input-phone" /></div>
+        <div className="grid gap-3 sm:grid-cols-[1fr_1.3fr]"><select name="projectType" defaultValue="" required aria-label="Project type" className="h-11 min-w-0 border border-[hsl(var(--secondary-foreground)/.2)] bg-[hsl(var(--secondary-foreground)/.08)] px-3 text-sm text-[hsl(var(--secondary-foreground))] outline-none focus:border-[hsl(var(--primary))]" data-testid="hero-select-project"><option value="" disabled className="text-[hsl(var(--foreground))]">Project type</option>{services.map((service) => <option key={service.slug} value={service.title} className="text-[hsl(var(--foreground))]">{service.title}</option>)}</select><input name="message" required placeholder="What are you hoping to change?" aria-label="Project details" className="h-11 min-w-0 border border-[hsl(var(--secondary-foreground)/.2)] bg-[hsl(var(--secondary-foreground)/.08)] px-3 text-sm text-[hsl(var(--secondary-foreground))] outline-none placeholder:text-[hsl(var(--secondary-foreground)/.55)] focus:border-[hsl(var(--primary))]" data-testid="hero-input-message" /></div>
+        {error && <p className="text-xs text-[hsl(var(--primary))]" data-testid="status-hero-form-error">Please add your name, phone, project type and a short project note.</p>}
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-4"><button type="submit" className="inline-flex items-center gap-2 bg-[hsl(var(--primary))] px-4 py-3 text-xs font-bold uppercase tracking-[.12em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-0.5" data-testid="button-hero-submit">Send project note <ArrowUpRight size={14} /></button><span className="text-[10px] uppercase tracking-[.12em] text-[hsl(var(--secondary-foreground)/.5)]">Calgary & surrounding communities</span></div>
+      </form>}
+    </div>
+  </div>;
+}
+
 function Footer() {
   return <footer className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]">
     <div className="container-wide grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr] md:py-20">
@@ -182,7 +216,7 @@ function Home() {
     <section className="relative overflow-hidden border-b border-[hsl(var(--border))]">
       <div className="container-wide grid min-h-[640px] items-center gap-12 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
         <div className="relative z-10 reveal"><p className="eyebrow mb-7 flex items-center gap-3"><span className="gold-rule" /> Calgary, Alberta · Since 2021</p><h1 className="max-w-3xl font-display text-[clamp(3.5rem,8vw,7.8rem)] font-semibold leading-[.86] tracking-[-.075em]">Build the<br /><span className="text-[hsl(var(--primary))]">next</span> chapter.</h1><p className="mt-8 max-w-md text-lg leading-8 text-[hsl(var(--muted-foreground))]">Basements, suites, renovations and the residential work in between — built with a steady hand in Calgary.</p><div className="mt-10 flex flex-wrap items-center gap-5"><ButtonLink href="/contact">Request a quote</ButtonLink><a href="#services" className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em]" data-testid="link-hero-services">See what we build <ArrowDownRight size={16} className="text-[hsl(var(--primary))] transition-transform group-hover:translate-y-1" /></a></div></div>
-        <div className="relative reveal reveal-d2"><div className="absolute -left-5 top-12 z-10 hidden border border-[hsl(var(--primary)/.5)] bg-[hsl(var(--background))] px-4 py-3 sm:block"><p className="font-mono-brand text-[10px] uppercase tracking-[.15em] text-[hsl(var(--muted-foreground))]">Google Business Profile</p><div className="mt-2 flex items-center gap-2"><span className="font-display text-2xl">4.5</span><span className="flex gap-0.5 text-[hsl(var(--primary))]">{[1,2,3,4,5].map((n) => <Star key={n} size={13} fill="currentColor" />)}</span><span className="text-xs text-[hsl(var(--muted-foreground))]">51 reviews</span></div></div><PhotoReady label="A considered space starts here" className="min-h-[500px] lg:min-h-[560px]" /><div className="absolute bottom-6 right-6 flex h-20 w-20 items-center justify-center rounded-full bg-[hsl(var(--primary))] text-center text-[10px] font-bold uppercase leading-3 tracking-[.1em] text-[hsl(var(--primary-foreground))]">Calgary<br />built</div></div>
+        <div className="relative reveal reveal-d2"><div className="absolute -left-5 top-12 z-10 hidden border border-[hsl(var(--primary)/.5)] bg-[hsl(var(--background))] px-4 py-3 sm:block"><p className="font-mono-brand text-[10px] uppercase tracking-[.15em] text-[hsl(var(--muted-foreground))]">Google Business Profile</p><div className="mt-2 flex items-center gap-2"><span className="font-display text-2xl">4.5</span><span className="flex gap-0.5 text-[hsl(var(--primary))]">{[1,2,3,4,5].map((n) => <Star key={n} size={13} fill="currentColor" />)}</span><span className="text-xs text-[hsl(var(--muted-foreground))]">51 reviews</span></div></div><HeroContactForm /><div className="absolute bottom-6 right-6 flex h-20 w-20 items-center justify-center rounded-full bg-[hsl(var(--primary))] text-center text-[10px] font-bold uppercase leading-3 tracking-[.1em] text-[hsl(var(--primary-foreground))]">Calgary<br />built</div></div>
       </div>
       <div className="pointer-events-none absolute -bottom-16 -right-20 font-display text-[18rem] font-bold leading-none text-[hsl(var(--foreground)/.025)]">F</div>
     </section>
