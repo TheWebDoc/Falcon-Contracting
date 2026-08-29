@@ -1,0 +1,13 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#3F3A34"/>
+  <circle cx="1080" cy="20" r="300" stroke="#E5AA2D" stroke-opacity=".36" stroke-width="2"/>
+  <circle cx="1080" cy="20" r="220" stroke="#E5AA2D" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M86 94H214V111H86V94Z" fill="#E5AA2D"/>
+  <text x="86" y="158" fill="#F8F5EF" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="8">FALCON CONTRACTING INC.</text>
+  <text x="86" y="312" fill="#F8F5EF" font-family="Arial, sans-serif" font-size="82" font-weight="700">Build the next chapter.</text>
+  <text x="86" y="380" fill="#E5AA2D" font-family="Arial, sans-serif" font-size="34" font-weight="700">Calgary residential construction</text>
+  <text x="86" y="500" fill="#F8F5EF" fill-opacity=".68" font-family="Arial, sans-serif" font-size="24">Basements · Suites · Renovations · Exteriors</text>
+  <circle cx="1022" cy="492" r="74" fill="#E5AA2D"/>
+  <text x="1022" y="482" text-anchor="middle" fill="#3F3A34" font-family="Arial, sans-serif" font-size="20" font-weight="700">CALGARY</text>
+  <text x="1022" y="510" text-anchor="middle" fill="#3F3A34" font-family="Arial, sans-serif" font-size="20" font-weight="700">BUILT</text>
+</svg>

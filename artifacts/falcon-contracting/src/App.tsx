@@ -28,9 +28,9 @@ const services = [
 ];
 
 const posts = [
-  { slug: 'what-to-know-before-finishing-your-calgary-basement', category: 'Basement development', title: 'What to know before finishing your Calgary basement', excerpt: 'A practical starting point for turning unfinished square footage into a useful part of home.', date: 'May 22, 2024', datePublished: '2024-05-22', read: '5 min read' },
-  { slug: 'secondary-suite-planning-in-calgary', category: 'Secondary suites', title: 'Planning a secondary suite in Calgary: the early questions', excerpt: 'Before drawings and demolition, a few decisions shape the whole project.', date: 'April 18, 2024', datePublished: '2024-04-18', read: '6 min read' },
-  { slug: 'a-better-way-to-plan-a-home-renovation', category: 'Renovation', title: 'A better way to plan a home renovation', excerpt: 'How a clear scope and a steady conversation can make a renovation feel less overwhelming.', date: 'March 12, 2024', datePublished: '2024-03-12', read: '4 min read' },
+  { slug: 'what-to-know-before-finishing-your-calgary-basement', category: 'Basement development', title: 'What to know before finishing your Calgary basement', excerpt: 'A practical starting point for turning unfinished square footage into a useful part of home.', seoDescription: 'Plan your Calgary basement development with practical guidance on intended use, layout, existing conditions, project scope and contractor conversations.', date: 'May 22, 2024', datePublished: '2024-05-22', read: '5 min read' },
+  { slug: 'secondary-suite-planning-in-calgary', category: 'Secondary suites', title: 'Planning a secondary suite in Calgary: the early questions', excerpt: 'Before drawings and demolition, a few decisions shape the whole project.', seoDescription: 'Explore the early questions behind a Calgary secondary suite, including intended use, privacy, layout, storage, finishes and a practical construction scope.', date: 'April 18, 2024', datePublished: '2024-04-18', read: '6 min read' },
+  { slug: 'a-better-way-to-plan-a-home-renovation', category: 'Renovation', title: 'A better way to plan a home renovation', excerpt: 'How a clear scope and a steady conversation can make a renovation feel less overwhelming.', seoDescription: 'Plan a Calgary home renovation with a clearer scope, practical priorities, careful sequencing and a direct contractor conversation before work begins.', date: 'March 12, 2024', datePublished: '2024-03-12', read: '4 min read' },
 ];
 
 const pageMeta: Record<string, { title: string; description: string }> = {
@@ -51,13 +51,14 @@ const pageMeta: Record<string, { title: string; description: string }> = {
 type SeoProps = {
   title: string;
   description: string;
+  article?: boolean;
   schemaType?: 'website' | 'service' | 'article';
   serviceName?: string;
   articleDate?: string;
   articleCategory?: string;
 };
 
-function Seo({ title, description, schemaType = 'website', serviceName, articleDate, articleCategory }: SeoProps) {
+function Seo({ title, description, article = false, schemaType = 'website', serviceName, articleDate, articleCategory }: SeoProps) {
   const [location] = useLocation();
   useEffect(() => {
     const configuredOrigin = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim();
@@ -65,25 +66,31 @@ function Seo({ title, description, schemaType = 'website', serviceName, articleD
     const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
     const pageUrl = `${siteOrigin}${pathname}`;
     const imageUrl = `${siteOrigin}/og-image.svg`;
-    document.title = title;
+    const currentArticle = article ? posts.find((post) => pathname.endsWith(post.slug)) : undefined;
+    const resolvedSchemaType = article ? 'article' : schemaType;
+    const resolvedTitle = currentArticle?.title || title;
+    const resolvedDescription = currentArticle?.seoDescription || description;
+    const resolvedArticleDate = articleDate || currentArticle?.datePublished;
+    const resolvedArticleCategory = articleCategory || currentArticle?.category;
+    document.title = resolvedTitle;
     const setMeta = (name: string, content: string, property = false) => {
       const selector = property ? `meta[property="${name}"]` : `meta[name="${name}"]`;
       let tag = document.head.querySelector(selector) as HTMLMetaElement | null;
       if (!tag) { tag = document.createElement('meta'); tag.setAttribute(property ? 'property' : 'name', name); document.head.appendChild(tag); }
       tag.content = content;
     };
-    setMeta('description', description);
+    setMeta('description', resolvedDescription);
     setMeta('robots', 'index, follow, max-image-preview:large');
-    setMeta('og:title', title, true);
-    setMeta('og:description', description, true);
-    setMeta('og:type', schemaType === 'article' ? 'article' : 'website', true);
+    setMeta('og:title', resolvedTitle, true);
+    setMeta('og:description', resolvedDescription, true);
+    setMeta('og:type', resolvedSchemaType === 'article' ? 'article' : 'website', true);
     setMeta('og:url', pageUrl, true);
     setMeta('og:image', imageUrl, true);
     setMeta('og:image:alt', 'Falcon Contracting Inc. — Calgary residential construction', true);
     setMeta('og:site_name', 'Falcon Contracting Inc.', true);
     setMeta('twitter:card', 'summary_large_image');
-    setMeta('twitter:title', title);
-    setMeta('twitter:description', description);
+    setMeta('twitter:title', resolvedTitle);
+    setMeta('twitter:description', resolvedDescription);
     setMeta('twitter:image', imageUrl);
     setMeta('twitter:image:alt', 'Falcon Contracting Inc. — Calgary residential construction');
     let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -93,29 +100,31 @@ function Seo({ title, description, schemaType = 'website', serviceName, articleD
     const breadcrumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` }];
     if (pathname.startsWith('/services/')) {
       breadcrumbs.push({ '@type': 'ListItem', position: 2, name: 'Services', item: `${siteOrigin}/#services` });
-      breadcrumbs.push({ '@type': 'ListItem', position: 3, name: serviceName || title.split('|')[0].trim(), item: pageUrl });
+      breadcrumbs.push({ '@type': 'ListItem', position: 3, name: serviceName || resolvedTitle.split('|')[0].trim(), item: pageUrl });
     } else if (pathname.startsWith('/blog/')) {
       breadcrumbs.push({ '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteOrigin}/blog` });
-      breadcrumbs.push({ '@type': 'ListItem', position: 3, name: title.split('|')[0].trim(), item: pageUrl });
+      breadcrumbs.push({ '@type': 'ListItem', position: 3, name: resolvedTitle.split('|')[0].trim(), item: pageUrl });
     } else if (pathname !== '/') {
-      breadcrumbs.push({ '@type': 'ListItem', position: 2, name: title.split('|')[0].trim(), item: pageUrl });
+      breadcrumbs.push({ '@type': 'ListItem', position: 2, name: resolvedTitle.split('|')[0].trim(), item: pageUrl });
     }
     const business = {
       '@type': 'GeneralContractor',
       '@id': businessId,
       name: 'Falcon Contracting Inc.',
       description: 'General contractor serving Calgary and surrounding communities.',
+      url: `${siteOrigin}/`,
       telephone: phone,
+      foundingDate: '2021',
       logo: `${siteOrigin}/favicon.svg`,
       image: imageUrl,
       address: { '@type': 'PostalAddress', streetAddress: '20 Discovery Ridge Close SW #421', addressLocality: 'Calgary', addressRegion: 'AB', postalCode: 'T3H 5X4', addressCountry: 'CA' },
       areaServed: ['Calgary', 'surrounding communities'],
     };
-    const pageEntity = schemaType === 'service'
-      ? { '@type': 'Service', '@id': `${pageUrl}#service`, name: serviceName || title.split('|')[0].trim(), description, provider: { '@id': businessId }, areaServed: 'Calgary and surrounding communities', mainEntityOfPage: pageUrl }
-      : schemaType === 'article'
-        ? { '@type': 'BlogPosting', '@id': `${pageUrl}#article`, headline: title.split('|')[0].trim(), description, datePublished: articleDate, articleSection: articleCategory, author: { '@id': businessId }, publisher: { '@id': businessId }, mainEntityOfPage: pageUrl }
-        : { '@type': 'WebPage', '@id': `${pageUrl}#webpage`, name: title, description, isPartOf: { '@id': `${siteOrigin}/#website` } };
+    const pageEntity = resolvedSchemaType === 'service'
+      ? { '@type': 'Service', '@id': `${pageUrl}#service`, name: serviceName || resolvedTitle.split('|')[0].trim(), description: resolvedDescription, provider: { '@id': businessId }, areaServed: 'Calgary and surrounding communities', mainEntityOfPage: pageUrl }
+      : resolvedSchemaType === 'article'
+        ? { '@type': 'BlogPosting', '@id': `${pageUrl}#article`, headline: resolvedTitle.split('|')[0].trim(), description: resolvedDescription, datePublished: resolvedArticleDate, articleSection: resolvedArticleCategory, author: { '@id': businessId }, publisher: { '@id': businessId }, mainEntityOfPage: pageUrl }
+        : { '@type': 'WebPage', '@id': `${pageUrl}#webpage`, name: resolvedTitle, description: resolvedDescription, isPartOf: { '@id': `${siteOrigin}/#website` } };
     const scriptId = 'falcon-jsonld';
     document.getElementById(scriptId)?.remove();
     const script = document.createElement('script');
@@ -123,7 +132,7 @@ function Seo({ title, description, schemaType = 'website', serviceName, articleD
     script.text = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, { '@type': 'WebSite', '@id': `${siteOrigin}/#website`, name: 'Falcon Contracting Inc.', url: `${siteOrigin}/`, publisher: { '@id': businessId } }, pageEntity, { '@type': 'BreadcrumbList', itemListElement: breadcrumbs }] });
     document.head.appendChild(script);
     return () => document.getElementById(scriptId)?.remove();
-  }, [title, description, schemaType, serviceName, articleDate, articleCategory, location]);
+  }, [title, description, article, schemaType, serviceName, articleDate, articleCategory, location]);
   return null;
 }
 
@@ -141,7 +150,7 @@ function Header() {
     <header className="sticky top-0 z-40 border-b border-[hsl(var(--border))] bg-[hsl(var(--background)/.94)] backdrop-blur-md">
       <div className="container-wide relative flex h-[82px] items-center justify-between gap-5">
         <Link href="/" className="flex items-center gap-3" data-testid="link-header-logo">
-          <img src={falconLogo} alt="Falcon Contracting Inc. logo" className="h-12 w-12 rounded-full object-cover object-top" data-testid="img-header-logo" />
+          <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="48" height="48" className="h-12 w-12 rounded-full object-cover object-top" data-testid="img-header-logo" />
           <span className="hidden text-[11px] font-bold uppercase tracking-[.22em] text-[hsl(var(--foreground))] sm:block">Falcon<br /><span className="font-mono-brand font-normal tracking-[.12em] text-[hsl(var(--muted-foreground))]">Contracting Inc.</span></span>
         </Link>
         <nav className="hidden items-center gap-1 rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--muted)/.32)] p-1 lg:flex" aria-label="Primary navigation">
@@ -245,13 +254,13 @@ function Footer() {
   return <footer className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]">
     <div className="container-wide grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr] md:py-20">
       <div>
-        <img src={falconLogo} alt="Falcon Contracting Inc." className="mb-7 h-24 w-24 rounded-full object-cover object-top" data-testid="img-footer-logo" />
+        <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="96" height="96" loading="lazy" className="mb-7 h-24 w-24 rounded-full object-cover object-top" data-testid="img-footer-logo" />
         <p className="max-w-xs text-sm leading-7 text-[hsl(var(--secondary-foreground)/.68)]">Dependable residential construction for Calgary homes, with a clear conversation from first call to final detail.</p>
       </div>
       <div><p className="eyebrow mb-5 text-[hsl(var(--secondary-foreground)/.55)]">Explore</p><div className="grid gap-3 text-sm"><Link href="/services/basement-development" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-basements">Basement development</Link><Link href="/services/secondary-suites" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-suites">Secondary suites</Link><Link href="/services/home-renovations" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-renovations">Home renovations</Link><Link href="/services/kitchens-bathrooms" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-kitchens">Kitchens & bathrooms</Link><Link href="/blog" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-blog">Blog</Link><Link href="/gallery" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-gallery">Gallery</Link><Link href="/contact" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-contact-page">Contact us</Link></div></div>
       <div><p className="eyebrow mb-5 text-[hsl(var(--secondary-foreground)/.55)]">Talk to Falcon</p><div className="grid gap-4 text-sm"><a href={phoneHref} className="flex items-center gap-3 hover:text-[hsl(var(--primary))]" data-testid="link-footer-phone"><Phone size={16} className="text-[hsl(var(--primary))]" /> {phone}</a><p className="flex items-start gap-3 leading-6 text-[hsl(var(--secondary-foreground)/.72)]"><MapPin size={16} className="mt-1 shrink-0 text-[hsl(var(--primary))]" />{address}</p><Link href="/contact" className="mt-2 inline-flex w-fit items-center gap-2 border-b border-[hsl(var(--primary))] pb-1 font-bold" data-testid="link-footer-contact">Start a conversation <ArrowRight size={15} /></Link></div></div>
     </div>
-    <div className="border-t border-[hsl(var(--secondary-foreground)/.14)]"><div className="container-wide flex flex-col justify-between gap-2 py-5 text-[10px] uppercase tracking-[.13em] text-[hsl(var(--secondary-foreground)/.45)] sm:flex-row"><span>© 2024 Falcon Contracting Inc.</span><span>Calgary & surrounding communities</span></div></div>
+    <div className="border-t border-[hsl(var(--secondary-foreground)/.14)]"><div className="container-wide flex flex-col justify-between gap-2 py-5 text-[10px] uppercase tracking-[.13em] text-[hsl(var(--secondary-foreground)/.45)] sm:flex-row"><span>© 2026 Falcon Contracting Inc.</span><span>Calgary & surrounding communities</span></div></div>
   </footer>;
 }
 
@@ -307,10 +316,11 @@ const serviceDetails: Record<string, { title: string; kicker: string; intro: str
 };
 
 function ServicePage({ slug }: { slug: string }) {
-  const detail = serviceDetails[slug] ?? serviceDetails['basement-development'];
+  const detail = serviceDetails[slug];
+  if (!detail) return <NotFound />;
   const related = services.filter((s) => s.slug !== slug).slice(0, 4);
   const meta = pageMeta[`/services/${slug}`] ?? pageMeta['/'];
-  return <div className="grain"><Seo title={meta.title} description={meta.description} /><Header /><main>
+  return <div className="grain"><Seo title={meta.title} description={meta.description} schemaType="service" serviceName={detail.kicker} /><Header /><main>
     <section className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]"><div className="container-wide grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_.9fr] lg:items-end"><div className="reveal"><p className="eyebrow text-[hsl(var(--primary))]">{detail.kicker} <span className="mx-2 text-[hsl(var(--secondary-foreground)/.3)]">/</span> Calgary, AB</p><h1 className="mt-7 max-w-3xl font-display text-5xl font-semibold leading-[.92] tracking-[-.055em] md:text-8xl">{detail.title}</h1><p className="mt-8 max-w-xl text-lg leading-8 text-[hsl(var(--secondary-foreground)/.68)]">{detail.intro}</p></div><PhotoReady label="The project takes shape" className="min-h-[330px] border border-[hsl(var(--secondary-foreground)/.14)] reveal reveal-d2" /></div></section>
      <section className="container-wide grid gap-12 py-20 md:py-28 lg:grid-cols-[.75fr_1.25fr]"><div><p className="eyebrow mb-5">The Falcon approach</p><h2 className="font-display text-4xl leading-tight tracking-[-.04em] md:text-5xl">Clear thinking.<br />Careful building.</h2></div><div><p className="max-w-2xl text-lg leading-8 text-[hsl(var(--muted-foreground))]">{detail.body}</p><div className="mt-8 grid gap-5 max-w-2xl">{detail.details.map((paragraph) => <p key={paragraph} className="text-base leading-8 text-[hsl(var(--muted-foreground))]">{paragraph}</p>)}</div><div className="mt-10 grid gap-0 border-y border-[hsl(var(--border))]">{detail.bullets.map((bullet, i) => <div key={bullet} className="flex gap-4 border-b border-[hsl(var(--border))] py-5 last:border-0"><span className="font-mono-brand text-xs text-[hsl(var(--primary))]">0{i + 1}</span><span className="text-sm leading-6">{bullet}</span></div>)}</div><div className="mt-10"><ButtonLink href="/contact">Discuss your project</ButtonLink></div></div></section>
     <section className="border-y border-[hsl(var(--border))] bg-[hsl(var(--muted)/.45)]"><div className="container-wide grid gap-12 py-16 md:grid-cols-[1fr_1.2fr] md:items-center"><PhotoReady label="Your future room" className="min-h-[320px]" /><div><p className="eyebrow mb-5">Good to know</p><h2 className="font-display text-4xl leading-tight tracking-[-.04em]">A construction conversation, not a sales script.</h2><p className="mt-5 max-w-lg text-sm leading-7 text-[hsl(var(--muted-foreground))]">We will ask the useful questions, talk through the scope and tell you what we can see from our side. No invented promises. Just a practical place to begin.</p></div></div></section>
@@ -346,7 +356,8 @@ function Gallery() {
 
 function Article() {
   const { slug } = useParams<{ slug: string }>();
-  const post = posts.find((item) => item.slug === slug) ?? posts[0];
+  const post = posts.find((item) => item.slug === slug);
+  if (!post) return <NotFound />;
   return <div className="grain"><Seo title={`${post.title} | Falcon Field Notes`} description={post.excerpt} article /><Header /><main><article><section className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]"><div className="container-wide max-w-5xl py-20 md:py-28"><p className="eyebrow text-[hsl(var(--primary))]">{post.category} <span className="mx-2 text-[hsl(var(--secondary-foreground)/.3)]">/</span> {post.date}</p><h1 className="mt-7 max-w-4xl font-display text-5xl font-semibold leading-[.93] tracking-[-.06em] md:text-8xl">{post.title}</h1><p className="mt-8 max-w-2xl text-lg leading-8 text-[hsl(var(--secondary-foreground)/.66)]">{post.excerpt}</p></div></section><section className="container-wide grid gap-12 py-16 md:py-24 lg:grid-cols-[.65fr_1.35fr]"><aside><Link href="/blog" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em]" data-testid="link-back-blog"><ChevronRight size={15} className="rotate-180 text-[hsl(var(--primary))]" /> All field notes</Link><div className="mt-10 border-t border-[hsl(var(--border))] pt-5"><p className="eyebrow">A practical note</p><p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">For Calgary homeowners considering their next project.</p></div></aside><div className="prose prose-lg max-w-2xl prose-headings:font-display prose-headings:tracking-[-.03em] prose-p:text-[hsl(var(--muted-foreground))] prose-p:leading-8"><p>Home projects tend to get easier when the early questions are put in the right order. Before finishes, furniture or a final wish list, there is a more useful conversation: what should this space do for the people who live here?</p><h2>Start with the everyday</h2><p>Look at the habits that already happen in your home. A basement may need to hold movie nights, muddy boots and a quiet desk. A suite may need a little privacy without feeling disconnected. These details are not decoration — they are the beginning of a sensible scope.</p><h2>Make the unknowns visible</h2><p>Every residential project has questions. Existing conditions, access, structure, sequencing and the decisions that sit between them all deserve a place in the conversation. A clear plan does not make every variable disappear. It gives you a better way to respond when the work reveals something new.</p><h2>Build a better conversation</h2><p>The best contractor relationship is practical and direct. Ask how the work will be approached, who will be involved and how updates will happen. At Falcon, we prefer to make the next useful step obvious — then take it together.</p><div className="not-prose mt-12 border-l-2 border-[hsl(var(--primary))] bg-[hsl(var(--muted)/.5)] p-6"><p className="font-display text-2xl leading-tight">Have a project taking shape?</p><Link href="/contact" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em]" data-testid="link-article-contact">Start the conversation <ArrowUpRight size={15} className="text-[hsl(var(--primary))]" /></Link></div></div></section></article><CtaBand /></main><Footer /></div>;
 }
 
