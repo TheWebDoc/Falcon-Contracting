@@ -7,6 +7,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import falconLogo from '@assets/Falcon_Contracting_Logo_1787963078644.webp';
+import falconWordmark from '@assets/falcon-contracting-full-wordmark.webp';
 import falconKitchen from '@assets/falcon2_1787964570371.webp';
 import falconLivingRoom from '@assets/Falcon3_1787964656305.webp';
 import falconDeck from '@assets/falcon4_1787964676730.webp';
@@ -260,7 +261,7 @@ function Footer() {
   return <footer className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]">
     <div className="container-wide grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr] md:py-20">
       <div>
-        <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="96" height="96" loading="lazy" className="mb-7 h-24 w-24 rounded-full object-cover object-top" data-testid="img-footer-logo" />
+        <img src={falconWordmark} alt="Falcon Contracting Inc. logo" width="1000" height="343" loading="lazy" className="mb-7 h-auto w-64 max-w-full object-contain object-left" data-testid="img-footer-logo" />
         <p className="max-w-xs text-sm leading-7 text-[hsl(var(--secondary-foreground)/.68)]">Dependable residential construction for Calgary homes, with a clear conversation from first call to final detail.</p>
       </div>
       <div><p className="eyebrow mb-5 text-[hsl(var(--secondary-foreground)/.55)]">Explore</p><div className="grid gap-3 text-sm"><Link href="/services/basement-development" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-basements">Basement development</Link><Link href="/services/secondary-suites" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-suites">Secondary suites</Link><Link href="/services/home-renovations" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-renovations">Home renovations</Link><Link href="/services/kitchens-bathrooms" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-kitchens">Kitchens & bathrooms</Link><Link href="/blog" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-blog">Blog</Link><Link href="/gallery" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-gallery">Gallery</Link><Link href="/contact" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-contact-page">Contact us</Link></div></div>
