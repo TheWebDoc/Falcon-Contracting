@@ -357,12 +357,41 @@ const galleryItems = [
   { image: cedarFence, width: 4000, height: 1848, label: 'Exterior · Fencing', title: 'A better boundary for the backyard.', alt: 'New cedar privacy fence enclosing a sunny residential backyard.' },
 ];
 
+function PhotoLightbox({ photo, onClose }: { photo: typeof galleryItems[number]; onClose: () => void }) {
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [onClose]);
+
+  return <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 md:p-8" role="dialog" aria-modal="true" aria-label={`Enlarged photo: ${photo.title}`} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className="relative flex max-h-full max-w-6xl flex-col items-center">
+      <button type="button" onClick={onClose} autoFocus className="absolute -right-1 -top-1 z-10 flex h-11 w-11 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[hsl(var(--background))] text-[hsl(var(--foreground))] shadow-lg transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]" aria-label="Close enlarged photo" data-testid="button-close-gallery-lightbox"><X size={20} /></button>
+      <img src={photo.image} alt={photo.alt} width={photo.width} height={photo.height} className="max-h-[calc(100vh-7rem)] w-auto max-w-full object-contain shadow-2xl" />
+      <div className="mt-4 max-w-xl text-center text-[hsl(var(--secondary-foreground))]">
+        <p className="font-mono-brand text-[10px] uppercase tracking-[.14em] text-[hsl(var(--primary))]">{photo.label}</p>
+        <p className="mt-2 font-display text-2xl">{photo.title}</p>
+      </div>
+    </div>
+  </div>;
+}
+
 function Gallery() {
+  const [selectedPhoto, setSelectedPhoto] = useState<typeof galleryItems[number] | null>(null);
+  const closeLightbox = () => setSelectedPhoto(null);
+
   return <div className="grain"><Seo title={pageMeta['/gallery'].title} description={pageMeta['/gallery'].description} /><Header /><main>
     <section className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]"><div className="container-wide grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_.8fr] lg:items-end"><div><p className="eyebrow text-[hsl(var(--primary))]">The Falcon gallery</p><h1 className="mt-7 max-w-4xl font-display text-6xl font-semibold leading-[.9] tracking-[-.06em] md:text-8xl">Built to be<br /><span className="text-[hsl(var(--primary))]">lived in.</span></h1></div><p className="max-w-md text-lg leading-8 text-[hsl(var(--secondary-foreground)/.66)]">A growing look at the spaces, details and construction conversations behind Falcon Contracting’s work in Calgary.</p></div></section>
-     <section className="container-wide py-20 md:py-28"><div className="mb-12 grid gap-6 md:grid-cols-[.8fr_1.2fr] md:items-end"><div><p className="eyebrow mb-5">Project photography</p><h2 className="font-display text-4xl leading-tight tracking-[-.04em] md:text-5xl">A place for the work to speak.</h2></div><p className="max-w-xl text-base leading-7 text-[hsl(var(--muted-foreground))]">A growing look at interior renovations, outdoor improvements and the details that make a residential project feel considered.</p></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{galleryItems.map((item, index) => <div key={item.label} className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}>{item.image ? <div className={`group relative overflow-hidden bg-[hsl(var(--secondary))] ${index === 0 ? 'min-h-[360px]' : 'min-h-[280px]'}`}><img src={item.image} alt={item.alt} loading={index === 0 ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /><div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/5" /><p className="absolute bottom-5 left-5 font-mono-brand text-[10px] uppercase tracking-[.14em] text-white/80">{item.label}</p><ArrowUpRight size={18} className="absolute right-5 top-5 text-white/80 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></div> : <PhotoReady label={item.label} className={index === 0 ? 'min-h-[360px]' : 'min-h-[280px]'} />}<div className="border-x border-b border-[hsl(var(--border))] px-4 py-4"><p className="font-display text-xl">{item.title}</p><p className="mt-1 text-xs uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{item.image ? item.label : 'Photography coming soon'}</p></div></div>)}</div></section>
-    <CtaBand />
-  </main><Footer /></div>;
+     <section className="container-wide py-20 md:py-28"><div className="mb-12 grid gap-6 md:grid-cols-[.8fr_1.2fr] md:items-end"><div><p className="eyebrow mb-5">Project photography</p><h2 className="font-display text-4xl leading-tight tracking-[-.04em] md:text-5xl">A place for the work to speak.</h2></div><p className="max-w-xl text-base leading-7 text-[hsl(var(--muted-foreground))]">A growing look at interior renovations, outdoor improvements and the details that make a residential project feel considered.</p></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{galleryItems.map((item, index) => <div key={item.label} className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}><button type="button" onClick={() => setSelectedPhoto(item)} className={`group relative block w-full overflow-hidden bg-[hsl(var(--secondary))] text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[hsl(var(--primary))] ${index === 0 ? 'min-h-[360px]' : 'min-h-[280px]'}`} aria-label={`View ${item.title} larger`} data-testid={`button-gallery-photo-${index}`}><img src={item.image} alt={item.alt} width={item.width} height={item.height} loading={index === 0 ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /><div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/5" /><p className="absolute bottom-5 left-5 font-mono-brand text-[10px] uppercase tracking-[.14em] text-white/80">{item.label}</p><ArrowUpRight size={18} className="absolute right-5 top-5 text-white/80 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></button><div className="border-x border-b border-[hsl(var(--border))] px-4 py-4"><p className="font-display text-xl">{item.title}</p><p className="mt-1 text-xs uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{item.label}</p></div></div>)}</div></section>
+     <CtaBand />
+   </main><Footer />{selectedPhoto && <PhotoLightbox photo={selectedPhoto} onClose={closeLightbox} />}</div>;
 }
 
 function Article() {
