@@ -241,6 +241,8 @@ function HeroContactForm() {
   };
 
   return <div className="relative min-h-[560px] overflow-hidden bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]">
+    <img src={falconExterior} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover grayscale opacity-20" />
+    <div className="absolute inset-0 bg-[hsl(var(--secondary)/.78)]" />
     <div className="absolute inset-0 soft-grid opacity-20" />
     <div className="absolute -right-10 -top-16 h-64 w-64 rounded-full border border-[hsl(var(--primary)/.45)]" />
     <div className="absolute -right-2 -top-8 h-48 w-48 rounded-full border border-[hsl(var(--primary)/.2)]" />
