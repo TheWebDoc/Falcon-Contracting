@@ -11,6 +11,12 @@ import falconKitchen from '@assets/falcon2_1787964570371.webp';
 import falconLivingRoom from '@assets/Falcon3_1787964656305.webp';
 import falconDeck from '@assets/falcon4_1787964676730.webp';
 import falconExterior from '@assets/falcon6_1787964708171.webp';
+import patioPaversAerial from '@assets/PXL_20250609_221959473_1788206953307.webp';
+import patioPaversFinished from '@assets/20250605_200900_1788206982005.webp';
+import patioPaversGarden from '@assets/PXL_20250609_221615345_1788206995349.webp';
+import frontLandscaping from '@assets/20250725_144702_1788207036749.webp';
+import compositeDeck from '@assets/20250928_170229_1788207115440.webp';
+import cedarFence from '@assets/20251003_104810_1788207160724.webp';
 
 const queryClient = new QueryClient();
 const phone = '587-435-7321';
@@ -338,12 +344,16 @@ function BlogCard({ post, featured = false }: { post: typeof posts[number]; feat
 }
 
 const galleryItems = [
-  { image: falconKitchen, label: 'Interior · Kitchen renovation', title: 'A kitchen made for the everyday.', alt: 'Bright kitchen renovation with white cabinets, quartz counters and stainless steel appliances.' },
-  { image: falconLivingRoom, label: 'Interior · Main living space', title: 'Room to gather, room to live.', alt: 'Open-concept living and dining room with a fireplace, seating and warm wood floors.' },
-  { image: falconDeck, label: 'Exterior · Deck and backyard', title: 'Outdoor space with a little more purpose.', alt: 'Wood deck with white railings leading into a fenced Calgary backyard.' },
-  { image: falconExterior, label: 'Exterior · Front entry', title: 'The first impression starts outside.', alt: 'Finished residential front entry with landscaping, stone, siding and a wood garage door.' },
-  { label: 'Basement development', title: 'Rooms with a reason to exist.' },
-  { label: 'Secondary suites', title: 'Space for what comes next.' },
+  { image: falconKitchen, width: 1200, height: 900, label: 'Interior · Kitchen renovation', title: 'A kitchen made for the everyday.', alt: 'Bright kitchen renovation with white cabinets, quartz counters and stainless steel appliances.' },
+  { image: falconLivingRoom, width: 1200, height: 900, label: 'Interior · Main living space', title: 'Room to gather, room to live.', alt: 'Open-concept living and dining room with a fireplace, seating and warm wood floors.' },
+  { image: falconDeck, width: 1200, height: 900, label: 'Exterior · Deck and backyard', title: 'Outdoor space with a little more purpose.', alt: 'Wood deck with white railings leading into a fenced Calgary backyard.' },
+  { image: falconExterior, width: 1200, height: 900, label: 'Exterior · Front entry', title: 'The first impression starts outside.', alt: 'Finished residential front entry with landscaping, stone, siding and a wood garage door.' },
+  { image: patioPaversAerial, width: 4032, height: 2268, label: 'Exterior · Patio pavers', title: 'A patio built for long evenings.', alt: 'Newly installed patio pavers beside raised garden beds and a privacy fence in a Calgary backyard.' },
+  { image: patioPaversFinished, width: 3024, height: 3024, label: 'Exterior · Patio installation', title: 'A clean base for outdoor living.', alt: 'Patterned patio pavers installed beside a backyard fence and raised garden bed.' },
+  { image: patioPaversGarden, width: 4032, height: 2268, label: 'Exterior · Backyard patio', title: 'More room to step outside.', alt: 'Completed backyard patio with pavers, raised garden bed and privacy fencing.' },
+  { image: frontLandscaping, width: 4000, height: 1800, label: 'Exterior · Front landscaping', title: 'A low-maintenance first impression.', alt: 'Front yard landscaping with white decorative rock, river stones and shaped evergreen shrubs.' },
+  { image: compositeDeck, width: 4000, height: 1800, label: 'Exterior · Deck renovation', title: 'A deck that feels like part of home.', alt: 'Dark composite deck with white railings beside a Calgary home.' },
+  { image: cedarFence, width: 4000, height: 1848, label: 'Exterior · Fencing', title: 'A better boundary for the backyard.', alt: 'New cedar privacy fence enclosing a sunny residential backyard.' },
 ];
 
 function Gallery() {
