@@ -6,6 +6,8 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
+import { legacyPages } from '@/data/legacyPages';
+import { legacyPosts } from '@/data/legacyPostMetadata';
 
 // Asset Imports
 import falconLogo from '@assets/Falcon_Contracting_Logo_1787963078644.webp';
@@ -24,6 +26,8 @@ import cedarFence from '@assets/20251003_104810_1788207160724.webp';
 const queryClient = new QueryClient();
 const phone = '587-435-7321';
 const phoneHref = 'tel:+15874357321';
+const email = 'info@falconcontractinginc.com';
+const emailHref = `mailto:${email}`;
 const address = '20 Discovery Ridge Close SW #421, Calgary, AB T3H 5X4';
 
 const primaryServices = [
@@ -273,11 +277,7 @@ const galleryItems = [
   { image: cedarFence, width: 4000, height: 1848, label: 'Exterior · Fencing', title: 'A better boundary for the backyard.', alt: 'New cedar privacy fence enclosing a sunny residential backyard.' },
 ];
 
-const posts = [
-  { slug: 'what-to-know-before-finishing-your-calgary-basement', category: 'Basement development', title: 'What to know before finishing your Calgary basement', excerpt: 'A practical starting point for turning unfinished square footage into a useful part of home.', seoDescription: 'Plan your Calgary basement development with practical guidance on intended use, layout, existing conditions, project scope and contractor conversations.', date: 'May 22, 2024', datePublished: '2024-05-22', read: '5 min read' },
-  { slug: 'secondary-suite-planning-in-calgary', category: 'Secondary suites', title: 'Planning a secondary suite in Calgary: the early questions', excerpt: 'Before drawings and demolition, a few decisions shape the whole project.', seoDescription: 'Explore the early questions behind a Calgary secondary suite, including intended use, privacy, layout, storage, finishes and a practical construction scope.', date: 'April 18, 2024', datePublished: '2024-04-18', read: '6 min read' },
-  { slug: 'a-better-way-to-plan-a-home-renovation', category: 'Renovation', title: 'A better way to plan a home renovation', excerpt: 'How a clear scope and a steady conversation can make a renovation feel less overwhelming.', seoDescription: 'Plan a Calgary home renovation with a clearer scope, practical priorities, careful sequencing and a direct contractor conversation before work begins.', date: 'March 12, 2024', datePublished: '2024-03-12', read: '4 min read' },
-];
+const posts = legacyPosts;
 
 const featuredReviews = [
   {
@@ -343,6 +343,7 @@ const pageMeta: Record<string, { title: string; description: string }> = {
   '/blog': { title: 'Calgary Building Advice | Falcon Field Notes', description: 'Read practical Calgary building advice about basements, secondary suites, renovations and the residential construction decisions before work begins.' },
   '/gallery': { title: 'Residential Project Gallery Calgary | Falcon', description: 'Explore interior renovations, outdoor improvements and residential construction details from Falcon Contracting projects in Calgary.' },
   '/contact': { title: 'Contact a Calgary General Contractor | Falcon', description: 'Tell Falcon Contracting about your Calgary residential construction project and get a clear next step for your basement, suite or renovation.' },
+  '/about': { title: 'About Falcon Contracting Inc. | Calgary', description: 'Learn about Falcon Contracting Inc., a Calgary contractor serving homeowners with renovations, garages, landscaping and practical construction expertise.' },
 };
 
 type SeoProps = {
@@ -404,7 +405,7 @@ function Seo({ title, description, article = false, schemaType = 'website', serv
     if (pathname.startsWith('/services/')) {
       breadcrumbs.push({ '@type': 'ListItem', position: 2, name: 'Services', item: `${siteOrigin}/#services` });
       breadcrumbs.push({ '@type': 'ListItem', position: 3, name: serviceName || resolvedTitle.split('|')[0].trim(), item: pageUrl });
-    } else if (pathname.startsWith('/blog/')) {
+    } else if (resolvedSchemaType === 'article') {
       breadcrumbs.push({ '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteOrigin}/blog` });
       breadcrumbs.push({ '@type': 'ListItem', position: 3, name: resolvedTitle.split('|')[0].trim(), item: pageUrl });
     } else if (pathname !== '/') {
@@ -418,6 +419,7 @@ function Seo({ title, description, article = false, schemaType = 'website', serv
       description: 'General contractor serving Calgary and surrounding communities.',
       url: `${siteOrigin}/`,
       telephone: phone,
+      email,
       foundingDate: '2021',
       logo: `${siteOrigin}/favicon.svg`,
       image: imageUrl,
@@ -520,6 +522,7 @@ function Header() {
             )}
           </div>
           <Link href="/gallery" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-gallery">Gallery</Link>
+           <Link href="/about" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-about">About</Link>
           <Link href="/blog" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-blog">Blog</Link>
           <Link href="/contact" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-contact">Contact us</Link>
         </nav>
@@ -555,6 +558,7 @@ function Header() {
               </div>
             )}
             <Link href="/gallery" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-gallery">Gallery</Link>
+             <Link href="/about" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-about">About</Link>
             <Link href="/blog" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-blog">Blog</Link>
             <Link href="/contact" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-contact">Contact us</Link>
             <button type="button" onClick={() => setContactOpen(!contactOpen)} className="mt-6 flex items-center justify-center bg-[hsl(var(--primary))] py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))]" aria-expanded={contactOpen} data-testid="button-mobile-quote">Request a Quote <ArrowUpRight size={15} className="ml-2" /></button>
@@ -613,6 +617,7 @@ function Footer() {
                <Link key={service.slug} href={`/services/${service.slug}`} className="transition-colors hover:text-[hsl(var(--primary))]" data-testid={`link-footer-${service.slug}`}>{service.title}</Link>
             ))}
             <Link href="/gallery" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-gallery">Gallery</Link>
+             <Link href="/about" className="transition-colors hover:text-[hsl(var(--primary))]">About Falcon</Link>
             <Link href="/contact" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-contact-page">Contact us</Link>
           </div>
         </div>
@@ -620,6 +625,7 @@ function Footer() {
           <p className="eyebrow mb-6">Talk to Falcon</p>
           <div className="grid gap-5 text-sm font-medium">
             <a href={phoneHref} className="flex items-center gap-3 text-lg transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-phone"><Phone size={18} className="text-[hsl(var(--primary))]" /> {phone}</a>
+            <a href={emailHref} className="flex items-center gap-3 transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-email"><Mail size={18} className="shrink-0 text-[hsl(var(--primary))]" /> {email}</a>
             <p className="flex items-start gap-3 leading-relaxed text-[hsl(var(--muted-foreground))]"><MapPin size={18} className="mt-1 shrink-0 text-[hsl(var(--primary))]" />{address}</p>
             <Link href="/contact" className="mt-3 inline-flex w-fit items-center gap-2 border-b-2 border-[hsl(var(--primary))] pb-1 text-sm font-bold uppercase tracking-wider text-[hsl(var(--primary))]" data-testid="link-footer-contact">Start a project <ArrowRight size={15} /></Link>
           </div>
@@ -780,6 +786,43 @@ function Home() {
           </div>
         </section>
 
+        <section className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] py-20 md:py-28">
+          <div className="container-wide">
+            <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
+              <div>
+                <p className="eyebrow mb-5">Why choose Falcon</p>
+                <h2 className="font-display text-4xl font-medium leading-tight md:text-5xl">Your trusted partner for construction and renovation in Calgary.</h2>
+                <p className="mt-6 max-w-xl text-lg leading-8 text-[hsl(var(--muted-foreground))]">At Falcon Contracting Inc., we specialize in delivering seamless construction and renovation projects throughout Calgary. Our dedicated team manages every detail from start to finish, guaranteeing your project is completed with exceptional quality, on-time, and within your budget.</p>
+              </div>
+              <div className="grid gap-px bg-[hsl(var(--border))] sm:grid-cols-2">
+                {[
+                  { title: 'Expert craftsmanship & quality', body: 'Our highly skilled team and network of trusted professionals ensure every detail of your project meets the highest standards of quality. We build to last.' },
+                  { title: 'Customer-focused service', body: 'Your satisfaction is our priority. We maintain transparent communication and work closely with you to ensure your vision is realized exactly as you imagined.' },
+                  { title: 'On-time, on-budget delivery', body: 'We are known for our meticulous project management. This means we complete your project efficiently, punctually, and without unexpected costs.' },
+                  { title: "Calgary's trusted contractor", body: 'We are a licensed and fully insured Calgary-based company. Our reputation is built on reliability, trust, and a long history of successful projects.' },
+                ].map((item) => (
+                  <div key={item.title} className="bg-[hsl(var(--background))] p-7 md:p-8">
+                    <h3 className="font-display text-2xl font-medium">{item.title}</h3>
+                    <p className="mt-4 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{item.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="mt-10 grid gap-4 border-t border-[hsl(var(--border))] pt-8 sm:grid-cols-3">
+              {[
+                ['Free consultation', 'We offer a free, no-obligation consultation before starting any project.'],
+                ['Custom design', 'We design every project based on your unique needs and style.'],
+                ['Professional installation', 'Our team uses proven methods for careful, efficient installation.'],
+              ].map(([title, body]) => (
+                <div key={title} className="border-l border-[hsl(var(--primary)/.55)] pl-5">
+                  <p className="text-sm font-bold uppercase tracking-[.12em]">{title}</p>
+                  <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <ReviewsSection />
 
         {/* GALLERY TEASER */}
@@ -817,6 +860,13 @@ function ServicePage({ slug }: { slug: string }) {
   const service = services.find((s) => s.slug === slug);
   if (!service) return <NotFound />;
   const content = serviceContent[slug];
+  const legacyPageKey: Record<string, 'renovation' | 'landscaping-service' | 'detached-garage-calgary'> = {
+    'home-renovations': 'renovation',
+    landscaping: 'landscaping-service',
+    garages: 'detached-garage-calgary',
+  };
+  const legacyPageSlug = legacyPageKey[slug];
+  const legacyServicePage = legacyPageSlug ? legacyPages[legacyPageSlug] : undefined;
   const parentService = primaryServices.find((item) => item.slug === slug || item.subservices.some((subservice) => subservice.slug === slug));
   const isPrimaryService = parentService?.slug === slug;
   
@@ -851,6 +901,14 @@ function ServicePage({ slug }: { slug: string }) {
             </div>
           </div>
         </section>
+        {legacyServicePage && (
+          <section className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.5)] py-16 md:py-20">
+            <div className="container-wide max-w-3xl">
+              <p className="eyebrow mb-6">More from Falcon</p>
+              <div className="prose prose-invert prose-p:text-[hsl(var(--muted-foreground))] prose-headings:font-display prose-headings:text-[hsl(var(--foreground))] prose-a:text-[hsl(var(--primary))] max-w-none" dangerouslySetInnerHTML={{ __html: legacyServicePage.html }} />
+            </div>
+          </section>
+        )}
         {parentService && (
           <section className="border-t border-[hsl(var(--border))] py-16 md:py-20">
             <div className="container-wide">
@@ -902,7 +960,7 @@ function Blog() {
           <div className="container-wide">
             <div className="grid gap-6 md:grid-cols-3">
               {posts.map((post) => (
-                <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex h-full flex-col border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-8 transition-colors hover:border-[hsl(var(--primary)/.5)]">
+                <Link key={post.slug} href={`/${post.slug}`} className="group flex h-full flex-col border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-8 transition-colors hover:border-[hsl(var(--primary)/.5)]">
                   <p className="font-mono-brand mb-4 text-[10px] uppercase tracking-[.15em] text-[hsl(var(--primary))]">{post.category} · {post.date}</p>
                   <h2 className="mb-4 font-display text-2xl font-medium transition-colors group-hover:text-[hsl(var(--primary))]">{post.title}</h2>
                   <p className="mb-8 flex-1 text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">{post.excerpt}</p>
@@ -921,6 +979,23 @@ function Blog() {
 function Article() {
   const { slug } = useParams<{ slug: string }>();
   const post = posts.find((item) => item.slug === slug);
+  const [html, setHtml] = useState<string | null>(null);
+  const [bodyError, setBodyError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    setHtml(null);
+    setBodyError(false);
+    void import('@/data/legacyArticleBodies')
+      .then(({ legacyArticleBodies }) => {
+        if (active) setHtml(legacyArticleBodies[slug] ?? '');
+      })
+      .catch(() => {
+        if (active) setBodyError(true);
+      });
+    return () => { active = false; };
+  }, [slug]);
+
   if (!post) return <NotFound />;
   
   return (
@@ -939,12 +1014,43 @@ function Article() {
           <section className="py-20 md:py-28">
             <div className="container-wide max-w-3xl">
               <div className="prose prose-invert prose-p:text-[hsl(var(--muted-foreground))] prose-headings:font-display prose-a:text-[hsl(var(--primary))] max-w-none">
-                <p>This is a placeholder for the full article content. The information presented here will expand on {post.title.toLowerCase()}, covering local building code considerations, structural requirements, and practical planning steps.</p>
-                <p>When planning a major change to your home, a clear scope of work protects the budget and the timeline. By addressing material choices, permits, and structural modifications early, the construction phase becomes an execution of the plan rather than a series of reactions to unexpected variables.</p>
+                {bodyError ? (
+                  <p>We could not load this article. Please refresh the page or contact Falcon Contracting for help.</p>
+                ) : html === null ? (
+                  <p aria-live="polite">Loading article…</p>
+                ) : (
+                  <div dangerouslySetInnerHTML={{ __html: html }} />
+                )}
               </div>
             </div>
           </section>
         </article>
+        <CtaBand />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function About() {
+  const about = legacyPages['about-us'];
+  const home = legacyPages.home;
+  return (
+    <div className="bg-noise min-h-screen">
+      <Seo title={pageMeta['/about'].title} description={pageMeta['/about'].description} />
+      <Header />
+      <main>
+        <section className="border-b border-[hsl(var(--border))] py-20 md:py-28">
+          <div className="container-wide max-w-4xl text-center">
+            <p className="eyebrow mx-auto mb-6">About Falcon</p>
+            <h1 className="font-display text-5xl font-medium tracking-tight md:text-7xl">A practical partner for Calgary homes.</h1>
+          </div>
+        </section>
+        <section className="py-20 md:py-28">
+          <div className="container-wide max-w-3xl">
+            <div className="prose prose-invert prose-p:text-[hsl(var(--muted-foreground))] prose-headings:font-display prose-headings:text-[hsl(var(--foreground))] prose-a:text-[hsl(var(--primary))] max-w-none" dangerouslySetInnerHTML={{ __html: about?.html || home?.html || '' }} />
+          </div>
+        </section>
         <CtaBand />
       </main>
       <Footer />
@@ -1035,6 +1141,10 @@ function Contact() {
                   <a href={phoneHref} className="text-xl font-medium transition-colors hover:text-[hsl(var(--primary))]">{phone}</a>
                 </div>
                 <div>
+                  <p className="mb-1 font-mono-brand text-[10px] uppercase tracking-widest text-[hsl(var(--muted-foreground))]">Email</p>
+                  <a href={emailHref} className="text-base font-medium transition-colors hover:text-[hsl(var(--primary))]">{email}</a>
+                </div>
+                <div>
                   <p className="mb-1 font-mono-brand text-[10px] uppercase tracking-widest text-[hsl(var(--muted-foreground))]">Office (By appointment)</p>
                   <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[200px]">{address}</p>
                 </div>
@@ -1115,9 +1225,30 @@ function Router() {
         <Route path="/services/roofing"><ServicePage slug="roofing" /></Route>
         <Route path="/blog" component={Blog} />
         <Route path="/blog/:slug" component={Article} />
+        <Route path="/about" component={About} />
+        <Route path="/about-us" component={About} />
         <Route path="/gallery" component={Gallery} />
         <Route path="/contact" component={Contact} />
+        <Route path="/renovation"><ServicePage slug="home-renovations" /></Route>
+        <Route path="/landscaping-service"><ServicePage slug="landscaping" /></Route>
+        <Route path="/detached-garage-calgary"><ServicePage slug="garages" /></Route>
+        <Route path="/contact-us" component={Contact} />
+        <Route path="/projects" component={Gallery} />
+        <Route path="/portfolio/kitchen-renovation"><ServicePage slug="kitchen-renovations" /></Route>
+        <Route path="/portfolio/house-addition"><ServicePage slug="home-additions" /></Route>
+        <Route path="/portfolio/basement-development"><ServicePage slug="basement-development" /></Route>
+        <Route path="/portfolio/load-bearing-wall-removal"><ServicePage slug="load-bearing-wall-removal" /></Route>
+        <Route path="/portfolio/bathroom-renovation"><ServicePage slug="bathroom-renovations" /></Route>
+        <Route path="/portfolio/paving-stone"><ServicePage slug="paving-stones" /></Route>
+        <Route path="/portfolio/fence"><ServicePage slug="fence-installations" /></Route>
+        <Route path="/portfolio/deck"><ServicePage slug="deck-building" /></Route>
+        <Route path="/portfolio/pergola"><ServicePage slug="custom-pergolas" /></Route>
+        <Route path="/portfolio/concrete"><ServicePage slug="concrete-services" /></Route>
+        <Route path="/portfolio/retaining-wall"><ServicePage slug="retaining-walls" /></Route>
+        <Route path="/portfolio/accessory-residential-building"><ServicePage slug="accessory-residential-buildings" /></Route>
+        <Route path="/portfolio/detached-garage-portfolio"><ServicePage slug="detached-garage-builds" /></Route>
         <Route path="/services/:slug"><ServicePage slug={serviceSlug} /></Route>
+        <Route path="/:slug" component={Article} />
         <Route component={NotFound} />
       </Switch>
     </ErrorBoundary>
