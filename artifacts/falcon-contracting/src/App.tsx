@@ -100,6 +100,57 @@ const posts = [
   { slug: 'a-better-way-to-plan-a-home-renovation', category: 'Renovation', title: 'A better way to plan a home renovation', excerpt: 'How a clear scope and a steady conversation can make a renovation feel less overwhelming.', seoDescription: 'Plan a Calgary home renovation with a clearer scope, practical priorities, careful sequencing and a direct contractor conversation before work begins.', date: 'March 12, 2024', datePublished: '2024-03-12', read: '4 min read' },
 ];
 
+const featuredReviews = [
+  {
+    name: 'Vicente Stefani',
+    meta: '2 reviews · 2 photos · 2 days ago',
+    service: 'Home renovations',
+    quote: 'Shaheen and his team were excellent to deal with. They were always on time, kept us updated on schedule, and always keeping everything organized at the end of each day, which made the entire process much easier. We are very happy with the final result, and will definitely be reaching out to Shaheen again for any future project.',
+  },
+  {
+    name: 'Bernard Egan',
+    meta: '6 reviews · 5 photos · 4 weeks ago',
+    service: 'Landscaping',
+    quote: 'After several discussions, Shaheen offered suggestions that allowed me to reduce my costs, which was especially appreciated after receiving five estimates from other companies. The quality of the work truly stands out— it’s evident that they use top-notch materials you won’t find at the big box stores.',
+  },
+  {
+    name: 'Theresa Calmusky',
+    meta: '3 reviews · 2 photos · 5 weeks ago',
+    service: 'Landscaping & fencing',
+    quote: 'Everything I asked for was completed exactly as discussed, and the quality of the workmanship exceeded my expectation. The team was professional, reliable, and attentive to detail from start to finish. The quote was very reasonable, and there was no surprises throughout the project.',
+  },
+  {
+    name: 'Simon Khong',
+    meta: 'Local Guide · 265 reviews · 9 weeks ago',
+    service: 'Retaining walls & stairs',
+    quote: 'Shaheen was very upfront about his costs and kept the promises he made throughout the project. Anything damaged during the reno was fixed including the grass. I’d be happy to work with Falcon Contracting again in the future for any major yard projects.',
+  },
+  {
+    name: 'Payam Ds',
+    meta: '9 reviews · 20 weeks ago',
+    service: 'Garage build',
+    quote: 'I recently built a garage with Falcon Contracting Inc. Reasonable price and great quality. Shaheen made sure all our expectations has been met. There was few issues that has been fixed in short period of time.',
+  },
+  {
+    name: 'Andy Brar',
+    meta: '10 reviews · 6 photos · 51 weeks ago',
+    service: 'Deck construction',
+    quote: 'Incredible construction of our new deck! Great lines of communication throughout the entire project. My family and I love our new outdoor space.',
+  },
+  {
+    name: 'Lene Stewart',
+    meta: '1 review · 42 weeks ago',
+    service: 'Fencing',
+    quote: 'I had Falcon Contracting Inc do our fence and they did a great job. Everything Shaheen promised us he did. I would highly recommend him.',
+  },
+  {
+    name: 'Madhumita Mitra',
+    meta: '5 reviews · 43 weeks ago',
+    service: 'Interior painting',
+    quote: 'Shaheen and his team did a wonderful job of painting our house (interior). The work was done patiently with a lot of care. He and his team always displayed flexibility and professionalism. The outcome was excellent.',
+  },
+];
+
 const pageMeta: Record<string, { title: string; description: string }> = {
   '/': { title: 'Calgary General Contractor | Falcon Contracting Inc.', description: 'Falcon Contracting builds basements, secondary suites, renovations, kitchens, bathrooms and more for Calgary homeowners and surrounding communities.' },
   '/services/basement-development': { title: 'Basement Development Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.' },
@@ -402,7 +453,8 @@ function CtaBand() {
 function ReviewsSection() {
   return (
     <section id="reviews" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] py-20 md:py-24">
-      <div className="container-wide flex flex-col items-center text-center">
+      <div className="container-wide">
+        <div className="flex flex-col items-center text-center">
         <div className="mb-6 flex gap-1 text-[hsl(var(--primary))]">
           <Star className="fill-current" size={28} />
           <Star className="fill-current" size={28} />
@@ -416,6 +468,25 @@ function ReviewsSection() {
         <a href="https://www.google.com/search?q=Falcon+Contracting+Inc.+Calgary" target="_blank" rel="noopener noreferrer" className="mt-10 flex items-center gap-2 border-b-2 border-[hsl(var(--primary))] pb-1 text-sm font-bold uppercase tracking-widest text-[hsl(var(--foreground))] transition-colors hover:text-[hsl(var(--primary))]">
           View all Google Reviews <ExternalLink size={15} className="mb-1" />
         </a>
+        </div>
+        <div className="mt-16 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {featuredReviews.map((review) => (
+            <article key={review.name} className="flex flex-col border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-6 text-left transition-colors hover:border-[hsl(var(--primary)/.55)] md:p-7">
+              <div className="mb-6 flex items-center justify-between gap-4">
+                <Quote size={22} className="text-[hsl(var(--primary))]" />
+                <div className="flex gap-0.5 text-[hsl(var(--primary))]" aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }).map((_, index) => <Star key={index} size={13} className="fill-current" />)}
+                </div>
+              </div>
+              <p className="flex-1 text-sm leading-7 text-[hsl(var(--foreground)/.82)]">“{review.quote}”</p>
+              <div className="mt-7 border-t border-[hsl(var(--border))] pt-5">
+                <p className="font-display text-lg">{review.name}</p>
+                <p className="mt-1 font-mono-brand text-[9px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{review.meta}</p>
+                <p className="mt-3 text-[10px] font-bold uppercase tracking-[.14em] text-[hsl(var(--primary))]">{review.service}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
