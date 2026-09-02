@@ -1,11 +1,13 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter } from 'wouter';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight, Clock3, Hammer, House, Mail, MapPin, Menu, Phone, Quote, Ruler, ShieldCheck, Star, X } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight, Clock3, Hammer, House, Mail, MapPin, Menu, Phone, Quote, Ruler, ShieldCheck, Star, StarHalf, X, ExternalLink } from 'lucide-react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
+
+// Asset Imports
 import falconLogo from '@assets/Falcon_Contracting_Logo_1787963078644.webp';
 import falconWordmark from '@assets/falcon-contracting-full-wordmark.webp';
 import falconKitchen from '@assets/falcon2_1787964570371.webp';
@@ -23,15 +25,73 @@ const queryClient = new QueryClient();
 const phone = '587-435-7321';
 const phoneHref = 'tel:+15874357321';
 const address = '20 Discovery Ridge Close SW #421, Calgary, AB T3H 5X4';
-const services = [
-  { slug: 'basement-development', title: 'Basement development', short: 'Turn the lower level into the room your household is missing.', number: '01', icon: House },
-  { slug: 'secondary-suites', title: 'Secondary suites', short: 'Thoughtful, code-conscious spaces that work for family or tenants.', number: '02', icon: ShieldCheck },
-  { slug: 'home-renovations', title: 'Home renovations', short: 'Careful improvements to the way your Calgary home lives.', number: '03', icon: Hammer },
-  { slug: 'kitchens-bathrooms', title: 'Kitchens & bathrooms', short: 'Hard-working rooms, resolved down to the last finish.', number: '04', icon: Ruler },
-  { slug: 'garages', title: 'Garages', short: 'Useful, durable additions with a clean architectural line.', number: '05', icon: House },
-  { slug: 'landscaping', title: 'Landscaping', short: 'Outdoor construction that makes the whole property feel finished.', number: '06', icon: Ruler },
+
+const primaryServices = [
+  { slug: 'home-renovations', title: 'Home renovations', short: 'Careful improvements, load-bearing walls, kitchens, bathrooms, and additions.', number: '01', icon: Hammer },
+  { slug: 'basement-development', title: 'Basement development', short: 'Turn the lower level into the room your household is missing.', number: '02', icon: House },
+  { slug: 'garages', title: 'Garages', short: 'Useful, durable detached structures with a clean architectural line.', number: '03', icon: House },
+  { slug: 'landscaping', title: 'Landscaping', short: 'Concrete work, fences, decks, retaining walls, and paving stones.', number: '04', icon: Ruler },
+];
+
+const legacyServices = [
+  { slug: 'secondary-suites', title: 'Secondary suites', short: 'Thoughtful, code-conscious spaces that work for family or tenants.', number: '05', icon: ShieldCheck },
+  { slug: 'kitchens-bathrooms', title: 'Kitchens & bathrooms', short: 'Hard-working rooms, resolved down to the last finish.', number: '06', icon: Ruler },
   { slug: 'framing', title: 'Framing', short: 'A straight, considered structure for the work that follows.', number: '07', icon: Hammer },
   { slug: 'roofing', title: 'Roofing', short: 'Dependable protection, installed with an eye for the details.', number: '08', icon: ShieldCheck },
+];
+
+const services = [...primaryServices, ...legacyServices];
+
+const serviceContent: Record<string, {
+  intro: string;
+  sections: { title: string; body: string }[];
+  scope: string[];
+}> = {
+  'home-renovations': {
+    intro: 'Whole-home and focused residential renovations shaped around how the space needs to work, how the structure needs to perform, and how the finished rooms should feel together.',
+    sections: [
+      { title: 'A clear plan before demolition', body: 'Good renovation work starts by understanding the existing home. We talk through the intended use, structural conditions, priorities, finishes and practical constraints before the work begins, creating a scope that is easier to price, sequence and communicate.' },
+      { title: 'Structural and finish work under one conversation', body: 'From load-bearing wall removals and layout changes to kitchens, bathrooms and general renovations, Falcon keeps the structural decisions connected to the final result. Home additions and residential accessory units receive the same careful approach to planning, transitions and everyday function.' },
+    ],
+    scope: ['Load-bearing wall removals', 'Kitchen renovations', 'Bathroom renovations', 'General home renovations', 'Residential accessory units', 'Home additions'],
+  },
+  'basement-development': {
+    intro: 'Basement development that turns unfinished or underused square footage into a practical, comfortable part of the home.',
+    sections: [
+      { title: 'Designed around its real purpose', body: 'The best basement plan begins with how the household intends to use it. Bedrooms, family rooms, storage, utility areas and future flexibility all influence the layout. We help turn those priorities into a clear construction scope.' },
+      { title: 'Careful work below grade', body: 'Existing mechanical systems, ceiling heights, moisture conditions, egress and access all matter in a basement. Falcon approaches framing, services, finishes and transitions as one coordinated build so the lower level feels connected to the rest of the home.' },
+    ],
+    scope: ['Layout and project planning', 'Framing and interior construction', 'Family and recreation spaces', 'Bedrooms and storage', 'Durable finish coordination', 'Final detailing and cleanup'],
+  },
+  garages: {
+    intro: 'Detached garage construction planned for vehicles, storage, workshop use and the way the new structure connects to the property.',
+    sections: [
+      { title: 'More than a place to park', body: 'Vehicle clearance, storage, work areas, seasonal equipment and yard access all shape a useful garage. We begin with those needs so the footprint and interior arrangement support the way the structure will be used from day one.' },
+      { title: 'Built to belong on the property', body: 'A detached garage should feel considered alongside the home. Falcon pays attention to proportion, exterior materials, weather protection, driveway access and site relationships while keeping the construction scope straightforward.' },
+    ],
+    scope: ['Detached garage construction', 'Vehicle and storage planning', 'Workshop-ready layouts', 'Exterior material coordination', 'Weather-conscious construction', 'Driveway and yard connections'],
+  },
+  landscaping: {
+    intro: 'Construction-minded landscaping that makes outdoor areas more useful, durable and connected to the home.',
+    sections: [
+      { title: 'Outdoor work made for Calgary conditions', body: 'Exterior improvements need to manage weather, drainage, movement and everyday use—not simply look finished on installation day. We consider the base, materials and site conditions that help outdoor construction hold up.' },
+      { title: 'A complete property, beyond the front door', body: 'Concrete work, fences, decks, retaining walls and paving stones can define how a property functions. Falcon brings these pieces into a practical scope so paths, boundaries, gathering areas and grade changes feel intentional together.' },
+    ],
+    scope: ['Concrete work', 'Fences and privacy structures', 'Deck construction', 'Retaining walls', 'Paving stones and patios', 'Construction-focused landscaping'],
+  },
+};
+
+const galleryItems = [
+  { image: falconKitchen, width: 1200, height: 900, label: 'Interior · Kitchen renovation', title: 'A kitchen made for the everyday.', alt: 'Bright kitchen renovation with white cabinets, quartz counters and stainless steel appliances.' },
+  { image: falconLivingRoom, width: 1200, height: 900, label: 'Interior · Main living space', title: 'Room to gather, room to live.', alt: 'Open-concept living and dining room with a fireplace, seating and warm wood floors.' },
+  { image: falconDeck, width: 1200, height: 900, label: 'Exterior · Deck and backyard', title: 'Outdoor space with a little more purpose.', alt: 'Wood deck with white railings leading into a fenced Calgary backyard.' },
+  { image: falconExterior, width: 1200, height: 900, label: 'Exterior · Front entry', title: 'The first impression starts outside.', alt: 'Finished residential front entry with landscaping, stone, siding and a wood garage door.' },
+  { image: patioPaversAerial, width: 4032, height: 2268, label: 'Exterior · Patio pavers', title: 'A patio built for long evenings.', alt: 'Newly installed patio pavers beside raised garden beds and a privacy fence in a Calgary backyard.' },
+  { image: patioPaversFinished, width: 3024, height: 3024, label: 'Exterior · Patio installation', title: 'A clean base for outdoor living.', alt: 'Patterned patio pavers installed beside a backyard fence and raised garden bed.' },
+  { image: patioPaversGarden, width: 4032, height: 2268, label: 'Exterior · Backyard patio', title: 'More room to step outside.', alt: 'Completed backyard patio with pavers, raised garden bed and privacy fencing.' },
+  { image: frontLandscaping, width: 4000, height: 1800, label: 'Exterior · Front landscaping', title: 'A low-maintenance first impression.', alt: 'Front yard landscaping with white decorative rock, river stones and shaped evergreen shrubs.' },
+  { image: compositeDeck, width: 4000, height: 1800, label: 'Exterior · Deck renovation', title: 'A deck that feels like part of home.', alt: 'Dark composite deck with white railings beside a Calgary home.' },
+  { image: cedarFence, width: 4000, height: 1848, label: 'Exterior · Fencing', title: 'A better boundary for the backyard.', alt: 'New cedar privacy fence enclosing a sunny residential backyard.' },
 ];
 
 const posts = [
@@ -79,13 +139,16 @@ function Seo({ title, description, article = false, schemaType = 'website', serv
     const resolvedDescription = currentArticle?.seoDescription || description;
     const resolvedArticleDate = articleDate || currentArticle?.datePublished;
     const resolvedArticleCategory = articleCategory || currentArticle?.category;
+    
     document.title = resolvedTitle;
+    
     const setMeta = (name: string, content: string, property = false) => {
       const selector = property ? `meta[property="${name}"]` : `meta[name="${name}"]`;
       let tag = document.head.querySelector(selector) as HTMLMetaElement | null;
       if (!tag) { tag = document.createElement('meta'); tag.setAttribute(property ? 'property' : 'name', name); document.head.appendChild(tag); }
       tag.content = content;
     };
+    
     setMeta('description', resolvedDescription);
     setMeta('robots', 'index, follow, max-image-preview:large');
     setMeta('og:title', resolvedTitle, true);
@@ -100,11 +163,14 @@ function Seo({ title, description, article = false, schemaType = 'website', serv
     setMeta('twitter:description', resolvedDescription);
     setMeta('twitter:image', imageUrl);
     setMeta('twitter:image:alt', 'Falcon Contracting Inc. — Calgary residential construction');
+    
     let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
     canonical.href = pageUrl;
+    
     const businessId = `${siteOrigin}/#business`;
     const breadcrumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` }];
+    
     if (pathname.startsWith('/services/')) {
       breadcrumbs.push({ '@type': 'ListItem', position: 2, name: 'Services', item: `${siteOrigin}/#services` });
       breadcrumbs.push({ '@type': 'ListItem', position: 3, name: serviceName || resolvedTitle.split('|')[0].trim(), item: pageUrl });
@@ -114,6 +180,7 @@ function Seo({ title, description, article = false, schemaType = 'website', serv
     } else if (pathname !== '/') {
       breadcrumbs.push({ '@type': 'ListItem', position: 2, name: resolvedTitle.split('|')[0].trim(), item: pageUrl });
     }
+    
     const business = {
       '@type': 'GeneralContractor',
       '@id': businessId,
@@ -127,19 +194,23 @@ function Seo({ title, description, article = false, schemaType = 'website', serv
       address: { '@type': 'PostalAddress', streetAddress: '20 Discovery Ridge Close SW #421', addressLocality: 'Calgary', addressRegion: 'AB', postalCode: 'T3H 5X4', addressCountry: 'CA' },
       areaServed: ['Calgary', 'surrounding communities'],
     };
+    
     const pageEntity = resolvedSchemaType === 'service'
       ? { '@type': 'Service', '@id': `${pageUrl}#service`, name: serviceName || resolvedTitle.split('|')[0].trim(), description: resolvedDescription, provider: { '@id': businessId }, areaServed: 'Calgary and surrounding communities', mainEntityOfPage: pageUrl }
       : resolvedSchemaType === 'article'
         ? { '@type': 'BlogPosting', '@id': `${pageUrl}#article`, headline: resolvedTitle.split('|')[0].trim(), description: resolvedDescription, datePublished: resolvedArticleDate, articleSection: resolvedArticleCategory, author: { '@id': businessId }, publisher: { '@id': businessId }, mainEntityOfPage: pageUrl }
         : { '@type': 'WebPage', '@id': `${pageUrl}#webpage`, name: resolvedTitle, description: resolvedDescription, isPartOf: { '@id': `${siteOrigin}/#website` } };
+        
     const scriptId = 'falcon-jsonld';
     document.getElementById(scriptId)?.remove();
     const script = document.createElement('script');
     script.id = scriptId; script.type = 'application/ld+json';
     script.text = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, { '@type': 'WebSite', '@id': `${siteOrigin}/#website`, name: 'Falcon Contracting Inc.', url: `${siteOrigin}/`, publisher: { '@id': businessId } }, pageEntity, { '@type': 'BreadcrumbList', itemListElement: breadcrumbs }] });
     document.head.appendChild(script);
+    
     return () => document.getElementById(scriptId)?.remove();
   }, [title, description, article, schemaType, serviceName, articleDate, articleCategory, location]);
+  
   return null;
 }
 
@@ -148,89 +219,82 @@ function Header() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [location] = useLocation();
+  
   useEffect(() => {
     setOpen(false);
     setServicesOpen(false);
     setContactOpen(false);
   }, [location]);
+  
   return (
-    <header className="sticky top-0 z-40 border-b border-[hsl(var(--border))] bg-[hsl(var(--background)/.94)] backdrop-blur-md">
-      <div className="container-wide relative flex h-[82px] items-center justify-between gap-5">
-        <Link href="/" className="flex items-center gap-3" data-testid="link-header-logo">
-          <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="48" height="48" className="h-12 w-12 rounded-full object-cover object-top" data-testid="img-header-logo" />
-          <span className="hidden text-[11px] font-bold uppercase tracking-[.22em] text-[hsl(var(--foreground))] sm:block">Falcon<br /><span className="font-mono-brand font-normal tracking-[.12em] text-[hsl(var(--muted-foreground))]">Contracting Inc.</span></span>
+    <header className="sticky top-0 z-40 border-b border-[hsl(var(--border))] bg-[hsl(var(--background)/.95)] backdrop-blur-lg">
+      <div className="container-wide relative flex h-20 items-center justify-between gap-5">
+        <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-90" data-testid="link-header-logo">
+          <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="48" height="48" className="h-11 w-11 rounded-full border-2 border-[hsl(var(--primary))] object-cover object-top" data-testid="img-header-logo" />
+          <span className="hidden text-xs font-bold uppercase tracking-[.2em] text-[hsl(var(--foreground))] sm:block">Falcon<br /><span className="font-mono-brand font-normal tracking-[.1em] text-[hsl(var(--muted-foreground))]">Contracting Inc.</span></span>
         </Link>
-        <nav className="hidden items-center gap-1 rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--muted)/.32)] p-1 lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 rounded-full bg-[hsl(var(--card))] px-1 py-1 shadow-sm lg:flex" aria-label="Primary navigation">
           <div className="relative">
-            <button type="button" onClick={() => { setServicesOpen(!servicesOpen); setContactOpen(false); }} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${servicesOpen ? 'bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]' : 'text-[hsl(var(--foreground)/.8)] hover:text-[hsl(var(--primary))]'}`} aria-expanded={servicesOpen} aria-haspopup="true" data-testid="button-nav-services">Services <ChevronDown size={15} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
-            {servicesOpen && <div className="absolute left-1/2 top-[calc(100%+1rem)] z-50 w-[340px] -translate-x-1/2 border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3 shadow-xl" role="menu" data-testid="menu-services-dropdown">
-              <div className="border-b border-[hsl(var(--border))] px-3 pb-3">
-                <p className="eyebrow text-[hsl(var(--muted-foreground))]">What we build</p>
-                <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">Residential construction for Calgary homes.</p>
+            <button type="button" onClick={() => { setServicesOpen(!servicesOpen); setContactOpen(false); }} className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold transition-colors ${servicesOpen ? 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))]'}`} aria-expanded={servicesOpen} aria-haspopup="true" data-testid="button-nav-services">Services <ChevronDown size={14} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
+            {servicesOpen && (
+              <div className="absolute left-1/2 top-[calc(100%+1rem)] z-50 w-[360px] -translate-x-1/2 border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-2xl" role="menu" data-testid="menu-services-dropdown">
+                <div className="border-b border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-3">
+                  <p className="eyebrow text-[hsl(var(--primary))]">What we build</p>
+                  <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">Residential construction for Calgary homes.</p>
+                </div>
+                <div className="grid p-2">
+                  {primaryServices.map((service) => (
+                    <Link key={service.slug} href={`/services/${service.slug}`} className="group flex items-center justify-between rounded px-4 py-3 text-sm font-medium transition-colors hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--primary))]" role="menuitem" data-testid={`link-dropdown-${service.slug}`}>
+                      <span>{service.title}</span>
+                      <ArrowUpRight size={15} className="opacity-0 transition-opacity group-hover:opacity-100" />
+                    </Link>
+                  ))}
+                </div>
               </div>
-              <div className="grid gap-1 pt-2">
-                {services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} className="group flex items-center justify-between px-3 py-2.5 text-sm transition-colors hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--primary))]" role="menuitem" data-testid={`link-dropdown-${service.slug}`}><span>{service.title}</span><ArrowUpRight size={14} className="opacity-0 transition-opacity group-hover:opacity-100" /></Link>)}
-              </div>
-            </div>}
+            )}
           </div>
-          <Link href="/blog" className="rounded-full px-4 py-2.5 text-sm font-medium text-[hsl(var(--foreground)/.8)] transition-colors hover:bg-[hsl(var(--background))] hover:text-[hsl(var(--primary))]" data-testid="link-nav-blog">Blog</Link>
-          <Link href="/gallery" className="rounded-full px-4 py-2.5 text-sm font-medium text-[hsl(var(--foreground)/.8)] transition-colors hover:bg-[hsl(var(--background))] hover:text-[hsl(var(--primary))]" data-testid="link-nav-gallery">Gallery</Link>
-          <Link href="/contact" className="rounded-full px-4 py-2.5 text-sm font-medium text-[hsl(var(--foreground)/.8)] transition-colors hover:bg-[hsl(var(--background))] hover:text-[hsl(var(--primary))]" data-testid="link-nav-contact">Contact us</Link>
+          <Link href="/gallery" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-gallery">Gallery</Link>
+          <Link href="/blog" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-blog">Blog</Link>
+          <Link href="/contact" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-contact">Contact us</Link>
         </nav>
-        <div className="flex items-center gap-3">
-          <a href={phoneHref} className="hidden items-center gap-2 text-sm font-semibold xl:flex" data-testid="link-header-phone"><Phone size={15} className="text-[hsl(var(--primary))]" /> {phone}</a>
-          <button type="button" onClick={() => { setContactOpen(!contactOpen); setServicesOpen(false); }} className={`hidden items-center gap-2 rounded-full px-4 py-3 text-xs font-bold uppercase tracking-[.12em] transition-all hover:-translate-y-0.5 md:flex ${contactOpen ? 'bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]' : 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]'}`} aria-expanded={contactOpen} aria-haspopup="dialog" data-testid="button-header-contact">{contactOpen ? 'Close form' : 'Quick quote'} <ArrowUpRight size={14} /></button>
-          <button type="button" onClick={() => setOpen(!open)} className="rounded-sm border border-[hsl(var(--border))] p-2.5 lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} data-testid="button-mobile-menu">{open ? <X size={21} /> : <Menu size={21} />}</button>
+        <div className="flex items-center gap-4">
+          <a href={phoneHref} className="hidden items-center gap-2 text-sm font-bold tracking-wider text-[hsl(var(--foreground))] transition-colors hover:text-[hsl(var(--primary))] xl:flex" data-testid="link-header-phone"><Phone size={16} className="text-[hsl(var(--primary))]" /> {phone}</a>
+          <button type="button" onClick={() => { setContactOpen(!contactOpen); setServicesOpen(false); }} className={`hidden items-center gap-2 px-6 py-3 text-[11px] font-extrabold uppercase tracking-[.15em] transition-transform hover:-translate-y-0.5 md:flex ${contactOpen ? 'bg-[hsl(var(--card))] text-[hsl(var(--foreground))]' : 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]'}`} aria-expanded={contactOpen} aria-haspopup="dialog" data-testid="button-header-quote">{contactOpen ? 'Close form' : 'Quick Quote'} <ArrowUpRight size={14} /></button>
+          <button type="button" onClick={() => setOpen(!open)} className="p-2 lg:hidden text-[hsl(var(--primary))]" aria-label={open ? 'Close menu' : 'Open menu'} data-testid="button-mobile-menu">{open ? <X size={24} /> : <Menu size={24} />}</button>
         </div>
-        {contactOpen && <div className="absolute right-0 top-[calc(100%+0.75rem)] z-50 w-[min(390px,calc(100vw-2rem))] border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-5 shadow-xl md:p-6" role="dialog" aria-label="Quick quote contact form" data-testid="header-contact-panel"><HeaderContactForm /></div>}
+        {contactOpen && <div className="absolute right-0 top-[calc(100%+.75rem)] z-50 hidden w-[min(410px,calc(100vw-2rem))] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 shadow-2xl md:block" role="dialog" aria-label="Quick quote form" data-testid="header-contact-panel"><QuickQuoteForm idPrefix="header" /></div>}
       </div>
-      {open && <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--background))] px-5 py-5 lg:hidden">
-        <nav className="container-wide grid gap-1" aria-label="Mobile navigation">
-          <button type="button" onClick={() => setServicesOpen(!servicesOpen)} className="flex items-center justify-between border-b border-[hsl(var(--border))] py-3 text-left font-display text-xl" aria-expanded={servicesOpen} data-testid="button-mobile-services">Services <ChevronDown size={20} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
-          {servicesOpen && <div className="grid border-b border-[hsl(var(--border))] pb-2 pt-1" data-testid="menu-mobile-services">{services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} className="flex items-center justify-between py-2.5 text-sm text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))]" data-testid={`link-mobile-service-${service.slug}`}>{service.title}<ArrowUpRight size={14} /></Link>)}</div>}
-          <Link href="/blog" className="border-b border-[hsl(var(--border))] py-3 font-display text-xl" data-testid="link-mobile-blog">Blog</Link>
-          <Link href="/gallery" className="border-b border-[hsl(var(--border))] py-3 font-display text-xl" data-testid="link-mobile-gallery">Gallery</Link>
-          <Link href="/contact" className="border-b border-[hsl(var(--border))] py-3 font-display text-xl" data-testid="link-mobile-contact">Contact us</Link>
-          <button type="button" onClick={() => setContactOpen(!contactOpen)} className="mt-4 flex items-center justify-center bg-[hsl(var(--primary))] py-3 text-xs font-bold uppercase tracking-[.14em]" aria-expanded={contactOpen} data-testid="button-mobile-contact">Request a quote <ArrowUpRight size={14} className="ml-2" /></button>
-          {contactOpen && <div className="mt-4 border border-[hsl(var(--border))] p-4" data-testid="mobile-contact-panel"><HeaderContactForm /></div>}
-        </nav>
-      </div>}
+      {open && (
+        <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--background))] px-5 py-6 lg:hidden">
+          <nav className="container-wide grid gap-2" aria-label="Mobile navigation">
+            <button type="button" onClick={() => setServicesOpen(!servicesOpen)} className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-4 pt-2 text-left font-display text-2xl font-medium" aria-expanded={servicesOpen} data-testid="button-mobile-services">Services <ChevronDown size={22} className={`transition-transform text-[hsl(var(--primary))] ${servicesOpen ? 'rotate-180' : ''}`} /></button>
+            {servicesOpen && (
+              <div className="grid border-b border-[hsl(var(--border))] pb-3 pt-2 pl-4" data-testid="menu-mobile-services">
+                {primaryServices.map((service) => (
+                  <Link key={service.slug} href={`/services/${service.slug}`} className="flex items-center justify-between py-3 text-base text-[hsl(var(--foreground)/.8)] hover:text-[hsl(var(--primary))]" data-testid={`link-mobile-service-${service.slug}`}>{service.title}<ArrowUpRight size={16} /></Link>
+                ))}
+              </div>
+            )}
+            <Link href="/gallery" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-gallery">Gallery</Link>
+            <Link href="/blog" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-blog">Blog</Link>
+            <Link href="/contact" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-contact">Contact us</Link>
+            <button type="button" onClick={() => setContactOpen(!contactOpen)} className="mt-6 flex items-center justify-center bg-[hsl(var(--primary))] py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))]" aria-expanded={contactOpen} data-testid="button-mobile-quote">Request a Quote <ArrowUpRight size={15} className="ml-2" /></button>
+            {contactOpen && <div className="mt-4 border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5" data-testid="mobile-contact-panel"><QuickQuoteForm idPrefix="mobile" /></div>}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
 
-function HeaderContactForm() {
+function QuickQuoteForm({ idPrefix }: { idPrefix: string }) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const missing = ['name', 'phone', 'projectType'].some((field) => !String(form.get(field) ?? '').trim());
-    if (missing) { setError(true); setSubmitted(false); return; }
-    setError(false);
-    setSubmitted(true);
-    event.currentTarget.reset();
-  };
-  if (submitted) return <div data-testid="status-header-form-success"><p className="eyebrow text-[hsl(var(--primary))]">Message received</p><p className="mt-3 font-display text-2xl leading-tight">Thanks — we’ll talk through the next step.</p><p className="mt-3 text-xs leading-5 text-[hsl(var(--muted-foreground))]">For anything urgent, call <a href={phoneHref} className="font-semibold underline">{phone}</a>.</p></div>;
-  return <form onSubmit={submit} className="grid gap-3" noValidate>
-    <div className="mb-1"><p className="eyebrow text-[hsl(var(--primary))]">Start a project conversation</p><p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Tell us the basics and Falcon will help you find the next useful step.</p></div>
-    <input name="name" placeholder="Your name" required aria-label="Your name" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))]" data-testid="header-input-name" />
-    <input name="phone" placeholder="Phone number" required aria-label="Phone number" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))]" data-testid="header-input-phone" />
-    <select name="projectType" defaultValue="" required aria-label="Project type" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none focus:border-[hsl(var(--primary))]" data-testid="header-select-project"><option value="" disabled>What are you planning?</option>{services.map((service) => <option key={service.slug} value={service.title}>{service.title}</option>)}</select>
-    {error && <p className="text-xs text-[hsl(var(--destructive))]" data-testid="status-header-form-error">Please add your name, phone number and project type.</p>}
-    <button type="submit" className="mt-1 inline-flex items-center justify-center gap-2 bg-[hsl(var(--primary))] px-4 py-3 text-xs font-bold uppercase tracking-[.12em]" data-testid="button-header-submit">Send request <ArrowUpRight size={14} /></button>
-    <p className="text-[10px] leading-4 text-[hsl(var(--muted-foreground))]">Prefer a full project brief? <Link href="/contact" className="font-semibold underline underline-offset-2">Open the full form</Link>.</p>
-  </form>;
-}
-
-function HeroContactForm() {
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState(false);
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const requiredFields = ['name', 'phone', 'projectType', 'message'];
-    if (requiredFields.some((field) => !String(form.get(field) ?? '').trim())) {
+    if (missing) {
       setError(true);
       setSubmitted(false);
       return;
@@ -240,122 +304,57 @@ function HeroContactForm() {
     event.currentTarget.reset();
   };
 
-  return <div className="relative min-h-[560px] overflow-hidden bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]">
-    <div className="absolute inset-0 soft-grid opacity-20" />
-    <div className="absolute -right-10 -top-16 h-64 w-64 rounded-full border border-[hsl(var(--primary)/.45)]" />
-    <div className="absolute -right-2 -top-8 h-48 w-48 rounded-full border border-[hsl(var(--primary)/.2)]" />
-    <span className="absolute right-7 top-7 font-mono-brand text-5xl text-[hsl(var(--primary)/.22)]">F</span>
-    <div className="relative z-10 flex min-h-[560px] flex-col justify-end p-7 pb-28 pt-28 md:p-9 md:pb-28 md:pt-32">
-      {submitted ? <div className="border-l-2 border-[hsl(var(--primary))] pl-5" data-testid="status-hero-form-success"><p className="eyebrow text-[hsl(var(--primary))]">Message received</p><h2 className="mt-4 max-w-sm font-display text-4xl leading-tight">We have the shape of it.</h2><p className="mt-4 max-w-sm text-sm leading-6 text-[hsl(var(--secondary-foreground)/.68)]">Thanks for reaching out. For anything urgent, call Falcon directly at <a href={phoneHref} className="font-semibold underline">{phone}</a>.</p><button type="button" onClick={() => setSubmitted(false)} className="mt-7 text-xs font-bold uppercase tracking-[.12em] underline underline-offset-4" data-testid="button-hero-submit-another">Send another request</button></div> : <form onSubmit={submit} className="grid gap-3" noValidate>
-        <div className="mb-3 border-l-2 border-[hsl(var(--primary))] pl-4"><p className="eyebrow text-[hsl(var(--primary))]">Start a project conversation</p><h2 className="mt-3 max-w-sm font-display text-3xl leading-tight md:text-4xl">Tell us about the space you have in mind.</h2></div>
-        <div className="grid gap-3 sm:grid-cols-2"><input name="name" required placeholder="Your name" aria-label="Your name" className="h-11 border border-[hsl(var(--secondary-foreground)/.2)] bg-[hsl(var(--secondary-foreground)/.08)] px-3 text-sm text-[hsl(var(--secondary-foreground))] outline-none placeholder:text-[hsl(var(--secondary-foreground)/.55)] focus:border-[hsl(var(--primary))]" data-testid="hero-input-name" /><input name="phone" required placeholder="Phone number" aria-label="Phone number" className="h-11 border border-[hsl(var(--secondary-foreground)/.2)] bg-[hsl(var(--secondary-foreground)/.08)] px-3 text-sm text-[hsl(var(--secondary-foreground))] outline-none placeholder:text-[hsl(var(--secondary-foreground)/.55)] focus:border-[hsl(var(--primary))]" data-testid="hero-input-phone" /></div>
-        <div className="grid gap-3 sm:grid-cols-[1fr_1.3fr]"><select name="projectType" defaultValue="" required aria-label="Project type" className="h-11 min-w-0 border border-[hsl(var(--secondary-foreground)/.2)] bg-[hsl(var(--secondary-foreground)/.08)] px-3 text-sm text-[hsl(var(--secondary-foreground))] outline-none focus:border-[hsl(var(--primary))]" data-testid="hero-select-project"><option value="" disabled className="text-[hsl(var(--foreground))]">Project type</option>{services.map((service) => <option key={service.slug} value={service.title} className="text-[hsl(var(--foreground))]">{service.title}</option>)}</select><input name="message" required placeholder="What are you hoping to change?" aria-label="Project details" className="h-11 min-w-0 border border-[hsl(var(--secondary-foreground)/.2)] bg-[hsl(var(--secondary-foreground)/.08)] px-3 text-sm text-[hsl(var(--secondary-foreground))] outline-none placeholder:text-[hsl(var(--secondary-foreground)/.55)] focus:border-[hsl(var(--primary))]" data-testid="hero-input-message" /></div>
-        {error && <p className="text-xs text-[hsl(var(--primary))]" data-testid="status-hero-form-error">Please add your name, phone, project type and a short project note.</p>}
-         <div className="mt-2 flex flex-wrap items-center gap-4"><button type="submit" className="inline-flex items-center gap-2 bg-[hsl(var(--primary))] px-4 py-3 text-xs font-bold uppercase tracking-[.12em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-0.5" data-testid="button-hero-submit">Send project note <ArrowUpRight size={14} /></button></div>
-      </form>}
-    </div>
-  </div>;
+  if (submitted) {
+    return <div className="py-3" data-testid={`status-${idPrefix}-quick-quote-success`}><Check size={28} className="text-[hsl(var(--primary))]" /><h3 className="mt-5 font-display text-2xl">Thanks — we have the basics.</h3><p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Falcon can take the conversation from here. For anything urgent, call <a href={phoneHref} className="font-semibold text-[hsl(var(--primary))] underline">{phone}</a>.</p><button type="button" onClick={() => setSubmitted(false)} className="mt-6 text-[10px] font-bold uppercase tracking-[.14em] text-[hsl(var(--primary))] underline underline-offset-4" data-testid={`button-${idPrefix}-send-another-quote`}>Send another note</button></div>;
+  }
+
+  return <form onSubmit={submit} className="grid gap-3" noValidate>
+    <div className="mb-2"><p className="eyebrow">Start a project conversation</p><p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Tell us the basics and we’ll help you find the next useful step.</p></div>
+    <input name="name" placeholder="Your name" required aria-label="Your name" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))]" data-testid={`input-${idPrefix}-quick-quote-name`} />
+    <input name="phone" type="tel" placeholder="Phone number" required aria-label="Phone number" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))]" data-testid={`input-${idPrefix}-quick-quote-phone`} />
+    <select name="projectType" defaultValue="" required aria-label="Project type" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none focus:border-[hsl(var(--primary))]" data-testid={`select-${idPrefix}-quick-quote-project`}><option value="" disabled>What are you planning?</option>{primaryServices.map((service) => <option key={service.slug} value={service.title}>{service.title}</option>)}</select>
+    {error && <p className="text-xs text-[hsl(var(--destructive))]" data-testid={`status-${idPrefix}-quick-quote-error`}>Please add your name, phone number and project type.</p>}
+    <button type="submit" className="mt-1 inline-flex items-center justify-center gap-2 bg-[hsl(var(--primary))] px-4 py-3 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]" data-testid={`button-${idPrefix}-submit-quick-quote`}>Send project note <ArrowUpRight size={14} /></button>
+    <Link href="/contact" className="text-center text-[10px] font-semibold uppercase tracking-[.1em] text-[hsl(var(--muted-foreground))] underline underline-offset-4" data-testid={`link-${idPrefix}-full-project-form`}>Open the full project form</Link>
+  </form>;
 }
 
 function Footer() {
-  return <footer className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]">
-    <div className="container-wide grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr] md:py-20">
-      <div>
-        <img src={falconWordmark} alt="Falcon Contracting Inc. logo" width="1000" height="343" loading="lazy" className="mb-7 h-auto w-64 max-w-full object-contain object-left" data-testid="img-footer-logo" />
-        <p className="max-w-xs text-sm leading-7 text-[hsl(var(--secondary-foreground)/.68)]">Dependable residential construction for Calgary homes, with a clear conversation from first call to final detail.</p>
+  return (
+    <footer className="border-t border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))]">
+      <div className="container-wide grid gap-16 py-20 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="max-w-sm">
+          <img src={falconWordmark} alt="Falcon Contracting Inc. logo" width="1000" height="343" loading="lazy" className="mb-8 h-auto w-56 max-w-full object-contain object-left invert" data-testid="img-footer-logo" />
+          <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">Compact, capable, and grounded residential construction for Calgary homeowners. A clear conversation from the first call to the final detail.</p>
+        </div>
+        <div>
+          <p className="eyebrow mb-6">Explore</p>
+          <div className="grid gap-4 text-sm font-medium">
+            {primaryServices.map(service => (
+               <Link key={service.slug} href={`/services/${service.slug}`} className="transition-colors hover:text-[hsl(var(--primary))]" data-testid={`link-footer-${service.slug}`}>{service.title}</Link>
+            ))}
+            <Link href="/gallery" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-gallery">Gallery</Link>
+            <Link href="/contact" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-contact-page">Contact us</Link>
+          </div>
+        </div>
+        <div>
+          <p className="eyebrow mb-6">Talk to Falcon</p>
+          <div className="grid gap-5 text-sm font-medium">
+            <a href={phoneHref} className="flex items-center gap-3 text-lg transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-phone"><Phone size={18} className="text-[hsl(var(--primary))]" /> {phone}</a>
+            <p className="flex items-start gap-3 leading-relaxed text-[hsl(var(--muted-foreground))]"><MapPin size={18} className="mt-1 shrink-0 text-[hsl(var(--primary))]" />{address}</p>
+            <Link href="/contact" className="mt-3 inline-flex w-fit items-center gap-2 border-b-2 border-[hsl(var(--primary))] pb-1 text-sm font-bold uppercase tracking-wider text-[hsl(var(--primary))]" data-testid="link-footer-contact">Start a project <ArrowRight size={15} /></Link>
+          </div>
+        </div>
       </div>
-      <div><p className="eyebrow mb-5 text-[hsl(var(--secondary-foreground)/.55)]">Explore</p><div className="grid gap-3 text-sm"><Link href="/services/basement-development" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-basements">Basement development</Link><Link href="/services/secondary-suites" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-suites">Secondary suites</Link><Link href="/services/home-renovations" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-renovations">Home renovations</Link><Link href="/services/kitchens-bathrooms" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-kitchens">Kitchens & bathrooms</Link><Link href="/blog" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-blog">Blog</Link><Link href="/gallery" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-gallery">Gallery</Link><Link href="/contact" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-contact-page">Contact us</Link></div></div>
-      <div><p className="eyebrow mb-5 text-[hsl(var(--secondary-foreground)/.55)]">Talk to Falcon</p><div className="grid gap-4 text-sm"><a href={phoneHref} className="flex items-center gap-3 hover:text-[hsl(var(--primary))]" data-testid="link-footer-phone"><Phone size={16} className="text-[hsl(var(--primary))]" /> {phone}</a><p className="flex items-start gap-3 leading-6 text-[hsl(var(--secondary-foreground)/.72)]"><MapPin size={16} className="mt-1 shrink-0 text-[hsl(var(--primary))]" />{address}</p><Link href="/contact" className="mt-2 inline-flex w-fit items-center gap-2 border-b border-[hsl(var(--primary))] pb-1 font-bold" data-testid="link-footer-contact">Start a conversation <ArrowRight size={15} /></Link></div></div>
-    </div>
-    <div className="border-t border-[hsl(var(--secondary-foreground)/.14)]"><div className="container-wide flex flex-col justify-between gap-2 py-5 text-[10px] uppercase tracking-[.13em] text-[hsl(var(--secondary-foreground)/.45)] sm:flex-row"><span>© 2026 Falcon Contracting Inc.</span><span>Calgary & surrounding communities</span></div></div>
-  </footer>;
-}
-
-function ButtonLink({ href, children, dark = false }: { href: string; children: ReactNode; dark?: boolean }) {
-  return <Link href={href} className={`group inline-flex items-center gap-3 px-5 py-3.5 text-xs font-bold uppercase tracking-[.13em] transition-all hover:-translate-y-0.5 ${dark ? 'bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]' : 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]'}`} data-testid={`link-cta-${href.replaceAll('/', '-').replace(/^-/, '')}`}>{children}<ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link>;
-}
-
-function PhotoReady({ label = 'Project photography coming soon', className = '' }: { label?: string; className?: string }) {
-  return <div className={`relative min-h-[290px] overflow-hidden bg-[hsl(var(--secondary))] ${className}`}><div className="absolute inset-0 soft-grid opacity-20" /><div className="absolute -right-10 -top-16 h-64 w-64 rounded-full border border-[hsl(var(--primary)/.45)]" /><div className="absolute -right-2 -top-8 h-48 w-48 rounded-full border border-[hsl(var(--primary)/.2)]" /><div className="absolute bottom-8 left-8 border-l-2 border-[hsl(var(--primary))] pl-3"><p className="eyebrow text-[hsl(var(--secondary-foreground)/.6)]">{label}</p><p className="mt-2 max-w-[180px] font-display text-xl leading-tight text-[hsl(var(--secondary-foreground))]">The work will speak for itself.</p></div><span className="absolute right-7 top-7 font-mono-brand text-5xl text-[hsl(var(--primary)/.22)]">F</span></div>;
-}
-
-function SectionIntro({ kicker, title, body, light = false }: { kicker: string; title: string; body?: string; light?: boolean }) {
-  return <div className={light ? 'text-[hsl(var(--secondary-foreground))]' : ''}><p className={`eyebrow mb-5 ${light ? 'text-[hsl(var(--primary))]' : ''}`}>{kicker}</p><h2 className="max-w-3xl font-display text-4xl font-semibold leading-[1.02] tracking-[-.04em] md:text-6xl">{title}</h2>{body && <p className={`mt-6 max-w-xl text-base leading-7 ${light ? 'text-[hsl(var(--secondary-foreground)/.68)]' : 'text-[hsl(var(--muted-foreground))]'}`}>{body}</p>}</div>;
-}
-
-function Home() {
-  return <div className="grain"><Seo title={pageMeta['/'].title} description={pageMeta['/'].description} /><Header /><main>
-    <section className="relative overflow-hidden border-b border-[hsl(var(--border))]">
-      <div className="container-wide grid min-h-[640px] items-center gap-12 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
-        <div className="relative z-10 reveal"><p className="eyebrow mb-7 flex items-center gap-3"><span className="gold-rule" /> Calgary, Alberta · Since 2021</p><h1 className="max-w-3xl font-display text-[clamp(3.5rem,8vw,7.8rem)] font-semibold leading-[.86] tracking-[-.075em]">Build the<br /><span className="text-[hsl(var(--primary))]">next</span> chapter.</h1><p className="mt-8 max-w-md text-lg leading-8 text-[hsl(var(--muted-foreground))]">Basements, suites, renovations and the residential work in between — built with a steady hand in Calgary.</p><div className="mt-10 flex flex-wrap items-center gap-5"><ButtonLink href="/contact">Request a quote</ButtonLink><a href="#services" className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em]" data-testid="link-hero-services">See what we build <ArrowDownRight size={16} className="text-[hsl(var(--primary))] transition-transform group-hover:translate-y-1" /></a></div></div>
-        <div className="relative reveal reveal-d2"><div className="absolute -left-5 top-12 z-10 hidden border border-[hsl(var(--primary)/.5)] bg-[hsl(var(--background))] px-4 py-3 sm:block"><p className="font-mono-brand text-[10px] uppercase tracking-[.15em] text-[hsl(var(--muted-foreground))]">Google Business Profile</p><div className="mt-2 flex items-center gap-2"><span className="font-display text-2xl">4.5</span><span className="flex gap-0.5 text-[hsl(var(--primary))]">{[1,2,3,4,5].map((n) => <Star key={n} size={13} fill="currentColor" />)}</span><span className="text-xs text-[hsl(var(--muted-foreground))]">51 reviews</span></div></div><HeroContactForm /><div className="absolute bottom-6 right-6 flex h-20 w-20 items-center justify-center rounded-full bg-[hsl(var(--primary))] text-center text-[10px] font-bold uppercase leading-3 tracking-[.1em] text-[hsl(var(--primary-foreground))]">Calgary<br />built</div></div>
+      <div className="border-t border-[hsl(var(--border))]">
+        <div className="container-wide flex flex-col justify-between gap-4 py-6 text-[10px] uppercase tracking-[.15em] text-[hsl(var(--muted-foreground))] sm:flex-row">
+          <span>© {new Date().getFullYear()} Falcon Contracting Inc.</span>
+          <span>Calgary & surrounding communities</span>
+        </div>
       </div>
-      <div className="pointer-events-none absolute -bottom-16 -right-20 font-display text-[18rem] font-bold leading-none text-[hsl(var(--foreground)/.025)]">F</div>
-    </section>
-    <section className="border-b border-[hsl(var(--border))] bg-[hsl(var(--muted)/.48)]"><div className="container-wide grid gap-8 py-12 md:grid-cols-[1.1fr_1fr_1fr] md:items-center md:py-14"><p className="font-display text-2xl leading-tight md:text-3xl">A capable crew for homes that deserve more thought.</p><div className="flex gap-4"><span className="font-display text-5xl text-[hsl(var(--primary))]">4.5</span><div><div className="flex gap-0.5 text-[hsl(var(--primary))]">{[1,2,3,4,5].map((n) => <Star key={n} size={15} fill="currentColor" />)}</div><p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">51 Google reviews</p></div></div><p className="border-l border-[hsl(var(--border))] pl-5 text-sm leading-6 text-[hsl(var(--muted-foreground))]">A local general contractor serving Calgary and surrounding communities.</p></div></section>
-    <section id="services" className="container-wide py-20 md:py-28"><div className="grid gap-12 md:grid-cols-[.75fr_1.25fr]"><SectionIntro kicker="01 / What we do" title="The right work, done properly." body="Our focus is residential construction that improves how your home works — and holds up to living in." /><div className="grid gap-x-8 sm:grid-cols-2">{services.slice(0, 6).map((service) => <ServiceRow key={service.slug} service={service} />)}</div></div></section>
-    <section className="bg-[hsl(var(--secondary))] py-20 md:py-28"><div className="container-wide grid gap-14 lg:grid-cols-[.9fr_1.1fr] lg:items-end"><SectionIntro light kicker="02 / How we work" title="No disappearing act. No guessing game." body="Good construction is a clear process. We keep the conversation direct, the site considered and the details accounted for." /><div className="grid gap-8 sm:grid-cols-3">{[['01','Listen','We start with the way you want to live in the space.'],['02','Plan','The scope gets clearer before the work gets louder.'],['03','Build','A steady crew, careful execution, honest updates.']].map(([n,t,b]) => <div key={n} className="border-t border-[hsl(var(--secondary-foreground)/.2)] pt-5"><span className="font-mono-brand text-xs text-[hsl(var(--primary))]">{n}</span><h3 className="mt-8 font-display text-2xl text-[hsl(var(--secondary-foreground))]">{t}</h3><p className="mt-3 text-sm leading-6 text-[hsl(var(--secondary-foreground)/.62)]">{b}</p></div>)}</div></div></section>
-    <section className="container-wide grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.1fr] lg:items-center"><PhotoReady label="A blank canvas, deliberately" className="min-h-[400px]" /><div><SectionIntro kicker="03 / A local perspective" title="Built in Calgary. Mindful of Calgary living." body="Founded in 2021, Falcon Contracting Inc. is a small local team supported by trusted subcontractors. We are building a dependable rhythm of basement, suite and renovation work — one home at a time." /><div className="mt-8 flex items-center gap-4 border-t border-[hsl(var(--border))] pt-5"><Clock3 size={18} className="text-[hsl(var(--primary))]" /><p className="text-sm text-[hsl(var(--muted-foreground))]">Currently booking approximately two months out. Timing varies by scope and season.</p></div></div></section>
-    <section className="border-y border-[hsl(var(--border))] bg-[hsl(var(--muted)/.45)]"><div className="container-wide grid gap-10 py-16 md:grid-cols-[.8fr_1.2fr] md:py-20"><div><SectionIntro kicker="04 / The word on the street" title="See what Calgary homeowners are saying." /><a href="https://www.google.com/search?q=Falcon+Contracting+Inc+Calgary+reviews" target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] underline decoration-[hsl(var(--primary))] underline-offset-4" data-testid="link-google-reviews">View all Google reviews <ArrowUpRight size={14} /></a></div><div className="flex flex-col justify-center border-l-0 border-[hsl(var(--border))] pl-0 md:border-l md:pl-12"><Quote size={30} className="text-[hsl(var(--primary))]" /><p className="mt-5 max-w-xl font-display text-3xl leading-tight md:text-4xl">“The best proof is a home that feels better every day.”</p><p className="mt-5 text-xs uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">Falcon’s standard, not a fabricated testimonial</p></div></div></section>
-    <section className="container-wide py-20 md:py-28"><div className="grid gap-12 lg:grid-cols-[1fr_.8fr]"><div><SectionIntro kicker="05 / Where we work" title="Calgary and the communities around it." body="From Discovery Ridge across the city, we bring a local perspective to residential construction. Tell us where your home is and what you have in mind." /><div className="mt-8 flex flex-wrap gap-2">{['Calgary', 'Discovery Ridge', 'Signal Hill', 'Springbank', 'Aspen Woods', 'West Springs', 'And surrounding communities'].map((area) => <span key={area} className="border border-[hsl(var(--border))] px-3 py-2 text-xs text-[hsl(var(--muted-foreground))]">{area}</span>)}</div></div><div className="relative min-h-[290px] overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--muted)/.5)] p-7"><div className="absolute inset-6 border border-[hsl(var(--primary)/.45)]" /><div className="absolute inset-12 soft-grid opacity-25" /><MapPin className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[hsl(var(--primary))]" size={34} /><p className="absolute bottom-7 left-7 font-mono-brand text-[10px] uppercase tracking-[.15em] text-[hsl(var(--muted-foreground))]">Alberta · YYC</p></div></div></section>
-    <CtaBand />
-  </main><Footer /></div>;
+    </footer>
+  );
 }
-
-function ServiceRow({ service }: { service: typeof services[number] }) {
-  const Icon = service.icon;
-  return <Link href={`/services/${service.slug}`} className="group flex items-center gap-4 border-b border-[hsl(var(--border))] py-5 transition-colors hover:border-[hsl(var(--primary))]" data-testid={`link-service-${service.slug}`}><span className="font-mono-brand text-[10px] text-[hsl(var(--muted-foreground))]">{service.number}</span><Icon size={18} strokeWidth={1.5} className="text-[hsl(var(--primary))]" /><span className="flex-1 font-display text-xl">{service.title}</span><ArrowRight size={17} className="text-[hsl(var(--muted-foreground))] transition-transform group-hover:translate-x-1 group-hover:text-[hsl(var(--primary))]" /></Link>;
-}
-
-function CtaBand() {
-  return <section className="relative overflow-hidden bg-[hsl(var(--primary))]"><div className="container-wide relative z-10 flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-end md:py-20"><div><p className="eyebrow text-[hsl(var(--primary-foreground)/.62)]">06 / Start here</p><h2 className="mt-5 max-w-2xl font-display text-4xl font-semibold leading-none tracking-[-.04em] md:text-6xl">Have a space<br />in mind?</h2></div><ButtonLink href="/contact" dark>Tell us about it</ButtonLink></div><div className="pointer-events-none absolute -right-5 -top-20 font-display text-[20rem] font-bold leading-none text-[hsl(var(--primary-foreground)/.07)]">F</div></section>;
-}
-
-const serviceDetails: Record<string, { title: string; kicker: string; intro: string; body: string; details: string[]; bullets: string[] }> = {
-  'basement-development': { title: 'A basement with a reason to exist.', kicker: 'Basement development', intro: 'More room, without moving addresses.', body: 'A well-built basement should feel like part of the home, not an afterthought below it. We help Calgary homeowners shape unfinished space into rooms with a clear purpose — from family hangouts to quiet work zones and everything around them.', details: ['We start by understanding what the space needs to do for your household. That might mean a comfortable place to gather, a play area that can grow with the family, a home office, a guest room or simply better storage and flow. The layout should follow your everyday life, not the other way around.', 'From framing and insulation through drywall, flooring, trim and finishing details, we keep the project moving as one connected build. We talk through the practical decisions early so the finished basement feels warm, useful and connected to the rest of your Calgary home.'], bullets: ['A scope built around how your household actually lives', 'Thoughtful layouts, finishes and transitions', 'Clear communication through the work, from first conversation onward'] },
-  'secondary-suites': { title: 'Make space for what comes next.', kicker: 'Secondary suites', intro: 'A suite can be practical and still feel like home.', body: 'Whether the goal is a little independence for family or a more flexible property, secondary suite work asks for careful planning. We bring a grounded construction approach to the layout, finishes and details that make a separate space work.', details: ['A successful suite begins with the right questions: who will use it, how will people move through it and what should feel separate or shared? We help shape those early decisions into a practical residential plan that respects the existing home and the people who live there.', 'The details matter in a separate living space. Comfortable rooms, sensible storage, durable finishes and a clear connection to the property all contribute to a suite that feels intentional rather than added on. We keep the conversation direct from the first look at the space through the finishing work.'], bullets: ['A clear conversation about intended use and scope', 'Practical residential layouts with a considered finish', 'A dependable local crew supported by trusted subcontractors'] },
-  'home-renovations': { title: 'A better version of the home you already love.', kicker: 'Home renovations', intro: 'The most meaningful changes are often the ones that make daily life easier.', body: 'Renovation work has a way of touching everything. Our job is to make the path through it feel clear, while delivering careful work that respects the bones and character of your Calgary home.', details: ['Some renovations are about one room; others are about the way the whole home works together. We can help clarify the priorities, sequence the work and keep the scope grounded in what will make the biggest difference to your daily routine.', 'Working in an existing home calls for care. We pay attention to access, protection, transitions and the small interruptions that can make a project feel harder than it needs to be. With a steady point of contact and honest updates, the work stays understandable as it takes shape.'], bullets: ['Focused scopes that keep the project understandable', 'Careful work in lived-in residential spaces', 'Honest updates as the work takes shape'] },
-  'kitchens-bathrooms': { title: 'The rooms that carry the day.', kicker: 'Kitchens & bathrooms', intro: 'Good rooms earn their place through use.', body: 'Kitchens and bathrooms ask for a lot: durability, ease, storage, light and a finish that still feels right years later. We bring the practical decisions and the small details together so the result works hard and looks composed.', details: ['A kitchen renovation is more than a new surface. Cabinet layout, work zones, lighting, storage and the relationship to adjoining rooms all change how a home feels. We help keep those choices connected to the way your household cooks, gathers and moves.', 'Bathrooms need the same balance of function and finish. We think through the everyday details — useful storage, comfortable circulation, durable materials and a clean transition between surfaces — so the room feels considered long after the final fixture is installed.'], bullets: ['Layouts shaped around movement and storage', 'Material and fixture decisions kept grounded', 'A finish that balances function with restraint'] },
-  garages: { title: 'Built for the things life brings home.', kicker: 'Garages', intro: 'Useful, durable space beyond the front door.', body: 'A garage can solve more than parking. It can give tools, bikes, gear and growing households a proper place to land. We build garage projects with the same attention to structure and finish as the rest of the home.', details: ['The best garage projects begin with how you plan to use the space. Vehicle storage, workshop areas, seasonal equipment and access to the yard all influence the footprint and interior layout. We help bring those needs into a clear scope before construction begins.', 'A garage should feel like it belongs to the property. We pay attention to proportion, exterior details, weather protection and the practical connections between the garage, driveway and home so the addition is useful from day one and holds up through Calgary seasons.'], bullets: ['A clear approach to footprint and intended use', 'Strong, clean construction details', 'A finished addition that belongs to the property'] },
-  landscaping: { title: 'The outside should feel finished, too.', kicker: 'Landscaping', intro: 'Outdoor construction with a residential point of view.', body: 'Thoughtful landscaping ties a home to its site. From hard-working surfaces to a more welcoming approach, we take on construction-minded outdoor improvements that extend the feeling of a well-resolved home.', details: ['Outdoor work has to do more than look good on the day it is finished. It needs to handle movement, weather, drainage and the way your household actually uses the property. We approach landscaping with those practical conditions in mind.', 'Whether the project is a more usable yard, a defined outdoor area or a stronger connection between the home and street, we help make the scope feel clear. The goal is an exterior that is easier to live with and feels like a natural continuation of the house.'], bullets: ['Practical outdoor spaces for Calgary seasons', 'Materials and lines that complement the home', 'A clear scope for the work beyond the threshold'] },
-  framing: { title: 'The straight line behind good work.', kicker: 'Framing', intro: 'Everything that follows depends on what happens first.', body: 'Framing is the quiet discipline of residential construction. We bring accuracy, care and a practical site rhythm to the structure that gives every room its shape.', details: ['Good framing creates the conditions for everything that comes after it. Walls, openings, ceilings and transitions need to land where the plan expects them to, while still responding to the existing conditions of the home or addition.', 'We work with a focus on clean layout, dependable sequencing and communication with the trades that follow. Whether framing is part of a basement, renovation, suite or new structure, a careful start helps the entire project move with fewer surprises.'], bullets: ['A considered structural start to the project', 'Attention to alignment, openings and transitions', 'Reliable communication with the work that follows'] },
-  roofing: { title: 'Protection, resolved from the top down.', kicker: 'Roofing', intro: 'Dependable residential roofing for Calgary conditions.', body: 'A roof has one job, and it matters. We approach roofing work with practical care, clear scope and the details that help a home stay protected through changing seasons.', details: ['When a roof needs attention, the first step is understanding the condition of the existing system and the work it actually needs. We keep that conversation straightforward, helping homeowners distinguish between a repair, a focused improvement and a larger replacement scope.', 'A completed roofing project should leave the home protected and the property cared for. We pay attention to clean installation, edge details, penetrations, site protection and cleanup so the result performs as it should without leaving the rest of the project behind.'], bullets: ['A straightforward look at the work required', 'Clean, careful residential installation', 'A local point of contact throughout the project'] },
-};
-
-function ServicePage({ slug }: { slug: string }) {
-  const detail = serviceDetails[slug];
-  if (!detail) return <NotFound />;
-  const related = services.filter((s) => s.slug !== slug).slice(0, 4);
-  const meta = pageMeta[`/services/${slug}`] ?? pageMeta['/'];
-  return <div className="grain"><Seo title={meta.title} description={meta.description} schemaType="service" serviceName={detail.kicker} /><Header /><main>
-    <section className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]"><div className="container-wide grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_.9fr] lg:items-end"><div className="reveal"><p className="eyebrow text-[hsl(var(--primary))]">{detail.kicker} <span className="mx-2 text-[hsl(var(--secondary-foreground)/.3)]">/</span> Calgary, AB</p><h1 className="mt-7 max-w-3xl font-display text-5xl font-semibold leading-[.92] tracking-[-.055em] md:text-8xl">{detail.title}</h1><p className="mt-8 max-w-xl text-lg leading-8 text-[hsl(var(--secondary-foreground)/.68)]">{detail.intro}</p></div><PhotoReady label="The project takes shape" className="min-h-[330px] border border-[hsl(var(--secondary-foreground)/.14)] reveal reveal-d2" /></div></section>
-     <section className="container-wide grid gap-12 py-20 md:py-28 lg:grid-cols-[.75fr_1.25fr]"><div><p className="eyebrow mb-5">The Falcon approach</p><h2 className="font-display text-4xl leading-tight tracking-[-.04em] md:text-5xl">Clear thinking.<br />Careful building.</h2></div><div><p className="max-w-2xl text-lg leading-8 text-[hsl(var(--muted-foreground))]">{detail.body}</p><div className="mt-8 grid gap-5 max-w-2xl">{detail.details.map((paragraph) => <p key={paragraph} className="text-base leading-8 text-[hsl(var(--muted-foreground))]">{paragraph}</p>)}</div><div className="mt-10 grid gap-0 border-y border-[hsl(var(--border))]">{detail.bullets.map((bullet, i) => <div key={bullet} className="flex gap-4 border-b border-[hsl(var(--border))] py-5 last:border-0"><span className="font-mono-brand text-xs text-[hsl(var(--primary))]">0{i + 1}</span><span className="text-sm leading-6">{bullet}</span></div>)}</div><div className="mt-10"><ButtonLink href="/contact">Discuss your project</ButtonLink></div></div></section>
-    <section className="border-y border-[hsl(var(--border))] bg-[hsl(var(--muted)/.45)]"><div className="container-wide grid gap-12 py-16 md:grid-cols-[1fr_1.2fr] md:items-center"><PhotoReady label="Your future room" className="min-h-[320px]" /><div><p className="eyebrow mb-5">Good to know</p><h2 className="font-display text-4xl leading-tight tracking-[-.04em]">A construction conversation, not a sales script.</h2><p className="mt-5 max-w-lg text-sm leading-7 text-[hsl(var(--muted-foreground))]">We will ask the useful questions, talk through the scope and tell you what we can see from our side. No invented promises. Just a practical place to begin.</p></div></div></section>
-    <section className="container-wide py-20 md:py-24"><div className="mb-8 flex items-end justify-between gap-4"><div><p className="eyebrow mb-4">Keep exploring</p><h2 className="font-display text-4xl tracking-[-.04em]">More ways we can help.</h2></div><Link href="/contact" className="hidden items-center gap-2 text-xs font-bold uppercase tracking-[.12em] sm:flex" data-testid="link-service-bottom-quote">Request a quote <ArrowRight size={15} className="text-[hsl(var(--primary))]" /></Link></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{related.map((item) => <Link key={item.slug} href={`/services/${item.slug}`} className="group border border-[hsl(var(--border))] p-5 transition-all hover:-translate-y-1 hover:border-[hsl(var(--primary))]" data-testid={`link-related-${item.slug}`}><span className="font-mono-brand text-[10px] text-[hsl(var(--muted-foreground))]">{item.number}</span><h3 className="mt-12 font-display text-xl">{item.title}</h3><ArrowUpRight size={16} className="mt-5 text-[hsl(var(--primary))] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></Link>)}</div></section>
-    <CtaBand />
-  </main><Footer /></div>;
-}
-
-function Blog() {
-  return <div className="grain"><Seo title={pageMeta['/blog'].title} description={pageMeta['/blog'].description} /><Header /><main><section className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]"><div className="container-wide py-20 md:py-28"><p className="eyebrow text-[hsl(var(--primary))]">The Falcon field notes</p><h1 className="mt-7 max-w-4xl font-display text-6xl font-semibold leading-[.9] tracking-[-.06em] md:text-8xl">Useful thinking<br /><span className="text-[hsl(var(--primary))]">for the work ahead.</span></h1><p className="mt-8 max-w-lg text-lg leading-8 text-[hsl(var(--secondary-foreground)/.66)]">Practical notes for Calgary homeowners planning a better basement, suite or renovation.</p></div></section><section className="container-wide py-20 md:py-28"><div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]"><BlogCard post={posts[0]} featured /><div className="grid gap-5">{posts.slice(1).map((post) => <BlogCard key={post.slug} post={post} />)}</div></div><div className="mt-20 border-t border-[hsl(var(--border))] pt-8"><p className="eyebrow mb-3">A note on publishing</p><p className="max-w-2xl text-sm leading-7 text-[hsl(var(--muted-foreground))]">This is a growing library for the decisions that happen before the tools arrive. New notes can be added monthly as Falcon’s work and conversations continue across Calgary.</p></div></section><CtaBand /></main><Footer /></div>;
-}
-
-function BlogCard({ post, featured = false }: { post: typeof posts[number]; featured?: boolean }) {
-  return <Link href={`/blog/${post.slug}`} className={`group block border border-[hsl(var(--border))] transition-all hover:-translate-y-1 hover:border-[hsl(var(--primary))] ${featured ? 'min-h-[420px] bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]' : ''}`} data-testid={`link-blog-${post.slug}`}><div className={`relative ${featured ? 'min-h-[190px]' : 'min-h-[110px]'} overflow-hidden ${featured ? 'bg-[hsl(var(--secondary))]' : 'bg-[hsl(var(--muted)/.55)]'}`}><div className="absolute inset-0 soft-grid opacity-20" /><span className={`absolute bottom-5 left-5 font-mono-brand text-[10px] uppercase tracking-[.14em] ${featured ? 'text-[hsl(var(--primary))]' : 'text-[hsl(var(--muted-foreground))]'}`}>{post.category}</span><ArrowUpRight className={`absolute right-5 top-5 ${featured ? 'text-[hsl(var(--primary))]' : 'text-[hsl(var(--muted-foreground))]'} transition-transform group-hover:translate-x-1 group-hover:-translate-y-1`} size={18} /></div><div className="p-6 md:p-7"><p className={`text-xs ${featured ? 'text-[hsl(var(--secondary-foreground)/.55)]' : 'text-[hsl(var(--muted-foreground))]'}`}>{post.date} · {post.read}</p><h2 className={`mt-4 font-display text-2xl leading-tight tracking-[-.03em] ${featured ? 'md:text-4xl' : ''}`}>{post.title}</h2><p className={`mt-4 text-sm leading-6 ${featured ? 'text-[hsl(var(--secondary-foreground)/.66)]' : 'text-[hsl(var(--muted-foreground))]'}`}>{post.excerpt}</p><span className={`mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] ${featured ? 'text-[hsl(var(--primary))]' : ''}`}>Read note <ArrowRight size={14} /></span></div></Link>;
-}
-
-const galleryItems = [
-  { image: falconKitchen, width: 1200, height: 900, label: 'Interior · Kitchen renovation', title: 'A kitchen made for the everyday.', alt: 'Bright kitchen renovation with white cabinets, quartz counters and stainless steel appliances.' },
-  { image: falconLivingRoom, width: 1200, height: 900, label: 'Interior · Main living space', title: 'Room to gather, room to live.', alt: 'Open-concept living and dining room with a fireplace, seating and warm wood floors.' },
-  { image: falconDeck, width: 1200, height: 900, label: 'Exterior · Deck and backyard', title: 'Outdoor space with a little more purpose.', alt: 'Wood deck with white railings leading into a fenced Calgary backyard.' },
-  { image: falconExterior, width: 1200, height: 900, label: 'Exterior · Front entry', title: 'The first impression starts outside.', alt: 'Finished residential front entry with landscaping, stone, siding and a wood garage door.' },
-  { image: patioPaversAerial, width: 4032, height: 2268, label: 'Exterior · Patio pavers', title: 'A patio built for long evenings.', alt: 'Newly installed patio pavers beside raised garden beds and a privacy fence in a Calgary backyard.' },
-  { image: patioPaversFinished, width: 3024, height: 3024, label: 'Exterior · Patio installation', title: 'A clean base for outdoor living.', alt: 'Patterned patio pavers installed beside a backyard fence and raised garden bed.' },
-  { image: patioPaversGarden, width: 4032, height: 2268, label: 'Exterior · Backyard patio', title: 'More room to step outside.', alt: 'Completed backyard patio with pavers, raised garden bed and privacy fencing.' },
-  { image: frontLandscaping, width: 4000, height: 1800, label: 'Exterior · Front landscaping', title: 'A low-maintenance first impression.', alt: 'Front yard landscaping with white decorative rock, river stones and shaped evergreen shrubs.' },
-  { image: compositeDeck, width: 4000, height: 1800, label: 'Exterior · Deck renovation', title: 'A deck that feels like part of home.', alt: 'Dark composite deck with white railings beside a Calgary home.' },
-  { image: cedarFence, width: 4000, height: 1848, label: 'Exterior · Fencing', title: 'A better boundary for the backyard.', alt: 'New cedar privacy fence enclosing a sunny residential backyard.' },
-];
 
 function PhotoLightbox({ photo, onClose }: { photo: typeof galleryItems[number]; onClose: () => void }) {
   useEffect(() => {
@@ -370,62 +369,444 @@ function PhotoLightbox({ photo, onClose }: { photo: typeof galleryItems[number];
       window.removeEventListener('keydown', closeOnEscape);
     };
   }, [onClose]);
-
-  return <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 md:p-8" role="dialog" aria-modal="true" aria-label={`Enlarged photo: ${photo.title}`} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-    <div className="relative flex max-h-full max-w-6xl flex-col items-center">
-      <button type="button" onClick={onClose} autoFocus className="absolute -right-1 -top-1 z-10 flex h-11 w-11 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[hsl(var(--background))] text-[hsl(var(--foreground))] shadow-lg transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]" aria-label="Close enlarged photo" data-testid="button-close-gallery-lightbox"><X size={20} /></button>
-      <img src={photo.image} alt={photo.alt} width={photo.width} height={photo.height} className="max-h-[calc(100vh-7rem)] w-auto max-w-full object-contain shadow-2xl" />
-      <div className="mt-4 max-w-xl text-center text-[hsl(var(--secondary-foreground))]">
-        <p className="font-mono-brand text-[10px] uppercase tracking-[.14em] text-[hsl(var(--primary))]">{photo.label}</p>
-        <p className="mt-2 font-display text-2xl">{photo.title}</p>
+  
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 md:p-10" role="dialog" aria-modal="true" aria-label={`Enlarged photo: ${photo.title}`} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <button type="button" onClick={onClose} className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:right-8 md:top-8" aria-label="Close photo" data-testid="button-lightbox-close"><X size={24} /></button>
+      <div className="relative flex max-h-full max-w-full flex-col">
+        <img src={photo.image} alt={photo.alt} width={photo.width} height={photo.height} className="max-h-[85vh] w-auto max-w-full object-contain" />
+        <div className="mt-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <p className="font-display text-xl text-white md:text-2xl">{photo.title}</p>
+          <p className="font-mono-brand text-[10px] uppercase tracking-[.15em] text-white/60">{photo.label}</p>
+        </div>
       </div>
     </div>
-  </div>;
+  );
 }
 
-function Gallery() {
-  const [selectedPhoto, setSelectedPhoto] = useState<typeof galleryItems[number] | null>(null);
-  const closeLightbox = () => setSelectedPhoto(null);
+function CtaBand() {
+  return (
+    <section className="border-y border-[hsl(var(--primary)/.2)] bg-[hsl(var(--background))] bg-noise py-20 text-center md:py-28">
+      <div className="container-wide max-w-3xl">
+        <div className="mx-auto mb-8 h-12 w-12 rounded-full border-2 border-[hsl(var(--primary))] p-3">
+          <Hammer className="h-full w-full text-[hsl(var(--primary))]" />
+        </div>
+        <h2 className="mb-6 font-display text-4xl font-medium tracking-tight md:text-5xl">Ready to talk details?</h2>
+        <p className="mx-auto mb-10 max-w-lg text-base leading-relaxed text-[hsl(var(--muted-foreground))]">Tell us about your home, your ideas, and the space you're looking to change. We’ll help you find a clear, practical next step.</p>
+        <Link href="/contact" className="inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-8 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-1">Start the conversation <ArrowRight size={16} /></Link>
+      </div>
+    </section>
+  );
+}
 
-  return <div className="grain"><Seo title={pageMeta['/gallery'].title} description={pageMeta['/gallery'].description} /><Header /><main>
-    <section className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]"><div className="container-wide grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_.8fr] lg:items-end"><div><p className="eyebrow text-[hsl(var(--primary))]">The Falcon gallery</p><h1 className="mt-7 max-w-4xl font-display text-6xl font-semibold leading-[.9] tracking-[-.06em] md:text-8xl">Built to be<br /><span className="text-[hsl(var(--primary))]">lived in.</span></h1></div><p className="max-w-md text-lg leading-8 text-[hsl(var(--secondary-foreground)/.66)]">A growing look at the spaces, details and construction conversations behind Falcon Contracting’s work in Calgary.</p></div></section>
-     <section className="container-wide py-20 md:py-28"><div className="mb-12 grid gap-6 md:grid-cols-[.8fr_1.2fr] md:items-end"><div><p className="eyebrow mb-5">Project photography</p><h2 className="font-display text-4xl leading-tight tracking-[-.04em] md:text-5xl">A place for the work to speak.</h2></div><p className="max-w-xl text-base leading-7 text-[hsl(var(--muted-foreground))]">A growing look at interior renovations, outdoor improvements and the details that make a residential project feel considered.</p></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{galleryItems.map((item, index) => <div key={item.label} className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}><button type="button" onClick={() => setSelectedPhoto(item)} className={`group relative block w-full overflow-hidden bg-[hsl(var(--secondary))] text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[hsl(var(--primary))] ${index === 0 ? 'min-h-[360px]' : 'min-h-[280px]'}`} aria-label={`View ${item.title} larger`} data-testid={`button-gallery-photo-${index}`}><img src={item.image} alt={item.alt} width={item.width} height={item.height} loading={index === 0 ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /><div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/5" /><p className="absolute bottom-5 left-5 font-mono-brand text-[10px] uppercase tracking-[.14em] text-white/80">{item.label}</p><ArrowUpRight size={18} className="absolute right-5 top-5 text-white/80 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></button><div className="border-x border-b border-[hsl(var(--border))] px-4 py-4"><p className="font-display text-xl">{item.title}</p><p className="mt-1 text-xs uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{item.label}</p></div></div>)}</div></section>
-     <CtaBand />
-   </main><Footer />{selectedPhoto && <PhotoLightbox photo={selectedPhoto} onClose={closeLightbox} />}</div>;
+function ReviewsSection() {
+  return (
+    <section id="reviews" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] py-20 md:py-24">
+      <div className="container-wide flex flex-col items-center text-center">
+        <div className="mb-6 flex gap-1 text-[hsl(var(--primary))]">
+          <Star className="fill-current" size={28} />
+          <Star className="fill-current" size={28} />
+          <Star className="fill-current" size={28} />
+          <Star className="fill-current" size={28} />
+          <StarHalf className="fill-current text-[hsl(var(--primary))]" size={28} />
+        </div>
+        <h2 className="mb-4 font-display text-4xl font-medium md:text-5xl">4.5 out of 5 stars</h2>
+        <p className="eyebrow mb-8">Based on 51 verified Google Reviews</p>
+        <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))] md:text-xl">Read our verified Google Reviews to see what Calgary homeowners say about their experience working with Falcon Contracting.</p>
+        <a href="https://www.google.com/search?q=Falcon+Contracting+Inc.+Calgary" target="_blank" rel="noopener noreferrer" className="mt-10 flex items-center gap-2 border-b-2 border-[hsl(var(--primary))] pb-1 text-sm font-bold uppercase tracking-widest text-[hsl(var(--foreground))] transition-colors hover:text-[hsl(var(--primary))]">
+          View all Google Reviews <ExternalLink size={15} className="mb-1" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Home() {
+  return (
+    <div className="bg-noise min-h-screen">
+      <Seo title={pageMeta['/'].title} description={pageMeta['/'].description} />
+      <Header />
+      <main>
+        {/* HERO */}
+        <section className="relative overflow-hidden border-b border-[hsl(var(--border))] py-16 md:py-20">
+          <div className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border border-[hsl(var(--primary)/.16)]" />
+          <div className="pointer-events-none absolute -right-8 -top-10 h-72 w-72 rounded-full border border-[hsl(var(--primary)/.08)]" />
+          <div className="container-wide relative z-10 grid items-center gap-12 lg:grid-cols-[1.05fr_.75fr]">
+            <div className="reveal">
+              <p className="eyebrow mb-6">Calgary, Alberta</p>
+              <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl lg:text-[5.5rem]">
+                Grounded, capable residential <span className="text-[hsl(var(--primary))] italic">construction.</span>
+              </h1>
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Falcon Contracting specializes in home renovations, basements, landscaping, and garages. We build practical spaces that work for the people living in them.</p>
+              <div className="mt-12 flex flex-wrap items-center gap-6">
+                <Link href="/contact" className="inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-8 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-1" data-testid="button-home-hero-cta">Talk to us about your project <ArrowUpRight size={15} /></Link>
+                <a href="#services" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.14em] text-[hsl(var(--foreground))]" data-testid="link-hero-services">See what we build <ArrowDownRight size={15} className="text-[hsl(var(--primary))]" /></a>
+              </div>
+            </div>
+            <div className="relative border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 shadow-2xl md:p-8 reveal reveal-d2">
+              <QuickQuoteForm idPrefix="hero" />
+              <div className="mt-6 flex justify-end"><div className="flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--primary))] text-center text-[9px] font-extrabold uppercase leading-3 tracking-[.1em] text-[hsl(var(--primary-foreground))]">Calgary<br />built</div></div>
+            </div>
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section className="py-24 md:py-32">
+          <div className="container-wide">
+            <div className="mb-16 md:flex md:items-end md:justify-between">
+              <div>
+                <p className="eyebrow mb-4">Core Focus</p>
+                <h2 className="font-display text-4xl font-medium tracking-tight md:text-5xl">What we build.</h2>
+              </div>
+              <p className="mt-6 max-w-md text-base leading-relaxed text-[hsl(var(--muted-foreground))] md:mt-0 md:text-right">Careful planning, structural integrity, and honest finishes. Our main disciplines of work in Calgary.</p>
+            </div>
+            <div className="grid gap-px bg-[hsl(var(--border))] sm:grid-cols-2 lg:grid-cols-4">
+              {primaryServices.map((service) => {
+                const Icon = service.icon;
+                return (
+                  <Link key={service.slug} href={`/services/${service.slug}`} className="group relative bg-[hsl(var(--background))] p-8 transition-colors hover:bg-[hsl(var(--card))]" data-testid={`link-home-service-${service.slug}`}>
+                    <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-sm bg-[hsl(var(--primary)/.1)] text-[hsl(var(--primary))] transition-transform group-hover:scale-110">
+                      <Icon size={24} />
+                    </div>
+                    <p className="font-mono-brand mb-4 text-[10px] font-bold text-[hsl(var(--muted-foreground))]">{service.number}</p>
+                    <h3 className="mb-3 font-display text-2xl font-medium">{service.title}</h3>
+                    <p className="mb-8 text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">{service.short}</p>
+                    <div className="absolute bottom-8 right-8 text-[hsl(var(--primary))] opacity-0 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100">
+                      <ArrowUpRight size={20} />
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <ReviewsSection />
+
+        {/* GALLERY TEASER */}
+        <section className="border-t border-[hsl(var(--border))] py-24 md:py-32">
+          <div className="container-wide">
+            <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="eyebrow mb-4">Our Work</p>
+                <h2 className="font-display text-4xl font-medium tracking-tight md:text-5xl">Recent projects.</h2>
+              </div>
+              <Link href="/gallery" className="flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-1 text-xs font-bold uppercase tracking-widest text-[hsl(var(--foreground))] transition-colors hover:text-[hsl(var(--primary))]">View full gallery <ArrowRight size={14} /></Link>
+            </div>
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+              {galleryItems.slice(0, 4).map((item, idx) => (
+                <Link key={idx} href="/gallery" className="group relative aspect-[4/5] overflow-hidden bg-[hsl(var(--card))]">
+                  <img src={item.image} alt={item.alt} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                    <p className="font-display text-lg text-white">{item.title}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <CtaBand />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function ServicePage({ slug }: { slug: string }) {
+  const service = services.find((s) => s.slug === slug);
+  if (!service) return <NotFound />;
+  const content = serviceContent[slug];
+  
+  return (
+    <div className="bg-noise min-h-screen">
+      <Seo title={`${service.title} Calgary | Falcon Contracting`} description={service.short} schemaType="service" serviceName={service.title} />
+      <Header />
+      <main>
+        <section className="border-b border-[hsl(var(--border))] py-16 md:py-24">
+          <div className="container-wide max-w-4xl text-center">
+            <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">{service.number}</p>
+            <h1 className="mb-8 font-display text-5xl font-medium tracking-tight md:text-7xl">{service.title}.</h1>
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))] md:text-xl">{service.short}</p>
+          </div>
+        </section>
+        <section className="py-16 md:py-20">
+          <div className="container-wide grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
+            <div>
+              <p className="eyebrow mb-5">The Falcon approach</p>
+              <h2 className="font-display text-4xl font-medium leading-tight md:text-5xl">Clear thinking.<br />Careful building.</h2>
+              <p className="mt-6 max-w-lg text-lg leading-8 text-[hsl(var(--muted-foreground))]">{content?.intro ?? `Falcon brings a careful, disciplined approach to ${service.title.toLowerCase()}, with clear planning and a practical construction scope.`}</p>
+            </div>
+            <div>
+              <div className="grid gap-9">
+                {(content?.sections ?? [
+                  { title: 'Built for Calgary', body: 'Every structural change, finish and material choice is considered for the way homes are lived in here. We prioritize longevity, function and a clear construction process.' },
+                  { title: 'The next useful step', body: 'We start with a direct conversation about the existing conditions, the intended result and the sequence of work required to get there.' },
+                ]).map((section) => <div key={section.title} className="border-l border-[hsl(var(--primary)/.55)] pl-6"><h3 className="font-display text-2xl font-medium">{section.title}</h3><p className="mt-3 text-base leading-7 text-[hsl(var(--muted-foreground))]">{section.body}</p></div>)}
+              </div>
+              {content && <div className="mt-10 border-t border-[hsl(var(--border))] pt-8"><p className="eyebrow mb-5">Project scope can include</p><div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">{content.scope.map((item) => <div key={item} className="flex items-start gap-3 text-sm"><Check size={16} className="mt-0.5 shrink-0 text-[hsl(var(--primary))]" /><span>{item}</span></div>)}</div></div>}
+              <Link href="/contact" className="mt-10 inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]" data-testid={`link-${slug}-discuss-project`}>Discuss your project <ArrowUpRight size={15} /></Link>
+            </div>
+          </div>
+        </section>
+        <CtaBand />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function Blog() {
+  return (
+    <div className="bg-noise min-h-screen">
+      <Seo title={pageMeta['/blog'].title} description={pageMeta['/blog'].description} />
+      <Header />
+      <main>
+        <section className="border-b border-[hsl(var(--border))] py-20 md:py-28">
+          <div className="container-wide max-w-4xl text-center">
+            <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">Field Notes</p>
+            <h1 className="mb-6 font-display text-5xl font-medium tracking-tight md:text-7xl">Calgary building advice.</h1>
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Practical insights on basements, renovations, suites, and the construction decisions that happen before work begins.</p>
+          </div>
+        </section>
+        <section className="py-20 md:py-28">
+          <div className="container-wide">
+            <div className="grid gap-6 md:grid-cols-3">
+              {posts.map((post) => (
+                <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex h-full flex-col border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-8 transition-colors hover:border-[hsl(var(--primary)/.5)]">
+                  <p className="font-mono-brand mb-4 text-[10px] uppercase tracking-[.15em] text-[hsl(var(--primary))]">{post.category} · {post.date}</p>
+                  <h2 className="mb-4 font-display text-2xl font-medium transition-colors group-hover:text-[hsl(var(--primary))]">{post.title}</h2>
+                  <p className="mb-8 flex-1 text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">{post.excerpt}</p>
+                  <div className="mt-auto flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">Read article <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
 }
 
 function Article() {
   const { slug } = useParams<{ slug: string }>();
   const post = posts.find((item) => item.slug === slug);
   if (!post) return <NotFound />;
-  return <div className="grain"><Seo title={`${post.title} | Falcon Field Notes`} description={post.excerpt} article /><Header /><main><article><section className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]"><div className="container-wide max-w-5xl py-20 md:py-28"><p className="eyebrow text-[hsl(var(--primary))]">{post.category} <span className="mx-2 text-[hsl(var(--secondary-foreground)/.3)]">/</span> {post.date}</p><h1 className="mt-7 max-w-4xl font-display text-5xl font-semibold leading-[.93] tracking-[-.06em] md:text-8xl">{post.title}</h1><p className="mt-8 max-w-2xl text-lg leading-8 text-[hsl(var(--secondary-foreground)/.66)]">{post.excerpt}</p></div></section><section className="container-wide grid gap-12 py-16 md:py-24 lg:grid-cols-[.65fr_1.35fr]"><aside><Link href="/blog" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em]" data-testid="link-back-blog"><ChevronRight size={15} className="rotate-180 text-[hsl(var(--primary))]" /> All field notes</Link><div className="mt-10 border-t border-[hsl(var(--border))] pt-5"><p className="eyebrow">A practical note</p><p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">For Calgary homeowners considering their next project.</p></div></aside><div className="prose prose-lg max-w-2xl prose-headings:font-display prose-headings:tracking-[-.03em] prose-p:text-[hsl(var(--muted-foreground))] prose-p:leading-8"><p>Home projects tend to get easier when the early questions are put in the right order. Before finishes, furniture or a final wish list, there is a more useful conversation: what should this space do for the people who live here?</p><h2>Start with the everyday</h2><p>Look at the habits that already happen in your home. A basement may need to hold movie nights, muddy boots and a quiet desk. A suite may need a little privacy without feeling disconnected. These details are not decoration — they are the beginning of a sensible scope.</p><h2>Make the unknowns visible</h2><p>Every residential project has questions. Existing conditions, access, structure, sequencing and the decisions that sit between them all deserve a place in the conversation. A clear plan does not make every variable disappear. It gives you a better way to respond when the work reveals something new.</p><h2>Build a better conversation</h2><p>The best contractor relationship is practical and direct. Ask how the work will be approached, who will be involved and how updates will happen. At Falcon, we prefer to make the next useful step obvious — then take it together.</p><div className="not-prose mt-12 border-l-2 border-[hsl(var(--primary))] bg-[hsl(var(--muted)/.5)] p-6"><p className="font-display text-2xl leading-tight">Have a project taking shape?</p><Link href="/contact" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em]" data-testid="link-article-contact">Start the conversation <ArrowUpRight size={15} className="text-[hsl(var(--primary))]" /></Link></div></div></section></article><CtaBand /></main><Footer /></div>;
+  
+  return (
+    <div className="bg-noise min-h-screen">
+      <Seo title={`${post.title} | Falcon Field Notes`} description={post.excerpt} article />
+      <Header />
+      <main>
+        <article>
+          <section className="border-b border-[hsl(var(--border))] py-20 md:py-32">
+            <div className="container-wide max-w-4xl text-center">
+              <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">{post.category} <span className="mx-2 text-[hsl(var(--muted-foreground))]">/</span> {post.date}</p>
+              <h1 className="mx-auto mb-8 max-w-3xl font-display text-4xl font-medium tracking-tight md:text-6xl">{post.title}</h1>
+              <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">{post.excerpt}</p>
+            </div>
+          </section>
+          <section className="py-20 md:py-28">
+            <div className="container-wide max-w-3xl">
+              <div className="prose prose-invert prose-p:text-[hsl(var(--muted-foreground))] prose-headings:font-display prose-a:text-[hsl(var(--primary))] max-w-none">
+                <p>This is a placeholder for the full article content. The information presented here will expand on {post.title.toLowerCase()}, covering local building code considerations, structural requirements, and practical planning steps.</p>
+                <p>When planning a major change to your home, a clear scope of work protects the budget and the timeline. By addressing material choices, permits, and structural modifications early, the construction phase becomes an execution of the plan rather than a series of reactions to unexpected variables.</p>
+              </div>
+            </div>
+          </section>
+        </article>
+        <CtaBand />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function Gallery() {
+  const [selectedPhoto, setSelectedPhoto] = useState<typeof galleryItems[number] | null>(null);
+  const closeLightbox = () => setSelectedPhoto(null);
+
+  return (
+    <div className="bg-noise min-h-screen">
+      <Seo title={pageMeta['/gallery'].title} description={pageMeta['/gallery'].description} />
+      <Header />
+      <main>
+        <section className="border-b border-[hsl(var(--border))] py-20 md:py-28">
+          <div className="container-wide grid gap-10 md:grid-cols-[1fr_.8fr] md:items-end">
+            <div>
+              <p className="eyebrow mb-4 text-[hsl(var(--primary))]">The Falcon gallery</p>
+              <h1 className="max-w-4xl font-display text-5xl font-medium tracking-tight md:text-7xl">Built to be lived in.</h1>
+            </div>
+            <p className="max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">A growing look at the spaces, details and construction conversations behind Falcon Contracting’s work in Calgary.</p>
+          </div>
+        </section>
+        <section className="py-20 md:py-28">
+          <div className="container-wide">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {galleryItems.map((item, index) => (
+                <div key={item.label} className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}>
+                  <button type="button" onClick={() => setSelectedPhoto(item)} className={`group relative block w-full overflow-hidden bg-[hsl(var(--card))] text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[hsl(var(--primary))] ${index === 0 ? 'min-h-[400px]' : 'min-h-[300px]'}`} aria-label={`View ${item.title} larger`} data-testid={`button-gallery-photo-${index}`}>
+                    <img src={item.image} alt={item.alt} width={item.width} height={item.height} loading={index === 0 ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+                    <p className="absolute bottom-5 left-6 font-mono-brand text-[10px] font-bold uppercase tracking-[.15em] text-white/80">{item.label}</p>
+                    <div className="absolute right-6 top-6 rounded-full bg-black/40 p-2 text-white/80 backdrop-blur-md transition-transform group-hover:scale-110">
+                      <ArrowUpRight size={18} />
+                    </div>
+                  </button>
+                  <div className="border-x border-b border-[hsl(var(--border))] bg-[hsl(var(--background))] px-6 py-5">
+                    <p className="font-display text-xl">{item.title}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <CtaBand />
+      </main>
+      <Footer />
+      {selectedPhoto && <PhotoLightbox photo={selectedPhoto} onClose={closeLightbox} />}
+    </div>
+  );
 }
 
 function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
+  
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const missing = ['name', 'phone', 'projectType', 'message'].filter((field) => !String(form.get(field) ?? '').trim());
-    if (missing.length) { setErrors(missing); setSubmitted(false); return; }
-    setErrors([]); setSubmitted(true); event.currentTarget.reset();
+    const required = ['name', 'email', 'phone', 'projectType', 'message'];
+    const missing = required.filter((field) => !String(form.get(field) ?? '').trim());
+    if (missing.length > 0) {
+      setErrors(missing);
+      setSubmitted(false);
+      return;
+    }
+    setErrors([]);
+    setSubmitted(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-  return <div className="grain"><Seo title={pageMeta['/contact'].title} description={pageMeta['/contact'].description} /><Header /><main><section className="bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))]"><div className="container-wide grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_.8fr]"><div><p className="eyebrow text-[hsl(var(--primary))]">Let’s talk about the work</p><h1 className="mt-7 max-w-3xl font-display text-6xl font-semibold leading-[.88] tracking-[-.065em] md:text-8xl">A better home<br /><span className="text-[hsl(var(--primary))]">starts here.</span></h1><p className="mt-8 max-w-lg text-lg leading-8 text-[hsl(var(--secondary-foreground)/.66)]">Tell us a little about the space, the idea and where you are in the process. We will get back to you with the next useful step.</p></div><div className="flex items-end"><div className="border-l-2 border-[hsl(var(--primary))] pl-5"><p className="eyebrow text-[hsl(var(--secondary-foreground)/.48)]">Direct line</p><a href={phoneHref} className="mt-3 block font-display text-3xl hover:text-[hsl(var(--primary))]" data-testid="link-contact-phone">{phone}</a><p className="mt-2 text-sm text-[hsl(var(--secondary-foreground)/.56)]">Calgary and surrounding communities</p></div></div></div></section><section className="container-wide grid gap-12 py-20 md:py-28 lg:grid-cols-[.75fr_1.25fr]"><div><SectionIntro kicker="The first step is simple" title="Give us the shape of the idea." body="Required fields are marked by the shape of the conversation: the basics, the project and what you want it to become." /><div className="mt-10 grid gap-4 text-sm text-[hsl(var(--muted-foreground))]"><p className="flex items-start gap-3"><MapPin size={17} className="mt-0.5 text-[hsl(var(--primary))]" />{address}</p><p className="flex items-start gap-3"><Phone size={17} className="mt-0.5 text-[hsl(var(--primary))]" />Call or text for the quickest conversation.</p><p className="flex items-start gap-3"><Mail size={17} className="mt-0.5 text-[hsl(var(--primary))]" />Use the form and we will respond with next steps.</p></div></div><div>{submitted ? <div className="border border-[hsl(var(--primary))] bg-[hsl(var(--muted)/.5)] p-8 md:p-12" data-testid="status-form-success"><div className="flex h-12 w-12 items-center justify-center bg-[hsl(var(--primary))]"><Check size={24} /></div><h2 className="mt-8 font-display text-4xl">Thanks — we have the shape of it.</h2><p className="mt-4 max-w-md text-sm leading-7 text-[hsl(var(--muted-foreground))]">Your project note is ready for a real conversation. If it is urgent, call Falcon directly at <a href={phoneHref} className="font-bold underline" data-testid="link-success-phone">{phone}</a>.</p><button type="button" onClick={() => setSubmitted(false)} className="mt-8 text-xs font-bold uppercase tracking-[.12em] underline underline-offset-4" data-testid="button-submit-another">Send another project note</button></div> : <form onSubmit={submit} className="grid gap-5" noValidate><div className="grid gap-5 sm:grid-cols-2"><Field name="name" label="Your name" placeholder="Full name" required errors={errors} /><Field name="phone" label="Phone number" placeholder="587-..." required errors={errors} /></div><Field name="email" label="Email (optional)" placeholder="A good way to reach you" type="email" errors={errors} /><label className="grid gap-2 text-xs font-bold uppercase tracking-[.12em]">Project type <select name="projectType" defaultValue="" className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm font-normal normal-case tracking-normal outline-none focus:border-[hsl(var(--primary))] ${errors.includes('projectType') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-project-type"><option value="" disabled>Select a service</option>{services.map((service) => <option key={service.slug} value={service.title}>{service.title}</option>)}</select></label><label className="grid gap-2 text-xs font-bold uppercase tracking-[.12em]">Tell us about the project <textarea name="message" rows={6} placeholder="What are you hoping to change?" className={`resize-y border bg-[hsl(var(--background))] px-4 py-3 text-sm font-normal normal-case tracking-normal outline-none focus:border-[hsl(var(--primary))] ${errors.includes('message') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="textarea-project-message" /></label>{errors.length > 0 && <p className="text-sm text-[hsl(var(--destructive))]" data-testid="status-form-error">Please fill in the highlighted project details before sending.</p>}<button type="submit" className="group inline-flex w-fit items-center gap-3 bg-[hsl(var(--primary))] px-5 py-3.5 text-xs font-bold uppercase tracking-[.13em] transition-transform hover:-translate-y-0.5" data-testid="button-submit-quote">Send project note <ArrowUpRight size={15} /></button><p className="text-xs leading-5 text-[hsl(var(--muted-foreground))]">No backend is connected in this first build. Your submission is shown securely in the browser as a confirmation state.</p></form>}</div></section></main><Footer /></div>;
+
+  return (
+    <div className="bg-noise min-h-screen">
+      <Seo title={pageMeta['/contact'].title} description={pageMeta['/contact'].description} />
+      <Header />
+      <main>
+        <section className="py-20 md:py-32">
+          <div className="container-wide grid gap-16 lg:grid-cols-[.8fr_1fr]">
+            <div>
+              <p className="eyebrow mb-4">Contact Falcon</p>
+              <h1 className="mb-6 font-display text-5xl font-medium tracking-tight md:text-6xl">Start a project conversation.</h1>
+              <p className="mb-12 max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Tell us the shape of your project and we’ll outline the logical next step. Good construction starts with a clear plan.</p>
+              <div className="grid gap-6 border-l-2 border-[hsl(var(--primary))] pl-6">
+                <div>
+                  <p className="mb-1 font-mono-brand text-[10px] uppercase tracking-widest text-[hsl(var(--muted-foreground))]">Phone</p>
+                  <a href={phoneHref} className="text-xl font-medium transition-colors hover:text-[hsl(var(--primary))]">{phone}</a>
+                </div>
+                <div>
+                  <p className="mb-1 font-mono-brand text-[10px] uppercase tracking-widest text-[hsl(var(--muted-foreground))]">Office (By appointment)</p>
+                  <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[200px]">{address}</p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="bg-[hsl(var(--card))] p-8 md:p-12 border border-[hsl(var(--border))]">
+              {submitted ? (
+                <div className="flex h-full flex-col justify-center text-center py-10" data-testid="status-form-success">
+                  <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--primary)/.1)] text-[hsl(var(--primary))]">
+                    <Check size={32} />
+                  </div>
+                  <h2 className="mb-4 font-display text-3xl font-medium">Message received.</h2>
+                  <p className="mx-auto max-w-sm text-base leading-relaxed text-[hsl(var(--muted-foreground))]">Thanks for reaching out. We will review the details and respond shortly to discuss the next step.</p>
+                  <button type="button" onClick={() => setSubmitted(false)} className="mt-8 text-xs font-bold uppercase tracking-widest text-[hsl(var(--primary))] underline underline-offset-4">Send another note</button>
+                </div>
+              ) : (
+                <form onSubmit={submit} className="grid gap-6" noValidate>
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <Field name="name" label="Full name" placeholder="First Last" required errors={errors} />
+                    <Field name="phone" label="Phone number" placeholder="587-000-0000" type="tel" required errors={errors} />
+                  </div>
+                  <Field name="email" label="Email address" placeholder="name@example.com" type="email" required errors={errors} />
+                  
+                  <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
+                    Project type <span className="text-[hsl(var(--primary))]">*</span>
+                    <select name="projectType" defaultValue="" className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('projectType') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-project-type">
+                      <option value="" disabled>Select a service</option>
+                      {primaryServices.map((service) => <option key={service.slug} value={service.title}>{service.title}</option>)}
+                    </select>
+                  </label>
+                  
+                  <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
+                    Tell us about the project <span className="text-[hsl(var(--primary))]">*</span>
+                    <textarea name="message" rows={5} placeholder="What are you hoping to change?" className={`resize-y border bg-[hsl(var(--background))] px-4 py-3 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('message') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="textarea-project-message" />
+                  </label>
+                  
+                  {errors.length > 0 && <p className="text-sm text-[hsl(var(--destructive))]" data-testid="status-form-error">Please fill in all required fields before sending.</p>}
+                  
+                  <button type="submit" className="group mt-2 inline-flex w-full items-center justify-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-0.5 sm:w-auto sm:justify-start" data-testid="button-submit-quote">
+                    Send project note <ArrowUpRight size={15} />
+                  </button>
+                  <p className="text-[10px] text-[hsl(var(--muted-foreground))]">This is a frontend build. Your submission will reset the form successfully.</p>
+                </form>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
 }
 
 function Field({ name, label, placeholder, type = 'text', required = false, errors }: { name: string; label: string; placeholder: string; type?: string; required?: boolean; errors: string[] }) {
-  return <label className="grid gap-2 text-xs font-bold uppercase tracking-[.12em]">{label}{required && <span className="ml-1 text-[hsl(var(--primary))]">*</span>}<input name={name} type={type} placeholder={placeholder} required={required} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm font-normal normal-case tracking-normal outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))] ${errors.includes(name) ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid={`input-${name}`} /></label>;
+  return (
+    <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
+      {label}{required && <span className="text-[hsl(var(--primary))]">*</span>}
+      <input name={name} type={type} placeholder={placeholder} required={required} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.5)] focus:border-[hsl(var(--primary))] ${errors.includes(name) ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid={`input-${name}`} />
+    </label>
+  );
 }
 
 function Router() {
   const [location] = useLocation();
   const serviceSlug = location.replace('/services/', '');
-  return <ErrorBoundary resetKey={location}><Switch><Route path="/" component={Home} /><Route path="/services/basement-development"><ServicePage slug="basement-development" /></Route><Route path="/services/secondary-suites"><ServicePage slug="secondary-suites" /></Route><Route path="/services/home-renovations"><ServicePage slug="home-renovations" /></Route><Route path="/services/kitchens-bathrooms"><ServicePage slug="kitchens-bathrooms" /></Route><Route path="/services/garages"><ServicePage slug="garages" /></Route><Route path="/services/landscaping"><ServicePage slug="landscaping" /></Route><Route path="/services/framing"><ServicePage slug="framing" /></Route><Route path="/services/roofing"><ServicePage slug="roofing" /></Route><Route path="/blog" component={Blog} /><Route path="/blog/:slug" component={Article} /><Route path="/gallery" component={Gallery} /><Route path="/contact" component={Contact} /><Route path="/services/:slug"><ServicePage slug={serviceSlug} /></Route><Route component={NotFound} /></Switch></ErrorBoundary>;
+  return (
+    <ErrorBoundary resetKey={location}>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/services/basement-development"><ServicePage slug="basement-development" /></Route>
+        <Route path="/services/secondary-suites"><ServicePage slug="secondary-suites" /></Route>
+        <Route path="/services/home-renovations"><ServicePage slug="home-renovations" /></Route>
+        <Route path="/services/kitchens-bathrooms"><ServicePage slug="kitchens-bathrooms" /></Route>
+        <Route path="/services/garages"><ServicePage slug="garages" /></Route>
+        <Route path="/services/landscaping"><ServicePage slug="landscaping" /></Route>
+        <Route path="/services/framing"><ServicePage slug="framing" /></Route>
+        <Route path="/services/roofing"><ServicePage slug="roofing" /></Route>
+        <Route path="/blog" component={Blog} />
+        <Route path="/blog/:slug" component={Article} />
+        <Route path="/gallery" component={Gallery} />
+        <Route path="/contact" component={Contact} />
+        <Route path="/services/:slug"><ServicePage slug={serviceSlug} /></Route>
+        <Route component={NotFound} />
+      </Switch>
+    </ErrorBoundary>
+  );
 }
 
 function App() {
-  return <QueryClientProvider client={queryClient}><TooltipProvider><WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}><Router /></WouterRouter><Toaster /></TooltipProvider></QueryClientProvider>;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <Router />
+        </WouterRouter>
+        <Toaster />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
 }
 
 export default App;
