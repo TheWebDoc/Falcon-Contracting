@@ -27,10 +27,44 @@ const phoneHref = 'tel:+15874357321';
 const address = '20 Discovery Ridge Close SW #421, Calgary, AB T3H 5X4';
 
 const primaryServices = [
-  { slug: 'home-renovations', title: 'Home renovations', short: 'Careful improvements, load-bearing walls, kitchens, bathrooms, and additions.', number: '01', icon: Hammer },
-  { slug: 'basement-development', title: 'Basement development', short: 'Turn the lower level into the room your household is missing.', number: '02', icon: House },
-  { slug: 'garages', title: 'Garages', short: 'Useful, durable detached structures with a clean architectural line.', number: '03', icon: House },
-  { slug: 'landscaping', title: 'Landscaping', short: 'Concrete work, fences, decks, retaining walls, and paving stones.', number: '04', icon: Ruler },
+  {
+    slug: 'home-renovations', title: 'Home renovations', short: 'Careful improvements, load-bearing walls, kitchens, bathrooms, and additions.', number: '01', icon: Hammer,
+    subservices: [
+      { slug: 'kitchen-renovations', title: 'Kitchen renovations', short: 'Functional kitchen transformations planned around daily life.', number: '01.1' },
+      { slug: 'load-bearing-wall-removal', title: 'Load-bearing wall removal', short: 'Structural openings coordinated from planning through finishing.', number: '01.2' },
+      { slug: 'bathroom-renovations', title: 'Bathroom renovations', short: 'Durable, carefully finished bathrooms built for everyday use.', number: '01.3' },
+      { slug: 'home-additions', title: 'Home additions', short: 'Thoughtful additions that expand the way your home works.', number: '01.4' },
+    ],
+  },
+  {
+    slug: 'basement-development', title: 'Basements', short: 'Turn the lower level into the room your household is missing.', number: '02', icon: House,
+    subservices: [
+      { slug: 'basement-finishing', title: 'Basement finishing', short: 'Complete unfinished square footage with a coordinated construction plan.', number: '02.1' },
+      { slug: 'secondary-suites', title: 'Secondary suites', short: 'Practical, code-conscious spaces designed for family or tenants.', number: '02.2' },
+      { slug: 'basement-renovations', title: 'Basement renovations', short: 'Rework an existing basement for better function, comfort, and flow.', number: '02.3' },
+      { slug: 'basement-framing', title: 'Basement framing', short: 'Accurate framing that establishes a reliable base for the work ahead.', number: '02.4' },
+    ],
+  },
+  {
+    slug: 'garages', title: 'Garages', short: 'Useful, durable detached structures with a clean architectural line.', number: '03', icon: House,
+    subservices: [
+      { slug: 'detached-garage-builds', title: 'Detached garage builds', short: 'Complete detached garages planned for vehicles, storage, and access.', number: '03.1' },
+      { slug: 'garage-renovations', title: 'Garage renovations', short: 'Upgrade existing garage space for better performance and usability.', number: '03.2' },
+      { slug: 'garage-framing', title: 'Garage framing', short: 'Straight, dependable framing for new and expanded garage structures.', number: '03.3' },
+      { slug: 'accessory-residential-buildings', title: 'Accessory residential buildings', short: 'Purpose-built backyard structures that complement the property.', number: '03.4' },
+    ],
+  },
+  {
+    slug: 'landscaping', title: 'Landscaping', short: 'Concrete work, fences, decks, retaining walls, and paving stones.', number: '04', icon: Ruler,
+    subservices: [
+      { slug: 'custom-pergolas', title: 'Custom pergolas', short: 'Defined outdoor spaces with shade, structure, and architectural character.', number: '04.1' },
+      { slug: 'concrete-services', title: 'Concrete services', short: 'Durable concrete surfaces prepared for Calgary conditions.', number: '04.2' },
+      { slug: 'retaining-walls', title: 'Retaining walls', short: 'Well-planned walls that manage grade changes and shape the yard.', number: '04.3' },
+      { slug: 'paving-stones', title: 'Paving stones', short: 'Carefully prepared patios and walkways with a clean, lasting finish.', number: '04.4' },
+      { slug: 'fence-installations', title: 'Fence installations', short: 'Straight, durable fencing that improves privacy and defines the property.', number: '04.5' },
+      { slug: 'deck-building', title: 'Deck building', short: 'Outdoor living spaces built for gathering, access, and long-term use.', number: '04.6' },
+    ],
+  },
 ];
 
 const legacyServices = [
@@ -40,7 +74,8 @@ const legacyServices = [
   { slug: 'roofing', title: 'Roofing', short: 'Dependable protection, installed with an eye for the details.', number: '08', icon: ShieldCheck },
 ];
 
-const services = [...primaryServices, ...legacyServices];
+const subservices = primaryServices.flatMap((service) => service.subservices.map((subservice) => ({ ...subservice, icon: service.icon, parentSlug: service.slug, parentTitle: service.title })));
+const services = [...primaryServices, ...subservices, ...legacyServices];
 
 const serviceContent: Record<string, {
   intro: string;
@@ -78,6 +113,150 @@ const serviceContent: Record<string, {
       { title: 'A complete property, beyond the front door', body: 'Concrete work, fences, decks, retaining walls and paving stones can define how a property functions. Falcon brings these pieces into a practical scope so paths, boundaries, gathering areas and grade changes feel intentional together.' },
     ],
     scope: ['Concrete work', 'Fences and privacy structures', 'Deck construction', 'Retaining walls', 'Paving stones and patios', 'Construction-focused landscaping'],
+  },
+  'kitchen-renovations': {
+    intro: 'Kitchen renovations shaped around movement, storage, durable finishes, and the way your household uses the room every day.',
+    sections: [
+      { title: 'Plan the room before choosing finishes', body: 'Cabinet placement, work zones, lighting, plumbing, and appliance clearances establish whether a kitchen will function well. We resolve those practical decisions before the finish selections take over.' },
+      { title: 'One coordinated renovation', body: 'Demolition, framing, services, cabinetry, surfaces, and final details are sequenced as one project so every trade is working toward the same plan.' },
+    ],
+    scope: ['Layout changes', 'Cabinet and surface coordination', 'Lighting and service planning', 'Flooring and finishes', 'Open-concept transitions', 'Final detailing'],
+  },
+  'load-bearing-wall-removal': {
+    intro: 'Carefully coordinated structural wall removal that creates a more open layout without separating engineering decisions from the finished space.',
+    sections: [
+      { title: 'Confirm the structure first', body: 'Before demolition, the existing load path and required support must be understood. Falcon coordinates the construction scope around the structural design and the conditions inside the home.' },
+      { title: 'Finish the opening as part of the room', body: 'Temporary support, beam installation, framing, ceiling repairs, flooring transitions, and finishing details all contribute to an opening that feels intentional when the project is complete.' },
+    ],
+    scope: ['Existing-condition review', 'Structural coordination', 'Temporary support', 'Beam and post installation', 'Ceiling and wall repairs', 'Flooring transitions'],
+  },
+  'bathroom-renovations': {
+    intro: 'Bathroom renovations that balance water management, durable materials, practical storage, and a calm finished result.',
+    sections: [
+      { title: 'Build from the waterproofing out', body: 'The parts hidden behind tile matter most. Substrate preparation, waterproofing, ventilation, and service locations are addressed before the visible finishes are installed.' },
+      { title: 'Details that work every day', body: 'Fixture placement, lighting, storage, clearances, and easy-to-maintain surfaces are coordinated to make the finished bathroom comfortable and practical.' },
+    ],
+    scope: ['Demolition and preparation', 'Waterproofing systems', 'Tile and finish installation', 'Fixture coordination', 'Vanities and storage', 'Lighting and ventilation'],
+  },
+  'home-additions': {
+    intro: 'Residential additions planned to create useful new space while connecting carefully to the existing structure, systems, and character of the home.',
+    sections: [
+      { title: 'Connect new and existing construction', body: 'An addition must resolve structure, rooflines, access, services, and exterior transitions together. Early planning helps the new space feel like part of the original home.' },
+      { title: 'Build around the intended use', body: 'Whether the goal is a larger living area, added bedroom, mudroom, or flexible family space, the construction plan starts with how the addition needs to function.' },
+    ],
+    scope: ['Addition planning', 'Structural tie-ins', 'Framing and enclosure', 'Exterior transitions', 'Interior finishes', 'Service coordination'],
+  },
+  'basement-finishing': {
+    intro: 'Complete basement finishing that turns unfinished square footage into a comfortable, coordinated extension of the home.',
+    sections: [
+      { title: 'Start with below-grade conditions', body: 'Ceiling heights, mechanical systems, moisture, egress, and access all influence a successful basement plan. We account for those conditions before framing and finishes begin.' },
+      { title: 'A complete lower level', body: 'Framing, services, drywall, flooring, trim, and final details are coordinated so the finished basement feels connected to the rooms above.' },
+    ],
+    scope: ['Layout planning', 'Framing and insulation', 'Drywall and ceilings', 'Flooring and trim', 'Lighting coordination', 'Final finishing'],
+  },
+  'secondary-suites': {
+    intro: 'Thoughtful secondary suites planned around privacy, function, durability, and the practical requirements of the existing home.',
+    sections: [
+      { title: 'Plan for independent daily use', body: 'Entry, bedrooms, kitchens, bathrooms, storage, sound control, and shared systems all influence whether a suite works well for its occupants and the rest of the household.' },
+      { title: 'Coordinate the complete scope', body: 'Falcon connects layout, framing, services, life-safety considerations, and finishes in one construction conversation, with permit and code requirements confirmed for the specific property.' },
+    ],
+    scope: ['Suite layout planning', 'Kitchen and bathroom construction', 'Bedrooms and storage', 'Sound-conscious assemblies', 'Service coordination', 'Durable finishes'],
+  },
+  'basement-renovations': {
+    intro: 'Basement renovations that improve an existing lower level through better layouts, updated finishes, and more useful rooms.',
+    sections: [
+      { title: 'Work with what is already there', body: 'Existing framing, utilities, ceiling conditions, and past finishes are reviewed before changes are planned, helping define what should remain and what needs to be rebuilt.' },
+      { title: 'Rework the space around current needs', body: 'Family rooms, bedrooms, offices, storage, and recreation areas can be reorganized to make the basement more comfortable and easier to use.' },
+    ],
+    scope: ['Layout changes', 'Selective demolition', 'Room reconfiguration', 'Updated flooring and finishes', 'Lighting improvements', 'Repair and detailing'],
+  },
+  'basement-framing': {
+    intro: 'Accurate basement framing that accounts for existing foundations, mechanical systems, future finishes, and the intended room layout.',
+    sections: [
+      { title: 'Establish a reliable base', body: 'Straight walls, planned openings, service clearances, and coordinated bulkheads create a better foundation for insulation, drywall, doors, and finish work.' },
+      { title: 'Frame for the complete plan', body: 'Framing decisions are coordinated with bedrooms, bathrooms, storage, utilities, and ceiling conditions rather than treated as an isolated step.' },
+    ],
+    scope: ['Interior wall framing', 'Door and opening layouts', 'Bulkheads and service clearances', 'Backing and blocking', 'Room layout execution', 'Pre-finish review'],
+  },
+  'detached-garage-builds': {
+    intro: 'Complete detached garage construction planned around vehicles, storage, property access, and a durable exterior envelope.',
+    sections: [
+      { title: 'Size the garage for its real job', body: 'Vehicle dimensions, door clearances, storage, work areas, and yard circulation shape the footprint before construction begins.' },
+      { title: 'Build a complete structure', body: 'Foundation, framing, roofing, exterior materials, openings, and interior requirements are coordinated so the garage performs as one building.' },
+    ],
+    scope: ['Garage planning', 'Foundation coordination', 'Structural framing', 'Roofing and exterior finishes', 'Doors and openings', 'Interior options'],
+  },
+  'garage-renovations': {
+    intro: 'Garage renovations that improve storage, access, durability, and the usefulness of an existing structure.',
+    sections: [
+      { title: 'Assess the existing garage', body: 'Framing, enclosure, roof condition, openings, and floor conditions are considered before deciding where repairs or upgrades will have the most value.' },
+      { title: 'Upgrade function without unnecessary work', body: 'Targeted changes can improve organization, weather protection, workshop use, and everyday access while making practical use of the existing structure.' },
+    ],
+    scope: ['Existing-condition review', 'Framing repairs', 'Door and opening changes', 'Interior wall upgrades', 'Storage improvements', 'Exterior repairs'],
+  },
+  'garage-framing': {
+    intro: 'Straight, dependable garage framing built around the final door openings, roof structure, exterior finish, and interior use.',
+    sections: [
+      { title: 'Accuracy supports every next step', body: 'Wall alignment, openings, roof geometry, and structural connections establish the quality of the enclosure and the finish work that follows.' },
+      { title: 'Coordinate structure and use', body: 'Vehicle clearance, storage, workshop needs, and future interior finishes are considered while the framing package is laid out.' },
+    ],
+    scope: ['Wall framing', 'Garage door openings', 'Roof framing', 'Headers and structural details', 'Backing and blocking', 'Framing review'],
+  },
+  'accessory-residential-buildings': {
+    intro: 'Purpose-built accessory structures designed around the property, the intended use, and a durable residential construction approach.',
+    sections: [
+      { title: 'Define what the building needs to do', body: 'Storage, workshop use, seasonal equipment, hobbies, and property access all affect the size, openings, and interior arrangement.' },
+      { title: 'Make it belong on the site', body: 'Proportion, exterior materials, roof form, and placement are considered so the new structure complements the home and yard.' },
+    ],
+    scope: ['Use and layout planning', 'Site relationships', 'Structural construction', 'Exterior material coordination', 'Doors and windows', 'Interior options'],
+  },
+  'custom-pergolas': {
+    intro: 'Custom pergolas that add shade, structure, and a defined gathering place to decks, patios, and landscaped yards.',
+    sections: [
+      { title: 'Designed for the space below it', body: 'Scale, post placement, circulation, furniture, and sunlight all influence how a pergola should be arranged within the yard.' },
+      { title: 'Built as an outdoor structure', body: 'Foundations, connections, materials, and weather exposure are addressed so the finished pergola feels solid and intentional.' },
+    ],
+    scope: ['Custom sizing', 'Post and footing layout', 'Wood construction', 'Deck and patio integration', 'Privacy features', 'Finish coordination'],
+  },
+  'concrete-services': {
+    intro: 'Residential concrete work prepared and placed for useful, durable exterior surfaces in Calgary conditions.',
+    sections: [
+      { title: 'Preparation determines performance', body: 'Excavation, base preparation, compaction, drainage, and forming are treated as essential parts of the finished concrete surface.' },
+      { title: 'Build around movement and water', body: 'Slope, transitions, control joints, and adjacent grades are considered to help patios, walks, and other flatwork perform over time.' },
+    ],
+    scope: ['Patios and walkways', 'Concrete pads', 'Site preparation', 'Forming and placement', 'Drainage-conscious grading', 'Transitions and finishing'],
+  },
+  'retaining-walls': {
+    intro: 'Retaining walls planned to manage grade changes, support the landscape, and create more useful outdoor areas.',
+    sections: [
+      { title: 'Understand the grade and load', body: 'Wall height, soil, drainage, nearby structures, and access influence the appropriate construction approach before materials are selected.' },
+      { title: 'Drainage is part of the wall', body: 'Base preparation, backfill, drainage, and careful installation help the wall manage water and seasonal movement.' },
+    ],
+    scope: ['Grade assessment', 'Excavation and base preparation', 'Drainage installation', 'Segmental retaining walls', 'Steps and transitions', 'Landscape restoration'],
+  },
+  'paving-stones': {
+    intro: 'Paving-stone patios and walkways built on carefully prepared bases for a clean finish and dependable outdoor use.',
+    sections: [
+      { title: 'A lasting surface starts underneath', body: 'Excavation depth, base material, compaction, slope, and edge restraint are planned before the first paver is laid.' },
+      { title: 'Patterns resolved to the edges', body: 'Layout, cuts, borders, steps, and transitions are handled carefully so the finished surface feels considered throughout.' },
+    ],
+    scope: ['Patios', 'Walkways', 'Base preparation', 'Paver installation', 'Borders and edge restraint', 'Steps and transitions'],
+  },
+  'fence-installations': {
+    intro: 'Residential fence installation focused on straight lines, durable construction, useful privacy, and clean property boundaries.',
+    sections: [
+      { title: 'Set the line before setting posts', body: 'Property relationships, gates, grade changes, and post spacing are considered before construction begins.' },
+      { title: 'Build for exposure and everyday use', body: 'Post installation, framing, hardware, and board alignment are completed with Calgary weather and regular gate use in mind.' },
+    ],
+    scope: ['Fence layout', 'Post installation', 'Wood privacy fencing', 'Custom gates', 'Fence replacement', 'Site cleanup'],
+  },
+  'deck-building': {
+    intro: 'Custom deck construction that creates a practical connection between the home and the yard.',
+    sections: [
+      { title: 'Plan around access and gathering', body: 'Door locations, stairs, furniture, circulation, privacy, and yard connections all shape a deck that is comfortable to use.' },
+      { title: 'Structure before surface', body: 'Footings, framing, connections, drainage, and material requirements are resolved before decking and railings complete the outdoor space.' },
+    ],
+    scope: ['Deck layout and planning', 'Footings and framing', 'Wood and composite decking', 'Railings and stairs', 'Privacy features', 'Deck replacement'],
   },
 };
 
@@ -268,12 +447,15 @@ function Seo({ title, description, article = false, schemaType = 'website', serv
 function Header() {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [activeService, setActiveService] = useState(primaryServices[0].slug);
+  const [mobileService, setMobileService] = useState<string | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [location] = useLocation();
   
   useEffect(() => {
     setOpen(false);
     setServicesOpen(false);
+    setMobileService(null);
     setContactOpen(false);
   }, [location]);
   
@@ -288,17 +470,50 @@ function Header() {
           <div className="relative">
             <button type="button" onClick={() => { setServicesOpen(!servicesOpen); setContactOpen(false); }} className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold transition-colors ${servicesOpen ? 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))]'}`} aria-expanded={servicesOpen} aria-haspopup="true" data-testid="button-nav-services">Services <ChevronDown size={14} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
             {servicesOpen && (
-              <div className="absolute left-1/2 top-[calc(100%+1rem)] z-50 w-[360px] -translate-x-1/2 border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-2xl" role="menu" data-testid="menu-services-dropdown">
-                <div className="border-b border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-3">
-                  <p className="eyebrow text-[hsl(var(--primary))]">What we build</p>
-                  <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">Residential construction for Calgary homes.</p>
+              <div className="absolute left-1/2 top-[calc(100%+1rem)] z-50 flex w-[650px] -translate-x-1/2 overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-2xl" role="menu" data-testid="menu-services-dropdown">
+                <div className="w-[255px] shrink-0 border-r border-[hsl(var(--border))]">
+                  <div className="border-b border-[hsl(var(--border))] bg-[hsl(var(--background))] px-5 py-4">
+                    <p className="eyebrow text-[hsl(var(--primary))]">Main services</p>
+                    <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">Choose a category to explore.</p>
+                  </div>
+                  <div className="grid p-2">
+                    {primaryServices.map((service) => (
+                      <button
+                        key={service.slug}
+                        type="button"
+                        onMouseEnter={() => setActiveService(service.slug)}
+                        onFocus={() => setActiveService(service.slug)}
+                        onClick={() => setActiveService(service.slug)}
+                        className={`flex items-center justify-between rounded px-4 py-3 text-left text-sm font-semibold transition-colors ${activeService === service.slug ? 'bg-[hsl(var(--muted))] text-[hsl(var(--primary))]' : 'hover:bg-[hsl(var(--muted))]'}`}
+                        aria-expanded={activeService === service.slug}
+                        aria-haspopup="menu"
+                        data-testid={`button-dropdown-${service.slug}`}
+                      >
+                        <span>{service.title}</span>
+                        <ChevronRight size={16} />
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="grid p-2">
-                  {primaryServices.map((service) => (
-                    <Link key={service.slug} href={`/services/${service.slug}`} className="group flex items-center justify-between rounded px-4 py-3 text-sm font-medium transition-colors hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--primary))]" role="menuitem" data-testid={`link-dropdown-${service.slug}`}>
-                      <span>{service.title}</span>
-                      <ArrowUpRight size={15} className="opacity-0 transition-opacity group-hover:opacity-100" />
-                    </Link>
+                <div className="min-h-[320px] flex-1 p-3">
+                  {primaryServices.filter((service) => service.slug === activeService).map((service) => (
+                    <div key={service.slug}>
+                      <div className="mb-2 flex items-center justify-between border-b border-[hsl(var(--border))] px-3 pb-3 pt-1">
+                        <div>
+                          <p className="font-display text-xl">{service.title}</p>
+                          <p className="mt-1 text-[10px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{service.subservices.length} specialized services</p>
+                        </div>
+                        <Link href={`/services/${service.slug}`} className="text-[10px] font-bold uppercase tracking-[.12em] text-[hsl(var(--primary))] hover:underline">Overview</Link>
+                      </div>
+                      <div className="grid">
+                        {service.subservices.map((subservice) => (
+                          <Link key={subservice.slug} href={`/services/${subservice.slug}`} className="group flex items-center justify-between rounded px-3 py-3 text-sm font-medium transition-colors hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--primary))]" role="menuitem" data-testid={`link-dropdown-${subservice.slug}`}>
+                            <span>{subservice.title}</span>
+                            <ArrowUpRight size={15} className="opacity-0 transition-opacity group-hover:opacity-100" />
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -320,9 +535,22 @@ function Header() {
           <nav className="container-wide grid gap-2" aria-label="Mobile navigation">
             <button type="button" onClick={() => setServicesOpen(!servicesOpen)} className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-4 pt-2 text-left font-display text-2xl font-medium" aria-expanded={servicesOpen} data-testid="button-mobile-services">Services <ChevronDown size={22} className={`transition-transform text-[hsl(var(--primary))] ${servicesOpen ? 'rotate-180' : ''}`} /></button>
             {servicesOpen && (
-              <div className="grid border-b border-[hsl(var(--border))] pb-3 pt-2 pl-4" data-testid="menu-mobile-services">
+              <div className="grid border-b border-[hsl(var(--border))] pb-3 pt-2" data-testid="menu-mobile-services">
                 {primaryServices.map((service) => (
-                  <Link key={service.slug} href={`/services/${service.slug}`} className="flex items-center justify-between py-3 text-base text-[hsl(var(--foreground)/.8)] hover:text-[hsl(var(--primary))]" data-testid={`link-mobile-service-${service.slug}`}>{service.title}<ArrowUpRight size={16} /></Link>
+                  <div key={service.slug} className="border-b border-[hsl(var(--border)/.65)] last:border-0">
+                    <button type="button" onClick={() => setMobileService(mobileService === service.slug ? null : service.slug)} className="flex w-full items-center justify-between py-3 text-left text-base font-semibold text-[hsl(var(--foreground)/.9)]" aria-expanded={mobileService === service.slug} data-testid={`button-mobile-service-${service.slug}`}>
+                      {service.title}
+                      <ChevronDown size={17} className={`text-[hsl(var(--primary))] transition-transform ${mobileService === service.slug ? 'rotate-180' : ''}`} />
+                    </button>
+                    {mobileService === service.slug && (
+                      <div className="mb-3 grid border-l border-[hsl(var(--primary)/.45)] pl-4">
+                        <Link href={`/services/${service.slug}`} className="py-2 text-xs font-bold uppercase tracking-[.12em] text-[hsl(var(--primary))]">View {service.title} overview</Link>
+                        {service.subservices.map((subservice) => (
+                          <Link key={subservice.slug} href={`/services/${subservice.slug}`} className="flex items-center justify-between py-2.5 text-sm text-[hsl(var(--foreground)/.72)] hover:text-[hsl(var(--primary))]" data-testid={`link-mobile-service-${subservice.slug}`}>{subservice.title}<ArrowUpRight size={14} /></Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 ))}
               </div>
             )}
@@ -589,6 +817,8 @@ function ServicePage({ slug }: { slug: string }) {
   const service = services.find((s) => s.slug === slug);
   if (!service) return <NotFound />;
   const content = serviceContent[slug];
+  const parentService = primaryServices.find((item) => item.slug === slug || item.subservices.some((subservice) => subservice.slug === slug));
+  const isPrimaryService = parentService?.slug === slug;
   
   return (
     <div className="bg-noise min-h-screen">
@@ -597,7 +827,7 @@ function ServicePage({ slug }: { slug: string }) {
       <main>
         <section className="border-b border-[hsl(var(--border))] py-16 md:py-24">
           <div className="container-wide max-w-4xl text-center">
-            <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">{service.number}</p>
+            <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">{parentService && !isPrimaryService ? `${parentService.title} · ` : ''}{service.number}</p>
             <h1 className="mb-8 font-display text-5xl font-medium tracking-tight md:text-7xl">{service.title}.</h1>
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))] md:text-xl">{service.short}</p>
           </div>
@@ -621,6 +851,33 @@ function ServicePage({ slug }: { slug: string }) {
             </div>
           </div>
         </section>
+        {parentService && (
+          <section className="border-t border-[hsl(var(--border))] py-16 md:py-20">
+            <div className="container-wide">
+              <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
+                <div>
+                  <p className="eyebrow mb-4">{isPrimaryService ? 'Specialized services' : `More ${parentService.title.toLowerCase()} services`}</p>
+                  <h2 className="font-display text-3xl font-medium md:text-4xl">{isPrimaryService ? `Explore ${parentService.title.toLowerCase()}.` : 'Continue exploring.'}</h2>
+                </div>
+                {!isPrimaryService && <Link href={`/services/${parentService.slug}`} className="border-b border-[hsl(var(--primary))] pb-1 text-xs font-bold uppercase tracking-widest hover:text-[hsl(var(--primary))]">View category overview</Link>}
+              </div>
+              <div className="grid gap-px bg-[hsl(var(--border))] sm:grid-cols-2 lg:grid-cols-4">
+                {parentService.subservices.filter((subservice) => subservice.slug !== slug).map((subservice) => (
+                  <Link key={subservice.slug} href={`/services/${subservice.slug}`} className="group flex min-h-40 flex-col justify-between bg-[hsl(var(--background))] p-6 transition-colors hover:bg-[hsl(var(--card))]" data-testid={`link-related-${subservice.slug}`}>
+                    <p className="font-mono-brand text-[9px] uppercase tracking-[.12em] text-[hsl(var(--primary))]">{subservice.number}</p>
+                    <div className="mt-8 flex items-end justify-between gap-4">
+                      <div>
+                        <h3 className="font-display text-xl">{subservice.title}</h3>
+                        <p className="mt-2 text-xs leading-5 text-[hsl(var(--muted-foreground))]">{subservice.short}</p>
+                      </div>
+                      <ArrowUpRight size={17} className="shrink-0 text-[hsl(var(--primary))] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
         <CtaBand />
       </main>
       <Footer />
