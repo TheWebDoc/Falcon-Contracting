@@ -1,0 +1,38 @@
+(Google Meet) Shaheen @ Falcon Contracting Inc
+Invited info@falconcontractinginc.com Website Doctor shaheenmanouchehr@gmail.com
+Attachments (Google Meet) Shaheen @ Falcon Contracting Inc
+Meeting records Transcript 
+
+
+Summary
+Website aesthetic updates and service page restructuring were finalized alongside plans for hosting configuration deployment.
+
+Website Design Adjustments
+The website draft will feature reduced white space and a darker visual theme. Client reviews will be integrated with existing Google listings.
+
+Service Page Reorganization
+Services were categorized into 4 primary sections including home renovations, garages, basements, and landscaping. This new structure better aligns with the business model.
+
+Hosting and Deployment
+A Netlify account setup was identified as the requirement for hosting. A collaborative call is scheduled to facilitate account creation and site launch.
+
+
+Decisions
+Aligned
+Client review integration Client reviews will be added to the website content.
+Website service category reorganization The website service categories are reorganized into four main sections: Home Renovations (including load-bearing wall removals, kitchens, bathrooms, general renovation, residential accessory units, and home additions), Basements, Garages, and Landscaping.
+Dark website design aesthetic The website color scheme will be updated to a darker look.
+
+
+Next steps
+[Website Doctor] Update Website Theme: Change the site aesthetic to a darker look.
+[Website Doctor] Add Reviews: Include client comments and reviews on the website.
+[Website Doctor] Reorganize Services: Restructure service pages into home renovation, basement, garage, and landscaping categories.
+[Shaheen Manouchehr] Set Up Netlify: Create a hosting account on Netlify to prepare for deployment.
+[Website Doctor] Call Client: Contact the client at 10:00 AM tomorrow to assist with the hosting account setup.
+
+
+Details
+Website Design and Visual Adjustments: The Website Doctor and Shaheen Manouchehr reviewed the current website draft, agreeing that the Website Doctor will reduce the amount of white space throughout the site and implement a darker visual aesthetic (00:00:03) (00:02:13). The Website Doctor also committed to adding client reviews to the site, confirming they can link these to the existing Google listing. Additionally, they discussed the inclusion of a blog page and reviewed the photo gallery, with both parties agreeing that the current photos are satisfactory (00:00:03) (00:04:51).
+Restructuring Service Pages: Shaheen Manouchehr requested a reorganization of the service pages to better align with their business model, moving away from the structure of the previous website (00:01:00). They agreed to categorize services into four primary sections: Home Renovations, Garages, Basements, and Landscaping. Under Home Renovations, they will include load-bearing wall removals, kitchens, bathrooms, general renovations, residential accessory units, and home additions. The landscaping category will encompass services such as concrete work, fences, decks, retaining walls, and paving stones, while garages will focus on detached structures. The Website Doctor confirmed they would implement these organizational changes (00:03:29).
+Hosting Configuration and Deployment Schedule: The Website Doctor explained that they require a Netlify account to host the website and requested that Shaheen Manouchehr set this up (00:04:51). Because the setup process requires specific configuration, the Website Doctor suggested a live call to assist Shaheen Manouchehr with this task (00:06:26). They agreed to connect tomorrow at 10:00 AM, at which time the Website Doctor will guide Shaheen Manouchehr through the account creation, deploy the site on Netlify, and facilitate the launch (00:07:14).
