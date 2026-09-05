@@ -63,6 +63,23 @@
         </nav>
       </main>
     </noscript>
+    <!-- Netlify scans these static definitions during deploy. The visible React forms use the same names and fields. -->
+    <form name="quick-quote" netlify netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="quick-quote" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="phone" />
+      <select name="projectType"><option value="">Select a service</option></select>
+    </form>
+    <form name="project-inquiry" netlify netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="project-inquiry" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="email" />
+      <input name="phone" />
+      <select name="projectType"><option value="">Select a service</option></select>
+      <textarea name="message"></textarea>
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

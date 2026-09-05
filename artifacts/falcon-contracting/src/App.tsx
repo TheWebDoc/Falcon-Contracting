@@ -574,24 +574,24 @@ function QuickQuoteForm({ idPrefix }: { idPrefix: string }) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
   const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
     const form = new FormData(event.currentTarget);
     const missing = ['name', 'phone', 'projectType'].some((field) => !String(form.get(field) ?? '').trim());
     if (missing) {
+      event.preventDefault();
       setError(true);
       setSubmitted(false);
       return;
     }
     setError(false);
-    setSubmitted(true);
-    event.currentTarget.reset();
   };
 
   if (submitted) {
     return <div className="py-3" data-testid={`status-${idPrefix}-quick-quote-success`}><Check size={28} className="text-[hsl(var(--primary))]" /><h3 className="mt-5 font-display text-2xl">Thanks — we have the basics.</h3><p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Falcon can take the conversation from here. For anything urgent, call <a href={phoneHref} className="font-semibold text-[hsl(var(--primary))] underline">{phone}</a>.</p><button type="button" onClick={() => setSubmitted(false)} className="mt-6 text-[10px] font-bold uppercase tracking-[.14em] text-[hsl(var(--primary))] underline underline-offset-4" data-testid={`button-${idPrefix}-send-another-quote`}>Send another note</button></div>;
   }
 
-  return <form onSubmit={submit} className="grid gap-3" noValidate>
+  return <form name="quick-quote" method="POST" action="/" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit} className="grid gap-3" noValidate>
+    <input type="hidden" name="form-name" value="quick-quote" />
+    <input type="hidden" name="bot-field" />
     <div className="mb-2"><p className="eyebrow">Start a project conversation</p><p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Tell us the basics and we’ll help you find the next useful step.</p></div>
     <input name="name" placeholder="Your name" required aria-label="Your name" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))]" data-testid={`input-${idPrefix}-quick-quote-name`} />
     <input name="phone" type="tel" placeholder="Phone number" required aria-label="Phone number" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))]" data-testid={`input-${idPrefix}-quick-quote-phone`} />
@@ -1110,18 +1110,16 @@ function Contact() {
   const [errors, setErrors] = useState<string[]>([]);
   
   const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
     const form = new FormData(event.currentTarget);
     const required = ['name', 'email', 'phone', 'projectType', 'message'];
     const missing = required.filter((field) => !String(form.get(field) ?? '').trim());
     if (missing.length > 0) {
+      event.preventDefault();
       setErrors(missing);
       setSubmitted(false);
       return;
     }
     setErrors([]);
-    setSubmitted(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -1162,7 +1160,9 @@ function Contact() {
                   <button type="button" onClick={() => setSubmitted(false)} className="mt-8 text-xs font-bold uppercase tracking-widest text-[hsl(var(--primary))] underline underline-offset-4">Send another note</button>
                 </div>
               ) : (
-                <form onSubmit={submit} className="grid gap-6" noValidate>
+                <form name="project-inquiry" method="POST" action="/" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit} className="grid gap-6" noValidate>
+                  <input type="hidden" name="form-name" value="project-inquiry" />
+                  <input type="hidden" name="bot-field" />
                   <div className="grid gap-6 sm:grid-cols-2">
                     <Field name="name" label="Full name" placeholder="First Last" required errors={errors} />
                     <Field name="phone" label="Phone number" placeholder="587-000-0000" type="tel" required errors={errors} />
@@ -1187,7 +1187,7 @@ function Contact() {
                   <button type="submit" className="group mt-2 inline-flex w-full items-center justify-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-0.5 sm:w-auto sm:justify-start" data-testid="button-submit-quote">
                     Send project note <ArrowUpRight size={15} />
                   </button>
-                  <p className="text-[10px] text-[hsl(var(--muted-foreground))]">This is a frontend build. Your submission will reset the form successfully.</p>
+                  <p className="text-[10px] text-[hsl(var(--muted-foreground))]">Your message will be sent securely to Falcon Contracting. We’ll be in touch to discuss the next step.</p>
                 </form>
               )}
             </div>
