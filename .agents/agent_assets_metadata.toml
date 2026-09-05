@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "x-0FCUjGzQAfbSLmSo4vO"
+uri = "file://falcon-contracting-project.zip"
+type = "unspecified"
+title = "Falcon Contracting website source"
+description = "Runnable Falcon Contracting website source with migrated legacy content, SEO files, and required optimized image assets. Dependencies and generated build output are excluded."
+logical_id = "f5d3be6f-299f-4805-8cfd-3b78cde854e6"
+content_hash = "sha256:b5a41adaa7b2e11d2afe56eb891b850d39d22dea7bd27389c561653189212354"
+size = 4116891
+mtime_ms = 1788569945857
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/f5d3be6f-299f-4805-8cfd-3b78cde854e6/6b6db883-c86f-4511-b6ce-65961cba9df0"
+storage_version_token = "1788569950497318"
+content_type = "application/octet-stream"
