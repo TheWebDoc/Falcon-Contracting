@@ -14,3 +14,17 @@ mtime_ms = 1788569945857
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/f5d3be6f-299f-4805-8cfd-3b78cde854e6/6b6db883-c86f-4511-b6ce-65961cba9df0"
 storage_version_token = "1788569950497318"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "F11v2_-maqihXWPUoHTZW"
+uri = "file://falcon-contracting-netlify.zip"
+type = "unspecified"
+title = "Falcon Contracting Netlify deploy package"
+description = "Pre-built static Netlify package with compiled site files, optimized assets, SEO files, and SPA redirects for legacy routes. Upload this ZIP directly to Netlify's manual deploy area."
+logical_id = "0a5b703e-8d7b-4a12-af87-b17cb15d8911"
+content_hash = "sha256:c4ed230b01fce8a05ada3207b67a819bab9a80804efe274c2ab00fbded58afeb"
+size = 4092846
+mtime_ms = 1788570150241
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/0a5b703e-8d7b-4a12-af87-b17cb15d8911/004342e3-b4c9-443e-a828-dbed9a441e71"
+storage_version_token = "1788570156176684"
+content_type = "application/octet-stream"
