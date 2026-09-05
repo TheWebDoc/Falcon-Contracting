@@ -28,3 +28,17 @@ mtime_ms = 1788570150241
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/0a5b703e-8d7b-4a12-af87-b17cb15d8911/004342e3-b4c9-443e-a828-dbed9a441e71"
 storage_version_token = "1788570156176684"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "j52j_b25glau5frfgsf7W"
+uri = "file://falcon-contracting-netlify-forms.zip"
+type = "unspecified"
+title = "Falcon Contracting — Netlify Forms deploy"
+description = "Pre-built Netlify package with two detected forms (quick-quote and project-inquiry), spam honeypots, optimized assets, SEO files, and SPA route redirects."
+logical_id = "f59ce36b-6600-436a-8b49-58f3161cb7c9"
+content_hash = "sha256:ab432aa5f7ef06a430eed583326f5da12e8812533fcb655eeb1095bb04433bb9"
+size = 4093274
+mtime_ms = 1788636908080
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/f59ce36b-6600-436a-8b49-58f3161cb7c9/72efb861-545e-4026-8030-3a532349ede9"
+storage_version_token = "1788636931895267"
+content_type = "application/octet-stream"
