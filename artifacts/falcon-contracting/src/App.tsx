@@ -461,30 +461,6 @@ const featuredReviews = [
     service: 'Retaining walls & stairs',
     quote: 'Shaheen was very upfront about his costs and kept the promises he made throughout the project. Anything damaged during the reno was fixed including the grass. I’d be happy to work with Falcon Contracting again in the future for any major yard projects.',
   },
-  {
-    name: 'Payam Ds',
-    meta: '9 reviews · 20 weeks ago',
-    service: 'Garage build',
-    quote: 'I recently built a garage with Falcon Contracting Inc. Reasonable price and great quality. Shaheen made sure all our expectations has been met. There was few issues that has been fixed in short period of time.',
-  },
-  {
-    name: 'Andy Brar',
-    meta: '10 reviews · 6 photos · 51 weeks ago',
-    service: 'Deck construction',
-    quote: 'Incredible construction of our new deck! Great lines of communication throughout the entire project. My family and I love our new outdoor space.',
-  },
-  {
-    name: 'Lene Stewart',
-    meta: '1 review · 42 weeks ago',
-    service: 'Fencing',
-    quote: 'I had Falcon Contracting Inc do our fence and they did a great job. Everything Shaheen promised us he did. I would highly recommend him.',
-  },
-  {
-    name: 'Madhumita Mitra',
-    meta: '5 reviews · 43 weeks ago',
-    service: 'Interior painting',
-    quote: 'Shaheen and his team did a wonderful job of painting our house (interior). The work was done patiently with a lot of care. He and his team always displayed flexibility and professionalism. The outcome was excellent.',
-  },
 ];
 
 export const pageMeta: Record<string, { title: string; description: string; canonical?: string }> = {
