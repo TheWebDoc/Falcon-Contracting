@@ -6,33 +6,6 @@ import { fileURLToPath } from 'node:url';
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outputRoot = path.join(projectRoot, 'dist', 'public');
 const siteOrigin = (process.env.VITE_SITE_URL || 'https://falconcontractinginc.com').replace(/\/+$/, '');
-const routes = [
-  '/',
-  '/services/home-renovations',
-  '/services/basement-development',
-  '/services/secondary-suites',
-  '/services/kitchens-bathrooms',
-  '/services/garages',
-  '/services/landscaping',
-  '/services/framing',
-  '/services/roofing',
-  '/about',
-  '/gallery',
-  '/contact',
-  '/blog',
-  '/open-concept-kitchen-load-bearing-wall-calgary',
-  '/cost-of-load-bearing-wall-removal-in-calgary',
-  '/how-to-tell-if-a-wall-is-load-bearing',
-  '/load-bearing-wall-removal-calgary-guide',
-  '/best-basement-renovation-contractors-in-calgary',
-  '/basement-bar-renovation-calgary',
-  '/luxury-basement-renovation-calgary',
-  '/small-bathroom-renovation-in-calgary',
-  '/small-basement-renovation-in-calgary',
-  '/basement-renovation-design-ideas-calgary',
-  '/basement-development-cost-in-calgary',
-];
-
 const template = await readFile(path.join(outputRoot, 'index.html'), 'utf8');
 const builtAssets = await readdir(path.join(outputRoot, 'assets'));
 const vite = await createServer({
@@ -43,12 +16,13 @@ const vite = await createServer({
 });
 
 try {
-  const { render, seoForPath } = await vite.ssrLoadModule('/src/ssr.tsx');
+  const { render, seoForPath, publicRoutes } = await vite.ssrLoadModule('/src/ssr.tsx');
+  const { legacyArticleBodies } = await vite.ssrLoadModule('/src/data/legacyArticleBodies.ts');
 
-  for (const route of routes) {
+  for (const route of publicRoutes) {
     const seo = seoForPath(route);
     const pageUrl = seo.canonical || `${siteOrigin}${route}`;
-    const markup = render(route);
+    const markup = render(route, legacyArticleBodies[route.slice(1)]);
     const page = template
       .replace(/<title>[^<]*<\/title>/, `<title>${seo.title}</title>`)
       .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${seo.description}" />`)
@@ -76,7 +50,16 @@ try {
 
   const sitemapPath = path.join(outputRoot, 'sitemap.xml');
   const sitemap = await readFile(sitemapPath, 'utf8');
-  await writeFile(sitemapPath, sitemap.replaceAll('<loc>/', `<loc>${siteOrigin}/`));
+  const existingRoutes = new Set(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, route]) => route));
+  const missingRoutes = publicRoutes.filter((route) => !existingRoutes.has(route));
+  const additions = missingRoutes.map((route) => {
+    const isService = route.startsWith('/services/');
+    const isArticle = route !== '/' && !isService && !['/about', '/gallery', '/contact', '/blog'].includes(route);
+    const lastmod = new Date().toISOString().slice(0, 10);
+    return `  <url><loc>${route}</loc><lastmod>${lastmod}</lastmod><changefreq>${isArticle ? 'yearly' : isService ? 'monthly' : 'monthly'}</changefreq><priority>${route === '/' ? '1.0' : isService ? '0.8' : '0.6'}</priority></url>`;
+  }).join('\n');
+  const augmentedSitemap = additions ? sitemap.replace('</urlset>', `${additions}\n</urlset>`) : sitemap;
+  await writeFile(sitemapPath, augmentedSitemap.replaceAll('<loc>/', `<loc>${siteOrigin}/`));
 } finally {
   await vite.close();
 }

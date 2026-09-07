@@ -9,6 +9,7 @@ import NotFound from '@/pages/not-found';
 import { legacyPages } from '@/data/legacyPages';
 import { legacyPosts } from '@/data/legacyPostMetadata';
 import { featuredArticle, featuredArticleBody } from '@/data/featuredArticle';
+import { calgaryBasementArticle, calgaryBasementArticleBody } from '@/data/calgaryBasementArticle';
 
 // Asset Imports
 import falconLogo from '@assets/Falcon_Contracting_Logo_1787963078644.webp';
@@ -90,7 +91,7 @@ const legacyServices = [
 ];
 
 const subservices = primaryServices.flatMap((service) => service.subservices.map((subservice) => ({ ...subservice, icon: service.icon, parentSlug: service.slug, parentTitle: service.title })));
-const services = [...primaryServices, ...subservices, ...legacyServices];
+export const services = [...primaryServices, ...subservices, ...legacyServices];
 
 const serviceContent: Record<string, {
   intro: string;
@@ -293,7 +294,7 @@ const serviceContent: Record<string, {
   },
 };
 
-const serviceSeo: Record<string, { title: string; canonical: string }> = {
+export const serviceSeo: Record<string, { title: string; canonical: string }> = {
   'home-renovations': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
   'kitchen-renovations': { title: 'Calgary Kitchen Renovation Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchen-renovations' },
   'load-bearing-wall-removal': { title: 'Calgary Load-Bearing Wall Removal | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/load-bearing-wall-removal' },
@@ -427,7 +428,12 @@ function getImageDimensions(image: string) {
   return item ? { width: item.width, height: item.height } : { width: 1200, height: 900 };
 }
 
-const posts = [featuredArticle, ...legacyPosts];
+const authoredArticleBodies: Record<string, string> = {
+  [featuredArticle.slug]: featuredArticleBody,
+  [calgaryBasementArticle.slug]: calgaryBasementArticleBody,
+};
+
+export const posts = [featuredArticle, calgaryBasementArticle, ...legacyPosts];
 
 const featuredReviews = [
   {
@@ -1425,17 +1431,17 @@ function Blog() {
   );
 }
 
-function Article() {
+function Article({ staticArticleBody }: { staticArticleBody?: string } = {}) {
   const { slug } = useParams<{ slug: string }>();
   const post = posts.find((item) => item.slug === slug);
-  const isFeaturedArticle = slug === featuredArticle.slug;
-  const [html, setHtml] = useState<string | null>(isFeaturedArticle ? featuredArticleBody : null);
+  const initialHtml = staticArticleBody ?? (slug ? authoredArticleBodies[slug] : null) ?? null;
+  const [html, setHtml] = useState<string | null>(initialHtml);
   const [bodyError, setBodyError] = useState(false);
 
   useEffect(() => {
     let active = true;
-    if (isFeaturedArticle) {
-      setHtml(featuredArticleBody);
+    if (staticArticleBody !== undefined || initialHtml !== null) {
+      setHtml(initialHtml);
       return () => { active = false; };
     }
     setHtml(null);
@@ -1448,7 +1454,7 @@ function Article() {
         if (active) setBodyError(true);
       });
     return () => { active = false; };
-  }, [isFeaturedArticle, slug]);
+  }, [initialHtml, slug, staticArticleBody]);
 
   if (!post) return <NotFound />;
   
@@ -1799,7 +1805,7 @@ function LegacyRedirect({ to }: { to: string }) {
   return <main className="min-h-screen bg-[hsl(var(--background))] p-10 text-center text-sm text-[hsl(var(--muted-foreground))]">Redirecting to Falcon Contracting…</main>;
 }
 
-function Router() {
+function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
   const [location] = useLocation();
   const serviceSlug = location.replace('/services/', '');
   return (
@@ -1815,7 +1821,7 @@ function Router() {
         <Route path="/services/framing"><ServicePage slug="framing" /></Route>
         <Route path="/services/roofing"><ServicePage slug="roofing" /></Route>
         <Route path="/blog" component={Blog} />
-        <Route path="/blog/:slug" component={Article} />
+        <Route path="/blog/:slug"><Article staticArticleBody={staticArticleBody} /></Route>
         <Route path="/about" component={About} />
         <Route path="/about-us"><LegacyRedirect to="/about" /></Route>
         <Route path="/gallery" component={Gallery} />
@@ -1849,14 +1855,14 @@ function Router() {
         <Route path="/portfolio/accessory-residential-building"><ServicePage slug="accessory-residential-buildings" /></Route>
         <Route path="/portfolio/detached-garage-portfolio"><ServicePage slug="detached-garage-builds" /></Route>
         <Route path="/services/:slug"><ServicePage slug={serviceSlug} /></Route>
-        <Route path="/:slug" component={Article} />
+        <Route path="/:slug"><Article staticArticleBody={staticArticleBody} /></Route>
         <Route component={NotFound} />
       </Switch>
     </ErrorBoundary>
   );
 }
 
-function App({ staticLocation }: { staticLocation?: string } = {}) {
+function App({ staticLocation, staticArticleBody }: { staticLocation?: string; staticArticleBody?: string } = {}) {
   const staticLocationHook: BaseLocationHook | undefined = staticLocation
     ? () => [staticLocation, () => undefined]
     : undefined;
@@ -1865,7 +1871,7 @@ function App({ staticLocation }: { staticLocation?: string } = {}) {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} hook={staticLocationHook}>
-          <Router />
+          <Router staticArticleBody={staticArticleBody} />
         </WouterRouter>
         <Toaster />
       </TooltipProvider>
