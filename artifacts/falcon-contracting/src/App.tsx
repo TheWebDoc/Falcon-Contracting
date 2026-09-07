@@ -16,6 +16,7 @@ import falconLogo from '@assets/Falcon_Contracting_Logo_1787963078644.webp';
 import falconWordmark from '@assets/falcon-contracting-full-wordmark.webp';
 import falconKitchen from '@assets/falcon2_1787964570371.webp';
 import falconLivingRoom from '@assets/Falcon3_1787964656305.webp';
+import heroLivingRoom from '@assets/unnamed_89_hero_sharp.png';
 import falconDeck from '@assets/falcon4_1787964676730.webp';
 import falconExterior from '@assets/falcon6_1787964708171.webp';
 import patioPaversAerial from '@assets/PXL_20250609_221959473_1788206953307.webp';
@@ -1084,7 +1085,12 @@ function Home() {
       <Header />
       <main>
         {/* HERO */}
-        <section className="relative overflow-hidden border-b border-[hsl(var(--border))] py-16 md:py-20">
+        <section className="relative min-h-[720px] overflow-hidden border-b border-[hsl(var(--border))] py-16 md:min-h-[790px] md:py-20">
+          <div className="pointer-events-none absolute inset-0">
+            <img src={heroLivingRoom} alt="" width="768" height="1020" loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover object-[center_58%]" data-testid="img-home-hero" />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--background)/.98)_0%,hsl(var(--background)/.91)_34%,hsl(var(--background)/.62)_68%,hsl(var(--background)/.48)_100%)]" />
+            <div className="absolute inset-0 bg-[hsl(var(--background)/.16)]" />
+          </div>
           <div className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border border-[hsl(var(--primary)/.16)]" />
           <div className="pointer-events-none absolute -right-8 -top-10 h-72 w-72 rounded-full border border-[hsl(var(--primary)/.08)]" />
           <div className="container-wide relative z-10 grid items-center gap-12 lg:grid-cols-[1.05fr_.75fr]">
