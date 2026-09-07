@@ -219,6 +219,19 @@ const serviceContent: Record<string, {
     ],
     scope: ['Use and layout planning', 'Site relationships', 'Structural construction', 'Exterior material coordination', 'Doors and windows', 'Interior options'],
   },
+  'kitchens-bathrooms': {
+    intro: 'Kitchen and bathroom renovations planned around layouts, cabinetry, durable surfaces, fixtures, lighting and the way Calgary homes are used every day.',
+    sections: [
+      { title: 'Kitchen renovations', body: 'We plan galley, L-shaped, U-shaped and open kitchens around circulation, appliance clearances, cabinetry, countertops, storage, plumbing fixtures, lighting and the relationship to adjoining rooms. Layout decisions come before finish selections so the room works as well as it looks.' },
+      { title: 'Bathroom renovations', body: 'Ensuites, main bathrooms and powder rooms are coordinated around waterproofing, tile, plumbing fixtures, vanities, recessed storage, ventilation, layered lighting and practical clearances. Materials and service locations are reviewed before visible finishes are installed.' },
+      { title: 'A renovation timeline homeowners can understand', body: 'A typical project moves from consultation and existing-condition review to layout and material planning, demolition and preparation, rough-in coordination, cabinetry or fixture installation, surface and finish work, then a final walkthrough. The exact sequence depends on the room, selections and construction scope.' },
+    ],
+    scope: ['Kitchen and bathroom layouts', 'Cabinetry and storage', 'Countertops and tile', 'Plumbing fixtures and rough-ins', 'Lighting and ventilation', 'Final finish coordination'],
+    process: ['Discuss layout, storage and design goals', 'Confirm cabinetry, surfaces, fixtures and service locations', 'Coordinate demolition, preparation and rough-ins', 'Install cabinetry, tile, fixtures, lighting and finishes', 'Complete the final walkthrough'],
+    checklist: ['How the kitchen or bathroom needs to function', 'Cabinetry, storage and countertop priorities', 'Tile, flooring and finish selections', 'Plumbing fixtures, lighting and ventilation', 'Budget direction and target timeline'],
+    faqs: [{ question: 'Can Falcon coordinate both a kitchen and bathroom renovation?', answer: 'Yes. We can discuss a single-room project or a coordinated kitchen and bathroom scope, then define the sequence around the home and the selected finishes.' }],
+    gallery: [{ image: falconKitchen, label: 'Kitchens · Calgary-area interior', alt: 'Completed Calgary-area kitchen renovation with white cabinetry, countertops and stainless steel appliances.' }],
+  },
   'custom-pergolas': {
     intro: 'Custom pergolas that add shade, structure, and a defined gathering place to decks, patios, and landscaped yards.',
     sections: [
@@ -285,6 +298,7 @@ const serviceSeo: Record<string, { title: string; canonical: string }> = {
   'garage-renovations': { title: 'Custom Garage Renovations in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garage-renovations' },
   'garage-framing': { title: 'Garage Framing Contractors in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garage-framing' },
   'accessory-residential-buildings': { title: 'Calgary Accessory Residential Buildings | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/accessory-residential-buildings' },
+  'kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
 };
 
 const extendService = (slug: string, details: Omit<typeof serviceContent[string], 'intro' | 'sections' | 'scope'> & { sections?: { title: string; body: string }[] }) => {
@@ -385,16 +399,16 @@ extendService('accessory-residential-buildings', {
 });
 
 const galleryItems = [
-  { image: falconKitchen, width: 1200, height: 900, label: 'Interior · Kitchen renovation', title: 'A kitchen made for the everyday.', alt: 'Bright kitchen renovation with white cabinets, quartz counters and stainless steel appliances.' },
-  { image: falconLivingRoom, width: 1200, height: 900, label: 'Interior · Main living space', title: 'Room to gather, room to live.', alt: 'Open-concept living and dining room with a fireplace, seating and warm wood floors.' },
-  { image: falconDeck, width: 1200, height: 900, label: 'Exterior · Deck and backyard', title: 'Outdoor space with a little more purpose.', alt: 'Wood deck with white railings leading into a fenced Calgary backyard.' },
-  { image: falconExterior, width: 1200, height: 900, label: 'Exterior · Front entry', title: 'The first impression starts outside.', alt: 'Finished residential front entry with landscaping, stone, siding and a wood garage door.' },
-  { image: patioPaversAerial, width: 4032, height: 2268, label: 'Exterior · Patio pavers', title: 'A patio built for long evenings.', alt: 'Newly installed patio pavers beside raised garden beds and a privacy fence in a Calgary backyard.' },
-  { image: patioPaversFinished, width: 3024, height: 3024, label: 'Exterior · Patio installation', title: 'A clean base for outdoor living.', alt: 'Patterned patio pavers installed beside a backyard fence and raised garden bed.' },
-  { image: patioPaversGarden, width: 4032, height: 2268, label: 'Exterior · Backyard patio', title: 'More room to step outside.', alt: 'Completed backyard patio with pavers, raised garden bed and privacy fencing.' },
-  { image: frontLandscaping, width: 4000, height: 1800, label: 'Exterior · Front landscaping', title: 'A low-maintenance first impression.', alt: 'Front yard landscaping with white decorative rock, river stones and shaped evergreen shrubs.' },
-  { image: compositeDeck, width: 4000, height: 1800, label: 'Exterior · Deck renovation', title: 'A deck that feels like part of home.', alt: 'Dark composite deck with white railings beside a Calgary home.' },
-  { image: cedarFence, width: 4000, height: 1848, label: 'Exterior · Fencing', title: 'A better boundary for the backyard.', alt: 'New cedar privacy fence enclosing a sunny residential backyard.' },
+  { image: falconKitchen, width: 1200, height: 900, category: 'Kitchens', label: 'Kitchens · Calgary area', title: 'A kitchen made for the everyday.', caption: 'Scope: kitchen renovation. Design challenge: coordinate an inviting work zone with storage and durable finishes. Materials shown: white cabinetry, light counters and stainless appliances. Location: Calgary area.', alt: 'Completed Calgary-area kitchen renovation with white cabinets, counters and stainless steel appliances.' },
+  { image: falconLivingRoom, width: 1200, height: 900, category: 'Framing & renovations', label: 'Framing & renovations · Calgary area', title: 'Room to gather, room to live.', caption: 'Scope: main living-space renovation. Design challenge: connect living and dining areas while keeping the room comfortable for daily use. Finishes shown: fireplace surround, warm flooring and neutral surfaces. Location: Calgary area.', alt: 'Open-concept living and dining room renovation with a fireplace, seating and warm wood floors.' },
+  { image: falconDeck, width: 1200, height: 900, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'Outdoor space with a little more purpose.', caption: 'Scope: deck and backyard improvement. Design challenge: create a durable transition between the home and yard. Materials shown: wood deck boards and white railing. Location: Calgary area.', alt: 'Completed wood deck with white railings leading into a fenced Calgary backyard.' },
+  { image: falconExterior, width: 1200, height: 900, category: 'Garages & exteriors', label: 'Garages & exteriors · Calgary area', title: 'The first impression starts outside.', caption: 'Scope: residential exterior and entry work. Design challenge: coordinate the front approach, landscaping and garage-facing details. Finishes shown: stone, siding, planting and a wood garage door. Location: Calgary area.', alt: 'Finished Calgary-area residential front entry with landscaping, stone, siding and a wood garage door.' },
+  { image: patioPaversAerial, width: 4032, height: 2268, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A patio built for long evenings.', caption: 'Scope: patio paving and backyard construction. Design challenge: establish a useful outdoor surface beside garden beds and fencing. Materials shown: patterned paving stones and raised planting areas. Location: Calgary area.', alt: 'Newly installed patio pavers beside raised garden beds and a privacy fence in a Calgary backyard.' },
+  { image: patioPaversFinished, width: 3024, height: 3024, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A clean base for outdoor living.', caption: 'Scope: patio installation. Design challenge: create a clean connection between the paved area, fence and garden. Finish shown: patterned patio pavers. Location: Calgary area.', alt: 'Patterned patio pavers installed beside a backyard fence and raised garden bed in Calgary.' },
+  { image: patioPaversGarden, width: 4032, height: 2268, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'More room to step outside.', caption: 'Scope: backyard patio and garden-edge work. Design challenge: make outdoor circulation feel intentional around planting areas. Materials shown: patio pavers, raised garden beds and privacy fencing. Location: Calgary area.', alt: 'Completed Calgary-area backyard patio with pavers, raised garden bed and privacy fencing.' },
+  { image: frontLandscaping, width: 4000, height: 1800, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A low-maintenance first impression.', caption: 'Scope: front-yard landscaping. Design challenge: create a tidy, durable entry landscape with simple maintenance. Materials shown: decorative rock, river stones and evergreen shrubs. Location: Calgary area.', alt: 'Front-yard landscaping in Calgary with white decorative rock, river stones and shaped evergreen shrubs.' },
+  { image: compositeDeck, width: 4000, height: 1800, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A deck that feels like part of home.', caption: 'Scope: deck renovation. Design challenge: add a durable outdoor living surface that relates to the home. Materials shown: dark composite decking and white railings. Location: Calgary area.', alt: 'Dark composite deck with white railings beside a Calgary home.' },
+  { image: cedarFence, width: 4000, height: 1848, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A better boundary for the backyard.', caption: 'Scope: cedar privacy fence. Design challenge: establish a clean, useful backyard boundary. Material shown: cedar fencing. Location: Calgary area.', alt: 'New cedar privacy fence enclosing a sunny Calgary-area residential backyard.' },
 ];
 
 const posts = legacyPosts;
@@ -450,21 +464,210 @@ const featuredReviews = [
   },
 ];
 
-const pageMeta: Record<string, { title: string; description: string }> = {
-  '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.' },
-  '/services/basement-development': { title: 'Basement Development Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.' },
-  '/services/secondary-suites': { title: 'Secondary Suites Calgary | Falcon Contracting', description: 'Build a thoughtful secondary suite in Calgary with practical layouts, durable finishes and a clear residential construction process.' },
-  '/services/home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting', description: 'Improve the way your Calgary home works with careful renovation planning, direct communication and dependable residential construction.' },
-  '/services/kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary', description: 'Create more functional Calgary kitchens and bathrooms with considered layouts, durable materials and careful renovation workmanship.' },
-  '/services/garages': { title: 'Garage Construction Calgary | Falcon Contracting', description: 'Add useful, durable garage space to your Calgary property with a construction approach shaped around storage, access and everyday use.' },
-  '/services/landscaping': { title: 'Landscaping Construction Calgary | Falcon', description: 'Complete your Calgary property with practical landscaping construction, outdoor spaces, hard-working surfaces and details built for local seasons.' },
-  '/services/framing': { title: 'Framing Contractor Calgary | Falcon Contracting', description: 'Start your residential construction project with accurate, dependable framing for basements, suites, renovations and additions in Calgary.' },
-  '/services/roofing': { title: 'Roofing Contractor Calgary | Falcon Contracting', description: 'Protect your Calgary home with dependable residential roofing work, clear scope and careful installation from Falcon Contracting.' },
-  '/blog': { title: 'Calgary Building Advice | Falcon Field Notes', description: 'Read practical Calgary building advice about basements, secondary suites, renovations and the residential construction decisions before work begins.' },
-  '/gallery': { title: 'Residential Project Gallery Calgary | Falcon', description: 'Explore interior renovations, outdoor improvements and residential construction details from Falcon Contracting projects in Calgary.' },
-  '/contact': { title: 'Contact a Calgary General Contractor | Falcon', description: 'Tell Falcon Contracting about your Calgary residential construction project and get a clear next step for your basement, suite or renovation.' },
-  '/about': { title: 'About Falcon Contracting Inc. | Calgary', description: 'Learn about Falcon Contracting Inc., a Calgary contractor serving homeowners with renovations, garages, landscaping and practical construction expertise.' },
+const pageMeta: Record<string, { title: string; description: string; canonical?: string }> = {
+  '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.', canonical: 'https://falconcontractinginc.com/' },
+  '/services/basement-development': { title: 'Basement Development Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.', canonical: 'https://falconcontractinginc.com/services/basement-development' },
+  '/services/secondary-suites': { title: 'Secondary Suites Calgary | Falcon Contracting', description: 'Build a thoughtful secondary suite in Calgary with practical layouts, durable finishes and a clear residential construction process.', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
+  '/services/home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting', description: 'Improve the way your Calgary home works with careful renovation planning, direct communication and dependable residential construction.', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
+  '/services/kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', description: 'Plan Calgary kitchen and bathroom renovations around layouts, cabinetry, countertops, tile, fixtures, lighting and practical storage upgrades.', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
+  '/services/garages': { title: 'Garage Construction Calgary | Falcon Contracting', description: 'Add useful, durable garage space to your Calgary property with a construction approach shaped around storage, access and everyday use.', canonical: 'https://falconcontractinginc.com/services/garages' },
+  '/services/landscaping': { title: 'Landscaping Construction Calgary | Falcon', description: 'Complete your Calgary property with practical landscaping construction, outdoor spaces, hard-working surfaces and details built for local seasons.', canonical: 'https://falconcontractinginc.com/services/landscaping' },
+  '/services/framing': { title: 'Framing Contractor Calgary | Falcon Contracting', description: 'Start your residential construction project with accurate, dependable framing for basements, suites, renovations and additions in Calgary.', canonical: 'https://falconcontractinginc.com/services/framing' },
+  '/services/roofing': { title: 'Roofing Contractor Calgary | Falcon Contracting', description: 'Protect your Calgary home with dependable residential roofing work, clear scope and careful installation from Falcon Contracting.', canonical: 'https://falconcontractinginc.com/services/roofing' },
+  '/blog': { title: 'Calgary Home Renovation Ideas Blog | Falcon Contracting', description: 'Read practical Calgary renovation advice about basement costs, secondary suites, structural walls, kitchens and roof damage after hail.', canonical: 'https://falconcontractinginc.com/blog' },
+  '/gallery': { title: 'Calgary Renovation Project Gallery | Falcon Contracting', description: 'Explore labelled Falcon Contracting renovation and landscaping project photography from Calgary-area residential work, with scope and finish details.', canonical: 'https://falconcontractinginc.com/gallery' },
+  '/contact': { title: 'Contact Calgary Renovation Contractors | Falcon Contracting', description: 'Contact Falcon Contracting about your Calgary renovation, basement, suite, garage or residential construction project and request a consultation.', canonical: 'https://falconcontractinginc.com/contact' },
+  '/about': { title: 'About Falcon Contracting | Calgary Renovation Contractors', description: 'Learn how Falcon Contracting serves Calgary homeowners with residential renovations, basements, suites, garages, landscaping and careful project planning.', canonical: 'https://falconcontractinginc.com/about' },
 };
+
+type GuideSection = { title: string; body: string };
+type GuideContent = {
+  title: string;
+  canonical: string;
+  description: string;
+  category: string;
+  datePublished: string;
+  dateLabel: string;
+  intro: string;
+  sections: GuideSection[];
+  checklist?: string[];
+  faqs?: { question: string; answer: string }[];
+  relatedLinks: { label: string; href: string }[];
+};
+
+const guideContent: Record<string, GuideContent> = {
+  'cost-of-load-bearing-wall-removal-in-calgary': {
+    title: 'Load-Bearing Wall Costs Calgary | Falcon Contracting',
+    canonical: 'https://falconcontractinginc.com/cost-of-load-bearing-wall-removal-in-calgary',
+    description: 'Understand Calgary load-bearing wall removal costs, including engineering, permits, shoring, beams, service relocation and finishing factors.',
+    category: 'Structural renovation guide',
+    datePublished: '2026-05-13',
+    dateLabel: 'Updated May 13, 2026',
+    intro: 'The cost of removing a load-bearing wall in Calgary depends on the full structural and finishing scope—not just the demolition itself. A site-specific assessment is the reliable starting point.',
+    sections: [
+      { title: 'What a Calgary cost breakdown can include', body: 'A project estimate may account for engineering, permit coordination, temporary support or shoring, beam and post installation, demolition, electrical or HVAC relocation, drywall repair, flooring transitions, painting and final finishing. The exact scope depends on the wall, the home and the desired opening.' },
+      { title: 'The factors that change the range', body: 'Wall length, the number of storeys, access for materials, whether the wall supports roof or upper-floor loads, the required beam type, post locations and services inside the wall all influence the construction plan. Existing ceiling, flooring and finish conditions also affect the final work.' },
+      { title: 'Why a detailed quote follows an assessment', body: 'A responsible quote should reflect the existing load path and the finish work around the opening. Falcon can discuss the intended layout change, coordinate the next structural step and prepare a clearer scope rather than applying an unsupported generic price.' },
+    ],
+    checklist: ['Wall length and desired opening', 'Storeys or roof loads above', 'Beams, posts or support below', 'Electrical, plumbing or HVAC in the wall', 'Access for temporary support and materials', 'Ceiling, flooring and drywall finishing needs'],
+    faqs: [{ question: 'Can you provide a price range before an assessment?', answer: 'We can discuss the main cost drivers, but an accurate range depends on the home, wall, structural requirements, services and finish scope.' }],
+    relatedLinks: [{ label: 'Load-bearing wall removal service', href: '/services/load-bearing-wall-removal' }, { label: 'Calgary wall-removal guide', href: '/load-bearing-wall-removal-calgary-guide' }, { label: 'Request an on-site assessment', href: '/contact' }],
+  },
+  'how-to-tell-if-a-wall-is-load-bearing': {
+    title: 'How to Tell if a Wall Is Load-Bearing | Falcon Contracting',
+    canonical: 'https://falconcontractinginc.com/how-to-tell-if-a-wall-is-load-bearing',
+    description: 'Learn the visual clues Calgary homeowners can review before a renovation, why they do not confirm structure, and when to arrange a professional assessment.',
+    category: 'Structural renovation guide',
+    datePublished: '2026-05-08',
+    dateLabel: 'Updated May 8, 2026',
+    intro: 'You can look for useful clues before a renovation, but visual inspection alone cannot confirm whether a wall is load-bearing. Structural assessment should come before demolition.',
+    sections: [
+      { title: 'A practical checklist of clues', body: 'Review the wall’s location, the direction of floor joists, beams or posts below, roof trusses or framing above, and whether walls appear stacked on upper levels. Plans, attic conditions, basement support and the way loads travel through the home all matter.' },
+      { title: 'Why clues are not confirmation', body: 'Homes are framed differently, renovations may have changed the original structure, and loads can transfer through beams, posts or foundations that are not visible from one room. A wall that looks ordinary may still carry roof or floor loads.' },
+      { title: 'The risks of DIY removal', body: 'Removing structural support without a complete plan can create movement, damage, unsafe conditions and expensive repairs. Temporary support, engineering, permits and service coordination should be resolved before demolition.' },
+    ],
+    checklist: ['Wall location relative to the home’s layout', 'Floor-joist direction', 'Beams or posts in the basement or level below', 'Roof trusses and attic framing', 'Stacked walls above or below', 'Electrical, plumbing and HVAC routes'],
+    faqs: [{ question: 'Can a homeowner confirm a wall is non-structural by looking at it?', answer: 'No. Visual clues can guide questions, but they are not confirmation. A professional structural assessment is the safer next step before removal.' }],
+    relatedLinks: [{ label: 'Load-bearing wall removal service', href: '/services/load-bearing-wall-removal' }, { label: 'Wall-removal cost factors', href: '/cost-of-load-bearing-wall-removal-in-calgary' }, { label: 'Request a structural assessment', href: '/contact' }],
+  },
+  'load-bearing-wall-removal-calgary-guide': {
+    title: 'Calgary Load-Bearing Wall Removal Guide | Falcon Contracting',
+    canonical: 'https://falconcontractinginc.com/load-bearing-wall-removal-calgary-guide',
+    description: 'Follow a Calgary load-bearing wall removal process from inspection and engineering through permits, shoring, beam installation and final finishing.',
+    category: 'Structural renovation guide',
+    datePublished: '2026-05-04',
+    dateLabel: 'Updated May 4, 2026',
+    intro: 'A structural wall removal can open up a Calgary home, but it needs a deliberate sequence that protects the existing structure and the finished space.',
+    sections: [
+      { title: '1. Inspect the existing conditions', body: 'Start with the desired opening, the wall’s location, floor and roof loads, supports below, service routes and the finish conditions around the work.' },
+      { title: '2. Coordinate engineering and permits', body: 'The required beam, posts, connections and approvals depend on the property and the proposed opening. Engineering and permit requirements should be confirmed before construction.' },
+      { title: '3. Prepare temporary shoring', body: 'Temporary support protects the structure while the wall is opened and the permanent beam or posts are installed. Access, dust control and protection of adjacent rooms are part of the setup.' },
+      { title: '4. Install the permanent structure', body: 'Demolition, beam placement, posts, connections and framing repairs are coordinated with electrical, plumbing and HVAC lines that may need relocation.' },
+      { title: '5. Complete the final finishing', body: 'The project is not complete when the beam is in place. Ceiling and wall repairs, flooring transitions, drywall, trim, paint and the final walkthrough bring the opening into the room.' },
+    ],
+    faqs: [{ question: 'How long does load-bearing wall removal take?', answer: 'The timeline depends on engineering, permits, access, the beam and post arrangement, service relocation and finish work. Falcon can discuss the sequence after reviewing the property.' }, { question: 'Can homeowners stay in the home?', answer: 'Sometimes, but it depends on the location, temporary support, dust, noise, access and service interruptions. We discuss the practical setup during planning.' }, { question: 'What happens to electrical, plumbing and HVAC lines?', answer: 'Services in or near the wall are identified during planning and coordinated with the structural work so they can be relocated or protected as required.' }],
+    relatedLinks: [{ label: 'Load-bearing wall removal service', href: '/services/load-bearing-wall-removal' }, { label: 'Load-bearing wall cost factors', href: '/cost-of-load-bearing-wall-removal-in-calgary' }, { label: 'Book a Calgary consultation', href: '/contact' }],
+  },
+  'best-basement-renovation-contractors-in-calgary': {
+    title: 'Top Basement Renovation Contractors Calgary | Falcon',
+    canonical: 'https://falconcontractinginc.com/best-basement-renovation-contractors-in-calgary',
+    description: 'Use a practical Calgary basement contractor checklist covering insurance, written scopes, permits, trade coordination, warranties, references and planning.',
+    category: 'Basement renovation guide',
+    datePublished: '2026-05-02',
+    dateLabel: 'Updated May 2, 2026',
+    intro: 'The right basement contractor should make the scope easier to understand, not harder. Compare the process, documentation and communication—not just the headline number.',
+    sections: [
+      { title: 'A homeowner-focused selection checklist', body: 'Ask about licensing and insurance documentation, written scopes, permit experience, trade coordination, warranties, references, change-order handling, site protection, communication and who manages the project day to day.' },
+      { title: 'Look for a scope that matches the basement', body: 'A credible plan should address ceiling height, moisture, insulation, mechanical rooms, egress, plumbing, electrical, framing, drywall, flooring, storage and the intended rooms. Generic allowances can hide important work.' },
+      { title: 'What to ask Falcon', body: 'Falcon Contracting can discuss Calgary basement development, finishing, renovations, framing and suite-ready planning. Review the available project photography and testimonials, then request a consultation around your actual home and priorities.' },
+    ],
+    checklist: ['Licensing and insurance documentation', 'Written scope and allowance clarity', 'Permit and inspection experience', 'Trade and schedule coordination', 'Warranty and deficiency process', 'References or verifiable reviews', 'A realistic renovation timeline'],
+    relatedLinks: [{ label: 'Basement development service', href: '/services/basement-development' }, { label: 'Basement renovations service', href: '/services/basement-renovations' }, { label: 'View project gallery', href: '/gallery' }, { label: 'Read customer reviews', href: '/#reviews' }, { label: 'Request a basement consultation', href: '/contact' }],
+  },
+  'basement-bar-renovation-calgary': {
+    title: 'Basement Bar Renovation Calgary | Falcon Contracting',
+    canonical: 'https://falconcontractinginc.com/basement-bar-renovation-calgary',
+    description: 'Plan a Calgary basement bar with the right wet or dry layout, plumbing, electrical, ventilation, countertops, storage and lighting.',
+    category: 'Basement renovation guide',
+    datePublished: '2026-04-30',
+    dateLabel: 'Updated April 30, 2026',
+    intro: 'A basement bar should support the way you entertain without creating a layout or service problem. Start with the use, then coordinate the infrastructure and finishes.',
+    sections: [
+      { title: 'Wet bars versus dry bars', body: 'A wet bar includes plumbing and drainage for a sink, while a dry bar focuses on cabinetry, serving space and storage without a dedicated water connection. The right choice depends on the location, existing services and how the room will be used.' },
+      { title: 'Layout, plumbing and electrical', body: 'Counter depth, seating, circulation, appliance clearances, sink location, water and drain routes, receptacles, task lighting and service access should be considered together. Ventilation and moisture management remain important in below-grade spaces.' },
+      { title: 'Countertops, storage and lighting', body: 'Durable countertop choices, upper or lower cabinetry, glassware storage, pantry space, under-cabinet lighting and ambient fixtures can make the bar useful and easier to maintain. Finishes should relate to the surrounding basement.' },
+    ],
+    checklist: ['Wet-bar or dry-bar goal', 'Available plumbing and drain routes', 'Countertop and cabinetry priorities', 'Appliance and electrical needs', 'Storage, seating and circulation', 'Task, ambient and accent lighting'],
+    relatedLinks: [{ label: 'Basement renovations service', href: '/services/basement-renovations' }, { label: 'Basement finishing service', href: '/services/basement-finishing' }, { label: 'Discuss your entertaining space', href: '/contact' }],
+  },
+  'luxury-basement-renovation-calgary': {
+    title: 'Luxury Basement Renovation Calgary | Falcon Contracting',
+    canonical: 'https://falconcontractinginc.com/luxury-basement-renovation-calgary',
+    description: 'Explore Calgary luxury basement planning for custom millwork, theatres, wine displays, heated floors, spa bathrooms, lighting and sound control.',
+    category: 'Basement renovation guide',
+    datePublished: '2026-04-29',
+    dateLabel: 'Updated April 29, 2026',
+    intro: 'A premium basement renovation is defined by coordination: custom details, materials, acoustics, lighting and services should work together from the beginning.',
+    sections: [
+      { title: 'Premium features that need early planning', body: 'Custom millwork, home theatres, wine displays, heated floors, spa-style bathrooms, integrated lighting and sound control can all be considered. Their service routes, clearances and finish interfaces should be understood before walls and ceilings are closed.' },
+      { title: 'A luxury renovation process', body: 'The process moves through design priorities, material selection, layout and service coordination, construction sequencing, finish installation and project management. Clear decisions early help protect the quality of the finished result.' },
+      { title: 'Photography should show the real scope', body: 'Falcon can review the available project gallery and discuss what you want to achieve. Where a matching luxury feature is not shown in the supplied photography, the consultation—not an invented project claim—is the honest next step.' },
+    ],
+    checklist: ['Feature priorities and intended use', 'Custom millwork and material selections', 'Theatre, sound and lighting needs', 'Bathroom, wet-bar or wine-display services', 'Heated-floor and flooring considerations', 'Finish coordination and project management'],
+    relatedLinks: [{ label: 'Basement renovations service', href: '/services/basement-renovations' }, { label: 'Basement development service', href: '/services/basement-development' }, { label: 'Explore the project gallery', href: '/gallery' }, { label: 'Request a design consultation', href: '/contact' }],
+  },
+  'small-bathroom-renovation-in-calgary': {
+    title: 'Small Bathroom Renovation Calgary | Falcon Contracting',
+    canonical: 'https://falconcontractinginc.com/small-bathroom-renovation-in-calgary',
+    description: 'Make a compact Calgary bathroom work harder with floating vanities, walk-in showers, recessed storage, large-format tile and layered lighting.',
+    category: 'Bathroom renovation guide',
+    datePublished: '2026-03-04',
+    dateLabel: 'Updated March 4, 2026',
+    intro: 'Small bathrooms benefit from disciplined planning. The goal is not to force more into the room, but to improve circulation, storage, accessibility and everyday function.',
+    sections: [
+      { title: 'Space-saving design choices', body: 'Floating vanities, walk-in showers, recessed storage, large-format tile, wall-mounted fixtures and a clear door swing can help a compact room feel more open. Layout should be tested against the actual dimensions and service locations.' },
+      { title: 'Lighting and ventilation matter', body: 'Layered lighting can combine ambient, task and mirror lighting without crowding the ceiling. Ventilation, waterproofing and moisture management are equally important to a durable Calgary bathroom renovation.' },
+      { title: 'Use real measurements, not generic promises', body: 'Before-and-after examples are most useful when the dimensions, layout and scope are verified. Falcon can review the existing room and discuss a plan for better storage, access and function without claiming a specific unverified transformation.' },
+    ],
+    checklist: ['Existing room dimensions and door swing', 'Floating vanity or recessed storage goals', 'Walk-in shower and accessibility needs', 'Large-format tile and finish choices', 'Layered lighting and ventilation upgrades'],
+    relatedLinks: [{ label: 'Bathroom renovations service', href: '/services/bathroom-renovations' }, { label: 'Kitchen and bathroom renovations', href: '/services/kitchens-bathrooms' }, { label: 'Request a bathroom consultation', href: '/contact' }],
+  },
+  'small-basement-renovation-in-calgary': {
+    title: 'Small Basement Renovation Calgary | Falcon Contracting',
+    canonical: 'https://falconcontractinginc.com/small-basement-renovation-in-calgary',
+    description: 'Plan a small Calgary basement with open layouts, built-in storage, multi-use rooms, egress, low-profile lighting and moisture-resistant finishes.',
+    category: 'Basement renovation guide',
+    datePublished: '2026-02-25',
+    dateLabel: 'Updated February 25, 2026',
+    intro: 'A small basement can still become useful when the plan respects ceiling height, mechanical access, light, storage and the way the household will use the room.',
+    sections: [
+      { title: 'Make one room do more', body: 'Open layouts, built-in storage and multi-use rooms can help a compact basement serve as a family room, office, guest space or exercise area without over-dividing the floor plan.' },
+      { title: 'Assess the constraints first', body: 'Falcon reviews ceiling height, mechanical-room constraints, insulation, moisture, egress and permit questions before creating a construction scope. Low-profile lighting and moisture-resistant finishes can then be selected with the conditions in mind.' },
+    ],
+    checklist: ['Open versus divided layout', 'Built-in storage and multi-use room goals', 'Ceiling height and mechanical access', 'Egress and permit considerations', 'Low-profile lighting and durable finishes'],
+    relatedLinks: [{ label: 'Basement renovations service', href: '/services/basement-renovations' }, { label: 'Basement finishing service', href: '/services/basement-finishing' }, { label: 'Discuss a small basement plan', href: '/contact' }],
+  },
+  'basement-renovation-design-ideas-calgary': {
+    title: 'Basement Renovation Ideas Calgary | Falcon Contracting',
+    canonical: 'https://falconcontractinginc.com/basement-renovation-design-ideas-calgary',
+    description: 'Explore Calgary basement renovation ideas for family rooms, offices, guest suites, gyms and entertainment spaces with practical planning guidance.',
+    category: 'Basement renovation guide',
+    datePublished: '2026-02-22',
+    dateLabel: 'Updated February 22, 2026',
+    intro: 'The best basement ideas start with the job the room needs to do. Use the gallery and planning questions below to shape a practical Calgary renovation brief.',
+    sections: [
+      { title: 'Ideas for different ways to use the basement', body: 'Family rooms can prioritize durable seating and storage; home offices need privacy, outlets and task lighting; guest suites need access and comfort; gyms need resilient flooring and clear circulation; entertainment spaces benefit from sound, lighting and flexible seating.' },
+      { title: 'Planning details that affect the result', body: 'Ceiling height, natural light, storage, egress windows, mechanical rooms, insulation, moisture and permit considerations should be reviewed before a layout is finalized. The finish plan should respond to those real conditions.' },
+      { title: 'Use the gallery as a starting point', body: 'The Falcon gallery shows available Calgary-area renovation and exterior work with descriptive captions. Where a specific basement room type is not represented by supplied photography, treat the examples as planning directions rather than completed-project claims.' },
+    ],
+    relatedLinks: [{ label: 'Basement development service', href: '/services/basement-development' }, { label: 'Basement renovations service', href: '/services/basement-renovations' }, { label: 'View the project gallery', href: '/gallery' }, { label: 'Request a custom basement consultation', href: '/contact' }],
+  },
+  'basement-development-cost-in-calgary': {
+    title: 'Basement Development Cost Calgary | Falcon Contracting',
+    canonical: 'https://falconcontractinginc.com/basement-development-cost-in-calgary',
+    description: 'Understand Calgary basement development cost variables by scope, including living areas, bathrooms, wet bars, bedrooms, suites, permits and finishes.',
+    category: 'Basement renovation guide',
+    datePublished: '2026-02-14',
+    dateLabel: 'Updated February 14, 2026',
+    intro: 'Basement development cost in Calgary is shaped by the current condition, intended rooms and services—not by square footage alone. A detailed estimate should show what the project actually includes.',
+    sections: [
+      { title: 'Scope categories that change the budget', body: 'An open-concept living area, bathroom addition, wet bar, bedroom, home office, recreation room and legal secondary suite each carry different layout, service and approval needs. Combining several of these scopes changes the sequence and coordination.' },
+      { title: 'Major pricing variables', body: 'Plumbing, electrical, insulation, framing, drywall, ceilings, flooring, lighting, mechanical access, egress, permits, moisture conditions and finish selections all affect the estimate. Existing conditions can add preparation or repair work before finishes begin.' },
+      { title: 'Request an itemized estimate', body: 'Falcon can review the basement, intended use and finish direction before preparing a clearer construction scope. An itemized estimate is more useful than a broad online number because it shows which conditions and selections are driving the work.' },
+    ],
+    checklist: ['Open living or recreation space', 'Bathroom or wet-bar additions', 'Bedrooms and egress needs', 'Secondary-suite requirements', 'Plumbing, electrical and insulation scope', 'Permit and finish selections'],
+    faqs: [{ question: 'Can you give a basement development price online?', answer: 'Online ranges can be misleading. We can discuss cost factors, but a detailed estimate should reflect the existing basement, intended rooms, services, approvals and selected finishes.' }],
+    relatedLinks: [{ label: 'Basement development service', href: '/services/basement-development' }, { label: 'Secondary suites service', href: '/services/secondary-suites' }, { label: 'Request an itemized estimate', href: '/contact' }],
+  },
+};
+
+const topicClusters = [
+  { category: 'Basement development costs', title: 'What does a Calgary basement development cost?', body: 'Understand how scope, plumbing, electrical, permits, bedrooms, bathrooms, wet bars and finish selections shape an itemized estimate.', href: '/basement-development-cost-in-calgary', related: '/services/basement-development' },
+  { category: 'Secondary-suite planning', title: 'What should Calgary homeowners plan for a secondary suite?', body: 'Review access, privacy, sound control, utilities, egress and property-specific permit questions before construction.', href: '/services/secondary-suites', related: '/services/secondary-suites' },
+  { category: 'Open-concept structural work', title: 'How do Calgary homeowners plan an open-concept wall removal?', body: 'Start with load paths, engineering, permits, temporary support, beam installation and the finishing work around the opening.', href: '/load-bearing-wall-removal-calgary-guide', related: '/services/load-bearing-wall-removal' },
+  { category: 'Kitchen renovations', title: 'How should a Calgary kitchen renovation be planned?', body: 'Connect layout, cabinetry, countertops, appliances, plumbing, lighting, storage and the timeline for living through the work.', href: '/services/kitchens-bathrooms', related: '/services/kitchen-renovations' },
+  { category: 'Roof damage after hail', title: 'What should you do after hail damages a Calgary roof?', body: 'Document visible damage, protect the home from further exposure and arrange a careful roofing assessment before authorizing repairs.', href: '/services/roofing', related: '/contact' },
+];
 
 type SeoProps = {
   title: string;
@@ -852,7 +1055,7 @@ function ReviewsSection() {
 function Home() {
   return (
     <div className="bg-noise min-h-screen">
-      <Seo title={pageMeta['/'].title} description={pageMeta['/'].description} canonical="https://falconcontractinginc.com/" />
+      <Seo title={pageMeta['/'].title} description={pageMeta['/'].description} canonical={pageMeta['/'].canonical} />
       <Header />
       <main>
         {/* HERO */}
@@ -863,7 +1066,7 @@ function Home() {
             <div className="reveal">
               <p className="eyebrow mb-6">Calgary, Alberta</p>
               <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl lg:text-[5.5rem]">
-                Grounded, capable residential <span className="text-[hsl(var(--primary))] italic">construction.</span>
+                Calgary general contractor for home renovations and <span className="text-[hsl(var(--primary))] italic">residential construction.</span>
               </h1>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Falcon Contracting specializes in home renovations, basements, landscaping, and garages. We build practical spaces that work for the people living in them.</p>
               <div className="mt-12 flex flex-wrap items-center gap-6">
@@ -948,7 +1151,7 @@ function Home() {
                   { title: 'Expert craftsmanship & quality', body: 'Our highly skilled team and network of trusted professionals ensure every detail of your project meets the highest standards of quality. We build to last.' },
                   { title: 'Customer-focused service', body: 'Your satisfaction is our priority. We maintain transparent communication and work closely with you to ensure your vision is realized exactly as you imagined.' },
                   { title: 'On-time, on-budget delivery', body: 'We are known for our meticulous project management. This means we complete your project efficiently, punctually, and without unexpected costs.' },
-                  { title: "Calgary's trusted contractor", body: 'We are a licensed and fully insured Calgary-based company. Our reputation is built on reliability, trust, and a long history of successful projects.' },
+                  { title: 'Calgary project planning', body: 'Falcon Contracting is a Calgary-based company founded in 2021. Ask about current insurance, licensing, warranty and trade-partner documentation for the specific project scope.' },
                 ].map((item) => (
                   <div key={item.title} className="bg-[hsl(var(--background))] p-7 md:p-8">
                     <h3 className="font-display text-2xl font-medium">{item.title}</h3>
@@ -1009,6 +1212,7 @@ function ServicePage({ slug }: { slug: string }) {
   const service = services.find((s) => s.slug === slug);
   if (!service) return <NotFound />;
   const content = serviceContent[slug];
+  const displayTitle = slug === 'kitchens-bathrooms' ? 'Kitchen & bathroom renovations Calgary' : service.title;
   const legacyPageKey: Record<string, 'renovation' | 'landscaping-service' | 'detached-garage-calgary'> = {
     'home-renovations': 'renovation',
     landscaping: 'landscaping-service',
@@ -1027,7 +1231,7 @@ function ServicePage({ slug }: { slug: string }) {
         <section className="border-b border-[hsl(var(--border))] py-16 md:py-24">
           <div className="container-wide max-w-4xl text-center">
             <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">{parentService && !isPrimaryService ? `${parentService.title} · ` : ''}{service.number}</p>
-            <h1 className="mb-8 font-display text-5xl font-medium tracking-tight md:text-7xl">{service.title}.</h1>
+            <h1 className="mb-8 font-display text-5xl font-medium tracking-tight md:text-7xl">{displayTitle}.</h1>
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))] md:text-xl">{service.short}</p>
           </div>
         </section>
@@ -1062,7 +1266,7 @@ function ServicePage({ slug }: { slug: string }) {
         {content?.faqs && <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide max-w-4xl"><p className="eyebrow mb-5">Questions Calgary homeowners ask</p><h2 className="font-display text-3xl font-medium md:text-4xl">Frequently asked questions.</h2><div className="mt-8 grid gap-4">{content.faqs.map((faq) => <article key={faq.question} className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><h3 className="font-display text-xl">{faq.question}</h3><p className="mt-3 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{faq.answer}</p></article>)}</div></div></section>}
         <section className="border-t border-[hsl(var(--border))] py-16 md:py-20">
           <div className="container-wide grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-center">
-            <div><p className="eyebrow mb-5">Request a quote</p><h2 className="font-display text-4xl font-medium">Tell us about your Calgary project.</h2><p className="mt-5 max-w-xl leading-7 text-[hsl(var(--muted-foreground))]">Share the basics of your project and a way to reach you. Falcon can help identify a practical next step.</p></div>
+            <div><p className="eyebrow mb-5">Request a quote</p><h2 className="font-display text-4xl font-medium">Tell us about your Calgary project.</h2><p className="mt-5 max-w-xl leading-7 text-[hsl(var(--muted-foreground))]">Share your budget direction, design goals and project basics. Falcon can help identify a practical next step.</p></div>
             <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><QuickQuoteForm idPrefix={`${slug}-service`} /></div>
           </div>
         </section>
@@ -1111,25 +1315,56 @@ function ServicePage({ slug }: { slug: string }) {
 function Blog() {
   return (
     <div className="bg-noise min-h-screen">
-      <Seo title={pageMeta['/blog'].title} description={pageMeta['/blog'].description} />
+      <Seo title={pageMeta['/blog'].title} description={pageMeta['/blog'].description} canonical={pageMeta['/blog'].canonical} />
       <Header />
       <main>
         <section className="border-b border-[hsl(var(--border))] py-20 md:py-28">
           <div className="container-wide max-w-4xl text-center">
             <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">Field Notes</p>
-            <h1 className="mb-6 font-display text-5xl font-medium tracking-tight md:text-7xl">Calgary building advice.</h1>
-            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Practical insights on basements, renovations, suites, and the construction decisions that happen before work begins.</p>
+            <h1 className="mb-6 font-display text-5xl font-medium tracking-tight md:text-7xl">Calgary home renovation ideas.</h1>
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Practical insights on basements, renovations, suites, structural work and the construction decisions that happen before work begins.</p>
+          </div>
+        </section>
+        <section className="border-b border-[hsl(var(--border))] bg-[hsl(var(--card)/.45)] py-16 md:py-20">
+          <div className="container-wide">
+            <div className="mb-10 max-w-2xl">
+              <p className="eyebrow mb-4">High-intent topic clusters</p>
+              <h2 className="font-display text-3xl font-medium md:text-4xl">Answers for Calgary homeowners planning the next step.</h2>
+            </div>
+            <div className="grid gap-4 lg:grid-cols-5">
+              {topicClusters.map((topic) => (
+                <article key={topic.title} className="flex flex-col border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-6">
+                  <p className="font-mono-brand text-[10px] uppercase tracking-[.13em] text-[hsl(var(--primary))]">{topic.category}</p>
+                  <h3 className="mt-4 font-display text-xl">{topic.title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-[hsl(var(--muted-foreground))]">{topic.body}</p>
+                  <div className="mt-6 grid gap-2 text-[10px] font-bold uppercase tracking-[.12em]">
+                    <Link href={topic.href} className="text-[hsl(var(--primary))] hover:underline">Read the guide <ArrowUpRight size={13} className="ml-1 inline" /></Link>
+                    <Link href={topic.related} className="text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))]">Related service <ArrowUpRight size={13} className="ml-1 inline" /></Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
         <section className="py-20 md:py-28">
           <div className="container-wide">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+              <div>
+                <p className="eyebrow mb-3">Falcon Contracting Inc.</p>
+                <p className="text-sm text-[hsl(var(--muted-foreground))]">Written by the Falcon Contracting team · Calgary renovation planning and construction.</p>
+              </div>
+              <Link href="/contact" className="inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-1 text-[10px] font-bold uppercase tracking-[.13em] text-[hsl(var(--primary))]">Request a project estimate <ArrowUpRight size={13} /></Link>
+            </div>
             <div className="grid gap-6 md:grid-cols-3">
               {posts.map((post) => (
                 <Link key={post.slug} href={`/${post.slug}`} className="group flex h-full flex-col border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-8 transition-colors hover:border-[hsl(var(--primary)/.5)]">
                   <p className="font-mono-brand mb-4 text-[10px] uppercase tracking-[.15em] text-[hsl(var(--primary))]">{post.category} · {post.date}</p>
                   <h2 className="mb-4 font-display text-2xl font-medium transition-colors group-hover:text-[hsl(var(--primary))]">{post.title}</h2>
                   <p className="mb-8 flex-1 text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">{post.excerpt}</p>
-                  <div className="mt-auto flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">Read article <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></div>
+                  <div className="mt-auto grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
+                    <span>By Falcon Contracting Inc.</span>
+                    <span className="flex items-center gap-2 text-[hsl(var(--primary))]">Read article <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></span>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -1165,7 +1400,7 @@ function Article() {
   
   return (
     <div className="bg-noise min-h-screen">
-      <Seo title={`${post.title} | Falcon Field Notes`} description={post.excerpt} article />
+      <Seo title={`${post.title} | Falcon Field Notes`} description={post.excerpt} article canonical={`https://falconcontractinginc.com/${post.slug}`} articleDate={post.datePublished} articleCategory={post.category} />
       <Header />
       <main>
         <article>
@@ -1174,6 +1409,7 @@ function Article() {
               <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">{post.category} <span className="mx-2 text-[hsl(var(--muted-foreground))]">/</span> {post.date}</p>
               <h1 className="mx-auto mb-8 max-w-3xl font-display text-4xl font-medium tracking-tight md:text-6xl">{post.title}</h1>
               <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">{post.excerpt}</p>
+              <p className="mt-6 text-xs uppercase tracking-[.13em] text-[hsl(var(--muted-foreground))]">By Falcon Contracting Inc. · Published {post.date}</p>
             </div>
           </section>
           <section className="py-20 md:py-28">
@@ -1197,22 +1433,100 @@ function Article() {
   );
 }
 
+function GuidePage({ slug }: { slug: string }) {
+  const guide = guideContent[slug];
+  if (!guide) return <NotFound />;
+
+  return (
+    <div className="bg-noise min-h-screen">
+      <Seo title={guide.title} description={guide.description} canonical={guide.canonical} schemaType="article" articleDate={guide.datePublished} articleCategory={guide.category} faqs={guide.faqs} />
+      <Header />
+      <main>
+        <article>
+          <section className="border-b border-[hsl(var(--border))] py-20 md:py-32">
+            <div className="container-wide max-w-4xl text-center">
+              <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">{guide.category} <span className="mx-2 text-[hsl(var(--muted-foreground))]">/</span> {guide.dateLabel}</p>
+              <h1 className="mx-auto mb-8 max-w-4xl font-display text-4xl font-medium tracking-tight md:text-6xl">{guide.title.replace(' | Falcon Contracting', '')}</h1>
+              <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">{guide.intro}</p>
+              <p className="mt-6 text-xs uppercase tracking-[.13em] text-[hsl(var(--muted-foreground))]">By Falcon Contracting Inc.</p>
+            </div>
+          </section>
+          <section className="py-20 md:py-28">
+            <div className="container-wide max-w-3xl">
+              <div className="grid gap-10">
+                {guide.sections.map((section, index) => (
+                  <section key={section.title} className="border-l border-[hsl(var(--primary)/.55)] pl-6">
+                    <p className="font-mono-brand text-xs text-[hsl(var(--primary))]">0{index + 1}</p>
+                    <h2 className="mt-3 font-display text-3xl font-medium">{section.title}</h2>
+                    <p className="mt-4 text-base leading-8 text-[hsl(var(--muted-foreground))]">{section.body}</p>
+                  </section>
+                ))}
+              </div>
+              {guide.checklist && (
+                <section className="mt-16 border-t border-[hsl(var(--border))] pt-10">
+                  <p className="eyebrow mb-4">Planning checklist</p>
+                  <h2 className="font-display text-3xl font-medium">Useful questions to bring to a consultation.</h2>
+                  <ul className="mt-7 grid gap-4">{guide.checklist.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]"><Check size={16} className="mt-1 shrink-0 text-[hsl(var(--primary))]" />{item}</li>)}</ul>
+                </section>
+              )}
+              <section className="mt-16 border-t border-[hsl(var(--border))] pt-10">
+                <p className="eyebrow mb-4">Continue planning</p>
+                <h2 className="font-display text-3xl font-medium">Related Falcon services and guides.</h2>
+                <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                  {guide.relatedLinks.map((link) => <Link key={link.href + link.label} href={link.href} className="flex items-center justify-between border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-5 py-4 text-sm font-semibold transition-colors hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]">{link.label}<ArrowUpRight size={15} /></Link>)}
+                </div>
+              </section>
+            </div>
+          </section>
+          {guide.faqs && <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide max-w-3xl"><p className="eyebrow mb-5">Questions Calgary homeowners ask</p><h2 className="font-display text-3xl font-medium">Frequently asked questions.</h2><div className="mt-8 grid gap-4">{guide.faqs.map((faq) => <article key={faq.question} className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><h3 className="font-display text-xl">{faq.question}</h3><p className="mt-3 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{faq.answer}</p></article>)}</div></div></section>}
+          <CtaBand />
+        </article>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 function About() {
   const about = legacyPages['about-us'];
   const home = legacyPages.home;
   return (
     <div className="bg-noise min-h-screen">
-      <Seo title={pageMeta['/about'].title} description={pageMeta['/about'].description} />
+      <Seo title={pageMeta['/about'].title} description={pageMeta['/about'].description} canonical={pageMeta['/about'].canonical} />
       <Header />
       <main>
         <section className="border-b border-[hsl(var(--border))] py-20 md:py-28">
           <div className="container-wide max-w-4xl text-center">
             <p className="eyebrow mx-auto mb-6">About Falcon</p>
-            <h1 className="font-display text-5xl font-medium tracking-tight md:text-7xl">A practical partner for Calgary homes.</h1>
+            <h1 className="font-display text-5xl font-medium tracking-tight md:text-7xl">Calgary renovation contractors with a practical plan.</h1>
           </div>
         </section>
         <section className="py-20 md:py-28">
           <div className="container-wide max-w-3xl">
+            <div className="grid gap-10">
+              <section>
+                <p className="eyebrow mb-5">Our Calgary focus</p>
+                <h2 className="font-display text-3xl font-medium md:text-4xl">Residential construction shaped around real homes.</h2>
+                <p className="mt-5 text-base leading-8 text-[hsl(var(--muted-foreground))]">Founded in 2021, Falcon Contracting Inc. helps Calgary-area homeowners plan and build practical residential improvements. Our work includes home renovations, kitchens, bathrooms, basements, secondary suites, garages, landscaping, framing and roofing conversations.</p>
+              </section>
+              <section className="border-l border-[hsl(var(--primary)/.55)] pl-6">
+                <h2 className="font-display text-3xl font-medium">Planning, communication and workmanship.</h2>
+                <p className="mt-4 text-base leading-8 text-[hsl(var(--muted-foreground))]">The approach is straightforward: understand the existing conditions, define the intended result, coordinate the construction scope and keep the conversation clear from consultation through final walkthrough. The goal is work that functions well, fits the property and is easier for homeowners to make decisions around.</p>
+              </section>
+              <section className="border-t border-[hsl(var(--border))] pt-8">
+                <p className="eyebrow mb-5">Trust signals</p>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5"><p className="font-display text-2xl">2021</p><p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">Founded and serving Calgary homeowners.</p></div>
+                  <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5"><p className="font-display text-2xl">4.5 / 5</p><p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">Based on 51 Google reviews.</p></div>
+                  <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5"><p className="font-display text-2xl">Calgary</p><p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">Serving Calgary and surrounding communities.</p></div>
+                </div>
+                <p className="mt-5 text-sm leading-7 text-[hsl(var(--muted-foreground))]">Questions about licensing, insurance, warranties or trade qualifications should be confirmed directly for the specific project scope. We do not publish credentials that have not been verified in the supplied business information.</p>
+              </section>
+              <div className="flex flex-wrap gap-4">
+                <Link href="/gallery" className="inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-1 text-xs font-bold uppercase tracking-[.13em] text-[hsl(var(--primary))]">View completed work <ArrowUpRight size={14} /></Link>
+                <Link href="/contact" className="inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-1 text-xs font-bold uppercase tracking-[.13em] text-[hsl(var(--primary))]">Contact Falcon <ArrowUpRight size={14} /></Link>
+              </div>
+            </div>
             <div className="prose prose-invert prose-p:text-[hsl(var(--muted-foreground))] prose-headings:font-display prose-headings:text-[hsl(var(--foreground))] prose-a:text-[hsl(var(--primary))] max-w-none" dangerouslySetInnerHTML={{ __html: about?.html || home?.html || '' }} />
           </div>
         </section>
@@ -1226,25 +1540,34 @@ function About() {
 function Gallery() {
   const [selectedPhoto, setSelectedPhoto] = useState<typeof galleryItems[number] | null>(null);
   const closeLightbox = () => setSelectedPhoto(null);
+  const categories = ['All', 'Kitchens', 'Bathrooms', 'Basements', 'Secondary suites', 'Roofing', 'Framing & renovations', 'Landscaping', 'Garages & exteriors'];
+  const [activeCategory, setActiveCategory] = useState('All');
+  const visibleItems = activeCategory === 'All' ? galleryItems : galleryItems.filter((item) => item.category === activeCategory);
 
   return (
     <div className="bg-noise min-h-screen">
-      <Seo title={pageMeta['/gallery'].title} description={pageMeta['/gallery'].description} />
+      <Seo title={pageMeta['/gallery'].title} description={pageMeta['/gallery'].description} canonical={pageMeta['/gallery'].canonical} />
       <Header />
       <main>
         <section className="border-b border-[hsl(var(--border))] py-20 md:py-28">
           <div className="container-wide grid gap-10 md:grid-cols-[1fr_.8fr] md:items-end">
             <div>
               <p className="eyebrow mb-4 text-[hsl(var(--primary))]">The Falcon gallery</p>
-              <h1 className="max-w-4xl font-display text-5xl font-medium tracking-tight md:text-7xl">Built to be lived in.</h1>
+              <h1 className="max-w-4xl font-display text-5xl font-medium tracking-tight md:text-7xl">Calgary renovation project gallery.</h1>
             </div>
-            <p className="max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">A growing look at the spaces, details and construction conversations behind Falcon Contracting’s work in Calgary.</p>
+            <p className="max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Explore labelled kitchens, bathrooms, basements, suites, roofing, framing and exterior work. Captions identify the supplied scope, design challenge, materials and Calgary-area context without overstating what each photograph proves.</p>
           </div>
         </section>
         <section className="py-20 md:py-28">
           <div className="container-wide">
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {galleryItems.map((item, index) => (
+            <div className="mb-10 flex flex-wrap gap-2" aria-label="Project categories">
+              {categories.map((category) => <button key={category} type="button" onClick={() => setActiveCategory(category)} className={`border px-4 py-2 text-[10px] font-bold uppercase tracking-[.12em] transition-colors ${activeCategory === category ? 'border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]'}`}>{category}</button>)}
+            </div>
+            <div className="mb-10 border-l border-[hsl(var(--primary)/.55)] pl-5 text-sm leading-7 text-[hsl(var(--muted-foreground))]">
+              <p><strong className="text-[hsl(var(--foreground))]">{activeCategory === 'All' ? 'All available project photography' : activeCategory}</strong> · Categories without a matching supplied photograph are kept available for future verified project additions rather than being filled with unrelated images.</p>
+            </div>
+            {visibleItems.length > 0 ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {visibleItems.map((item, index) => (
                 <div key={item.label} className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}>
                   <button type="button" onClick={() => setSelectedPhoto(item)} className={`group relative block w-full overflow-hidden bg-[hsl(var(--card))] text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[hsl(var(--primary))] ${index === 0 ? 'min-h-[400px]' : 'min-h-[300px]'}`} aria-label={`View ${item.title} larger`} data-testid={`button-gallery-photo-${index}`}>
                     <img src={item.image} alt={item.alt} width={item.width} height={item.height} loading={index === 0 ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -1256,10 +1579,15 @@ function Gallery() {
                   </button>
                   <div className="border-x border-b border-[hsl(var(--border))] bg-[hsl(var(--background))] px-6 py-5">
                     <p className="font-display text-xl">{item.title}</p>
+                    <p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">{item.caption}</p>
+                    <div className="mt-4 flex flex-wrap gap-3 text-[10px] font-bold uppercase tracking-[.12em]">
+                      <Link href={item.category === 'Kitchens' ? '/services/kitchen-renovations' : item.category === 'Framing & renovations' ? '/services/home-renovations' : item.category === 'Garages & exteriors' ? '/services/garages' : '/services/landscaping'} className="text-[hsl(var(--primary))] hover:underline">Related service <ArrowUpRight size={13} className="ml-1 inline" /></Link>
+                      <Link href="/contact" className="text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))]">Discuss a project <ArrowUpRight size={13} className="ml-1 inline" /></Link>
+                    </div>
                   </div>
                 </div>
               ))}
-            </div>
+            </div> : <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-8"><h2 className="font-display text-2xl">Verified {activeCategory.toLowerCase()} photography is coming next.</h2><p className="mt-3 max-w-xl text-sm leading-7 text-[hsl(var(--muted-foreground))]">No matching source photograph was supplied for this category yet. Contact Falcon to discuss the service or add approved project images to the gallery.</p><Link href="/contact" className="mt-6 inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-1 text-xs font-bold uppercase tracking-[.12em] text-[hsl(var(--primary))]">Request a consultation <ArrowUpRight size={14} /></Link></div>}
           </div>
         </section>
         <CtaBand />
@@ -1276,7 +1604,7 @@ function Contact() {
   
   const submit = (event: FormEvent<HTMLFormElement>) => {
     const form = new FormData(event.currentTarget);
-    const required = ['name', 'email', 'phone', 'projectType', 'message'];
+    const required = ['name', 'email', 'phone', 'projectType', 'propertyLocation', 'budgetRange', 'targetTimeline', 'message'];
     const missing = required.filter((field) => !String(form.get(field) ?? '').trim());
     if (missing.length > 0) {
       event.preventDefault();
@@ -1289,7 +1617,7 @@ function Contact() {
 
   return (
     <div className="bg-noise min-h-screen">
-      <Seo title={pageMeta['/contact'].title} description={pageMeta['/contact'].description} />
+      <Seo title={pageMeta['/contact'].title} description={pageMeta['/contact'].description} canonical={pageMeta['/contact'].canonical} />
       <Header />
       <main>
         <section className="py-20 md:py-32">
@@ -1311,7 +1639,12 @@ function Contact() {
                   <p className="mb-1 font-mono-brand text-[10px] uppercase tracking-widest text-[hsl(var(--muted-foreground))]">Office (By appointment)</p>
                   <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[200px]">{address}</p>
                 </div>
+                <div>
+                  <p className="mb-1 font-mono-brand text-[10px] uppercase tracking-widest text-[hsl(var(--muted-foreground))]">Service area</p>
+                  <p className="max-w-full text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">Calgary and surrounding communities. Preferred contact: phone or email. Falcon aims to respond to project inquiries within two business days.</p>
+                </div>
               </div>
+              <Link href="/contact" className="mt-10 inline-flex items-center gap-2 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]">Book a renovation consultation <ArrowUpRight size={15} /></Link>
             </div>
             
             <div className="bg-[hsl(var(--card))] p-8 md:p-12 border border-[hsl(var(--border))]">
@@ -1325,7 +1658,7 @@ function Contact() {
                   <button type="button" onClick={() => setSubmitted(false)} className="mt-8 text-xs font-bold uppercase tracking-widest text-[hsl(var(--primary))] underline underline-offset-4">Send another note</button>
                 </div>
               ) : (
-                <form name="project-inquiry" method="POST" action="/" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit} className="grid gap-6" noValidate>
+                <form name="project-inquiry" method="POST" action="/" encType="multipart/form-data" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit} className="grid gap-6" noValidate>
                   <input type="hidden" name="form-name" value="project-inquiry" />
                   <input type="hidden" name="bot-field" />
                   <div className="grid gap-6 sm:grid-cols-2">
@@ -1333,6 +1666,7 @@ function Contact() {
                     <Field name="phone" label="Phone number" placeholder="587-000-0000" type="tel" required errors={errors} />
                   </div>
                   <Field name="email" label="Email address" placeholder="name@example.com" type="email" required errors={errors} />
+                  <Field name="propertyLocation" label="Property location" placeholder="Calgary community or postal code" required errors={errors} />
                   
                   <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
                     Project type <span className="text-[hsl(var(--primary))]">*</span>
@@ -1341,10 +1675,40 @@ function Contact() {
                       {primaryServices.map((service) => <option key={service.slug} value={service.title}>{service.title}</option>)}
                     </select>
                   </label>
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
+                      Budget range <span className="text-[hsl(var(--primary))]">*</span>
+                      <select name="budgetRange" defaultValue="" required className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('budgetRange') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-budget-range">
+                        <option value="" disabled>Select a range</option>
+                        <option value="under-25000">Under $25,000</option>
+                        <option value="25000-50000">$25,000–$50,000</option>
+                        <option value="50000-100000">$50,000–$100,000</option>
+                        <option value="100000-200000">$100,000–$200,000</option>
+                        <option value="over-200000">Over $200,000</option>
+                        <option value="unsure">Not sure yet</option>
+                      </select>
+                    </label>
+                    <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
+                      Target timeline <span className="text-[hsl(var(--primary))]">*</span>
+                      <select name="targetTimeline" defaultValue="" required className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('targetTimeline') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-target-timeline">
+                        <option value="" disabled>Select a timeline</option>
+                        <option value="as-soon-as-possible">As soon as possible</option>
+                        <option value="within-3-months">Within 3 months</option>
+                        <option value="3-6-months">3–6 months</option>
+                        <option value="6-12-months">6–12 months</option>
+                        <option value="planning-only">Planning only</option>
+                      </select>
+                    </label>
+                  </div>
                   
                   <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
                     Tell us about the project <span className="text-[hsl(var(--primary))]">*</span>
                     <textarea name="message" rows={5} placeholder="What are you hoping to change?" className={`resize-y border bg-[hsl(var(--background))] px-4 py-3 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('message') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="textarea-project-message" />
+                  </label>
+                  <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
+                    Project photos <span className="font-normal normal-case tracking-normal text-[hsl(var(--muted-foreground))]">(optional)</span>
+                    <input name="photoUpload" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf" className="border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-4 py-3 text-sm file:mr-4 file:border-0 file:bg-[hsl(var(--primary))] file:px-3 file:py-2 file:text-[10px] file:font-bold file:uppercase file:text-[hsl(var(--primary-foreground))]" data-testid="input-project-photos" />
+                    <span className="text-[10px] font-normal normal-case tracking-normal text-[hsl(var(--muted-foreground))]">Upload reference photos, sketches or documents that help explain the project.</span>
                   </label>
                   
                   {errors.length > 0 && <p className="text-sm text-[hsl(var(--destructive))]" data-testid="status-form-error">Please fill in all required fields before sending.</p>}
@@ -1352,7 +1716,7 @@ function Contact() {
                   <button type="submit" className="group mt-2 inline-flex w-full items-center justify-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-0.5 sm:w-auto sm:justify-start" data-testid="button-submit-quote">
                     Send project note <ArrowUpRight size={15} />
                   </button>
-                  <p className="text-[10px] text-[hsl(var(--muted-foreground))]">Your message will be sent securely to Falcon Contracting. We’ll be in touch to discuss the next step.</p>
+                  <p className="text-[10px] text-[hsl(var(--muted-foreground))]">Your message and optional photos will be sent securely to Falcon Contracting. We aim to respond within two business days.</p>
                 </form>
               )}
             </div>
@@ -1373,6 +1737,13 @@ function Field({ name, label, placeholder, type = 'text', required = false, erro
   );
 }
 
+function LegacyRedirect({ to }: { to: string }) {
+  useEffect(() => {
+    window.location.replace(to);
+  }, [to]);
+  return <main className="min-h-screen bg-[hsl(var(--background))] p-10 text-center text-sm text-[hsl(var(--muted-foreground))]">Redirecting to Falcon Contracting…</main>;
+}
+
 function Router() {
   const [location] = useLocation();
   const serviceSlug = location.replace('/services/', '');
@@ -1391,9 +1762,19 @@ function Router() {
         <Route path="/blog" component={Blog} />
         <Route path="/blog/:slug" component={Article} />
         <Route path="/about" component={About} />
-        <Route path="/about-us" component={About} />
+        <Route path="/about-us"><LegacyRedirect to="/about" /></Route>
         <Route path="/gallery" component={Gallery} />
         <Route path="/contact" component={Contact} />
+        <Route path="/cost-of-load-bearing-wall-removal-in-calgary"><GuidePage slug="cost-of-load-bearing-wall-removal-in-calgary" /></Route>
+        <Route path="/how-to-tell-if-a-wall-is-load-bearing"><GuidePage slug="how-to-tell-if-a-wall-is-load-bearing" /></Route>
+        <Route path="/load-bearing-wall-removal-calgary-guide"><GuidePage slug="load-bearing-wall-removal-calgary-guide" /></Route>
+        <Route path="/best-basement-renovation-contractors-in-calgary"><GuidePage slug="best-basement-renovation-contractors-in-calgary" /></Route>
+        <Route path="/basement-bar-renovation-calgary"><GuidePage slug="basement-bar-renovation-calgary" /></Route>
+        <Route path="/luxury-basement-renovation-calgary"><GuidePage slug="luxury-basement-renovation-calgary" /></Route>
+        <Route path="/small-bathroom-renovation-in-calgary"><GuidePage slug="small-bathroom-renovation-in-calgary" /></Route>
+        <Route path="/small-basement-renovation-in-calgary"><GuidePage slug="small-basement-renovation-in-calgary" /></Route>
+        <Route path="/basement-renovation-design-ideas-calgary"><GuidePage slug="basement-renovation-design-ideas-calgary" /></Route>
+        <Route path="/basement-development-cost-in-calgary"><GuidePage slug="basement-development-cost-in-calgary" /></Route>
         <Route path="/renovation"><ServicePage slug="home-renovations" /></Route>
         <Route path="/landscaping-service"><ServicePage slug="landscaping" /></Route>
         <Route path="/detached-garage-calgary"><ServicePage slug="garages" /></Route>
