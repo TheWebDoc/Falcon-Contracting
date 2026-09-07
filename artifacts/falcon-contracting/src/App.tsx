@@ -1039,24 +1039,41 @@ function CtaBand() {
 
 function ReviewsSection() {
   return (
-    <section id="reviews" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] py-20 md:py-24">
+    <section id="reviews" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] py-16 md:py-20">
       <div className="container-wide">
-        <div className="flex flex-col items-center text-center">
-        <div className="mb-6 flex gap-1 text-[hsl(var(--primary))]">
-          <Star className="fill-current" size={28} />
-          <Star className="fill-current" size={28} />
-          <Star className="fill-current" size={28} />
-          <Star className="fill-current" size={28} />
-          <StarHalf className="fill-current text-[hsl(var(--primary))]" size={28} />
+        <div className="grid items-center gap-8 lg:grid-cols-[.8fr_1.2fr]">
+          <div className="border-t-2 border-[#4285F4] bg-[hsl(var(--background))] p-6 md:p-8">
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-3xl font-bold text-[#4285F4] shadow-sm" aria-hidden="true">G</div>
+              <div>
+                <p className="font-sans text-lg font-medium text-[hsl(var(--foreground))]">Google reviews</p>
+                <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">Falcon Contracting Inc.</p>
+              </div>
+            </div>
+            <div className="mt-7 flex items-end gap-3">
+              <p className="font-display text-5xl font-medium leading-none">4.5</p>
+              <div className="pb-1">
+                <div className="flex gap-0.5 text-[#FBBC04]" aria-label="4.5 out of 5 stars">
+                  <Star className="fill-current" size={18} />
+                  <Star className="fill-current" size={18} />
+                  <Star className="fill-current" size={18} />
+                  <Star className="fill-current" size={18} />
+                  <StarHalf className="fill-current" size={18} />
+                </div>
+                <p className="mt-2 text-xs text-[hsl(var(--muted-foreground))]">Based on 51 reviews</p>
+              </div>
+            </div>
+            <a href="https://www.google.com/search?q=Falcon+Contracting+Inc.+Calgary" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] text-[#4285F4] transition-colors hover:text-[#1a73e8]">
+              View on Google <ExternalLink size={14} />
+            </a>
+          </div>
+          <div>
+            <p className="eyebrow mb-4">Customer experiences</p>
+            <h2 className="font-display text-4xl font-medium md:text-5xl">What Calgary homeowners say.</h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Read the experiences behind Falcon’s Google rating and see what homeowners say about planning and building with our team.</p>
+          </div>
         </div>
-        <h2 className="mb-4 font-display text-4xl font-medium md:text-5xl">4.5 out of 5 stars</h2>
-        <p className="eyebrow mb-8">Based on 51 verified Google Reviews</p>
-        <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))] md:text-xl">Read our verified Google Reviews to see what Calgary homeowners say about their experience working with Falcon Contracting.</p>
-        <a href="https://www.google.com/search?q=Falcon+Contracting+Inc.+Calgary" target="_blank" rel="noopener noreferrer" className="mt-10 flex items-center gap-2 border-b-2 border-[hsl(var(--primary))] pb-1 text-sm font-bold uppercase tracking-widest text-[hsl(var(--foreground))] transition-colors hover:text-[hsl(var(--primary))]">
-          View all Google Reviews <ExternalLink size={15} className="mb-1" />
-        </a>
-        </div>
-        <div className="mt-16 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {featuredReviews.map((review) => (
             <article key={review.name} className="flex flex-col border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-6 text-left transition-colors hover:border-[hsl(var(--primary)/.55)] md:p-7">
               <div className="mb-6 flex items-center justify-between gap-4">
@@ -1069,7 +1086,10 @@ function ReviewsSection() {
               <div className="mt-7 border-t border-[hsl(var(--border))] pt-5">
                 <p className="font-display text-lg">{review.name}</p>
                 <p className="mt-1 font-mono-brand text-[9px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{review.meta}</p>
-                <p className="mt-3 text-[10px] font-bold uppercase tracking-[.14em] text-[hsl(var(--primary))]">{review.service}</p>
+                <div className="mt-3 flex items-center justify-between gap-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[hsl(var(--primary))]">{review.service}</p>
+                  <span className="font-sans text-[10px] font-semibold text-[#4285F4]">Google</span>
+                </div>
               </div>
             </article>
           ))}
@@ -1112,6 +1132,7 @@ function Home() {
             </div>
           </div>
         </section>
+        <ReviewsSection />
 
         <section className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.45)] py-20 md:py-24">
           <div className="container-wide grid gap-12 lg:grid-cols-[1fr_1fr]">
@@ -1229,8 +1250,6 @@ function Home() {
             </div>
           </div>
         </section>
-
-        <ReviewsSection />
 
         {/* GALLERY TEASER */}
         <section className="border-t border-[hsl(var(--border))] py-24 md:py-32">
