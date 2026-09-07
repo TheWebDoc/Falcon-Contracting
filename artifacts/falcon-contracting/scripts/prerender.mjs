@@ -20,6 +20,7 @@ const routes = [
   '/gallery',
   '/contact',
   '/blog',
+  '/open-concept-kitchen-load-bearing-wall-calgary',
   '/cost-of-load-bearing-wall-removal-in-calgary',
   '/how-to-tell-if-a-wall-is-load-bearing',
   '/load-bearing-wall-removal-calgary-guide',

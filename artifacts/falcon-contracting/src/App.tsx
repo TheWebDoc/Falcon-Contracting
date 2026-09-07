@@ -8,6 +8,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { legacyPages } from '@/data/legacyPages';
 import { legacyPosts } from '@/data/legacyPostMetadata';
+import { featuredArticle, featuredArticleBody } from '@/data/featuredArticle';
 
 // Asset Imports
 import falconLogo from '@assets/Falcon_Contracting_Logo_1787963078644.webp';
@@ -426,7 +427,7 @@ function getImageDimensions(image: string) {
   return item ? { width: item.width, height: item.height } : { width: 1200, height: 900 };
 }
 
-const posts = legacyPosts;
+const posts = [featuredArticle, ...legacyPosts];
 
 const featuredReviews = [
   {
@@ -1427,11 +1428,16 @@ function Blog() {
 function Article() {
   const { slug } = useParams<{ slug: string }>();
   const post = posts.find((item) => item.slug === slug);
-  const [html, setHtml] = useState<string | null>(null);
+  const isFeaturedArticle = slug === featuredArticle.slug;
+  const [html, setHtml] = useState<string | null>(isFeaturedArticle ? featuredArticleBody : null);
   const [bodyError, setBodyError] = useState(false);
 
   useEffect(() => {
     let active = true;
+    if (isFeaturedArticle) {
+      setHtml(featuredArticleBody);
+      return () => { active = false; };
+    }
     setHtml(null);
     setBodyError(false);
     void import('@/data/legacyArticleBodies')
@@ -1442,7 +1448,7 @@ function Article() {
         if (active) setBodyError(true);
       });
     return () => { active = false; };
-  }, [slug]);
+  }, [isFeaturedArticle, slug]);
 
   if (!post) return <NotFound />;
   
