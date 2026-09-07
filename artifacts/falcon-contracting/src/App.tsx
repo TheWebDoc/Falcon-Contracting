@@ -924,7 +924,7 @@ function QuickQuoteForm({ idPrefix }: { idPrefix: string }) {
   const [error, setError] = useState(false);
   const submit = (event: FormEvent<HTMLFormElement>) => {
     const form = new FormData(event.currentTarget);
-    const missing = ['name', 'phone', 'projectType'].some((field) => !String(form.get(field) ?? '').trim());
+    const missing = ['name', 'phone', 'email', 'projectType'].some((field) => !String(form.get(field) ?? '').trim());
     if (missing) {
       event.preventDefault();
       setError(true);
@@ -945,8 +945,9 @@ function QuickQuoteForm({ idPrefix }: { idPrefix: string }) {
     <div className="mb-2"><p className="eyebrow">Start a project conversation</p><p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Tell us the basics and we’ll help you find the next useful step.</p></div>
     <input name="name" placeholder="Your name" required aria-label="Your name" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))]" data-testid={`input-${idPrefix}-quick-quote-name`} />
     <input name="phone" type="tel" placeholder="Phone number" required aria-label="Phone number" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))]" data-testid={`input-${idPrefix}-quick-quote-phone`} />
+    <input name="email" type="email" placeholder="Email address" required aria-label="Email address" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))]" data-testid={`input-${idPrefix}-quick-quote-email`} />
     <select name="projectType" defaultValue="" required aria-label="Project type" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none focus:border-[hsl(var(--primary))]" data-testid={`select-${idPrefix}-quick-quote-project`}><option value="" disabled>What are you planning?</option>{primaryServices.map((service) => <option key={service.slug} value={service.title}>{service.title}</option>)}</select>
-    {error && <p className="text-xs text-[hsl(var(--destructive))]" data-testid={`status-${idPrefix}-quick-quote-error`}>Please add your name, phone number and project type.</p>}
+    {error && <p className="text-xs text-[hsl(var(--destructive))]" data-testid={`status-${idPrefix}-quick-quote-error`}>Please add your name, phone number, email and project type.</p>}
     <button type="submit" className="mt-1 inline-flex items-center justify-center gap-2 bg-[hsl(var(--primary))] px-4 py-3 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]" data-testid={`button-${idPrefix}-submit-quick-quote`}>Send project note <ArrowUpRight size={14} /></button>
     <Link href="/contact" className="text-center text-[10px] font-semibold uppercase tracking-[.1em] text-[hsl(var(--muted-foreground))] underline underline-offset-4" data-testid={`link-${idPrefix}-full-project-form`}>Open the full project form</Link>
   </form>;
