@@ -85,6 +85,11 @@ const serviceContent: Record<string, {
   intro: string;
   sections: { title: string; body: string }[];
   scope: string[];
+  seo?: { title: string; canonical: string; description?: string };
+  process?: string[];
+  checklist?: string[];
+  faqs?: { question: string; answer: string }[];
+  gallery?: { image: string; label: string; alt: string }[];
 }> = {
   'home-renovations': {
     intro: 'Whole-home and focused residential renovations shaped around how the space needs to work, how the structure needs to perform, and how the finished rooms should feel together.',
@@ -264,6 +269,121 @@ const serviceContent: Record<string, {
   },
 };
 
+const serviceSeo: Record<string, { title: string; canonical: string }> = {
+  'home-renovations': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
+  'kitchen-renovations': { title: 'Calgary Kitchen Renovation Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchen-renovations' },
+  'load-bearing-wall-removal': { title: 'Calgary Load-Bearing Wall Removal | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/load-bearing-wall-removal' },
+  'bathroom-renovations': { title: 'Calgary Bathroom Renovation Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/bathroom-renovations' },
+  'home-additions': { title: 'Calgary Home Addition Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/home-additions' },
+  'basement-development': { title: 'Calgary Basement Development Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-development' },
+  'basement-finishing': { title: 'Calgary Basement Finishing Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-finishing' },
+  'secondary-suites': { title: 'Secondary Suite Builders in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
+  'basement-renovations': { title: 'Basement Renovations in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-renovations' },
+  'basement-framing': { title: 'Basement Framing Contractors in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-framing' },
+  garages: { title: 'Custom Garage Builders in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garages' },
+  'detached-garage-builds': { title: 'Detached Garage Builds in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/detached-garage-builds' },
+  'garage-renovations': { title: 'Custom Garage Renovations in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garage-renovations' },
+  'garage-framing': { title: 'Garage Framing Contractors in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garage-framing' },
+  'accessory-residential-buildings': { title: 'Calgary Accessory Residential Buildings | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/accessory-residential-buildings' },
+};
+
+const extendService = (slug: string, details: Omit<typeof serviceContent[string], 'intro' | 'sections' | 'scope'> & { sections?: { title: string; body: string }[] }) => {
+  const current = serviceContent[slug];
+  serviceContent[slug] = { ...current, ...details, seo: serviceSeo[slug], sections: [...current.sections, ...(details.sections ?? [])] };
+};
+
+extendService('home-renovations', {
+  sections: [{ title: 'Renovation planning for Calgary homes', body: 'We plan whole-home, main-floor, condo and older-home renovations around existing conditions and the rooms that matter most. Early conversations cover design priorities, budget direction, permit needs, construction access and timeline planning before work is committed.' }],
+  process: ['Request a renovation consultation by phone, email or the quote form', 'Consultation and existing-home review', 'Scope, design priorities, timeline planning and feasibility', 'Required permit or structural coordination', 'Construction sequencing, communication and final walkthrough'],
+  checklist: ['Which rooms and daily routines need to change?', 'Which existing details should be retained or matched?', 'Budget priorities and finish decisions', 'Condo, older-home or access constraints', 'Questions to confirm about permits and timing'],
+  faqs: [{ question: 'Can Falcon help with a whole-home or main-floor renovation?', answer: 'Yes. We can discuss focused rooms, main-floor changes, whole-home work, condos and older Calgary homes, then define a practical scope for the property.' }, { question: 'When are permits considered?', answer: 'Permit requirements depend on the work and property. They are reviewed during planning so structural and construction decisions can be coordinated appropriately.' }],
+});
+extendService('kitchen-renovations', {
+  sections: [{ title: 'A kitchen that supports the way you cook and gather', body: 'Galley, L-shaped, U-shaped and open kitchen layouts each need thoughtful circulation. We coordinate cabinetry, islands, countertops, lighting, flooring, plumbing and electrical with the planned appliances and adjacent rooms.' }],
+  process: ['Discuss cooking, storage and gathering needs', 'Confirm layout, cabinetry and service locations', 'Coordinate demolition and construction sequence', 'Install finishes and complete final details'],
+  checklist: ['Work zones and appliance clearances', 'Cabinet storage and island needs', 'Countertop, flooring and lighting selections', 'Plumbing and electrical changes', 'A plan for living at home during construction'],
+  faqs: [{ question: 'How long does a kitchen renovation take?', answer: 'Duration depends on the existing room, scope, selections, services and coordination required. We review the sequence for your specific kitchen before construction begins.' }, { question: 'Can we live at home during a kitchen renovation?', answer: 'Often homeowners remain at home, but the practical setup depends on the project. We can discuss access, temporary meal arrangements and how work areas will be managed.' }],
+  gallery: [{ image: falconKitchen, label: 'Interior · Kitchen', alt: 'Bright kitchen with white cabinets, counters and stainless steel appliances.' }],
+});
+extendService('load-bearing-wall-removal', {
+  sections: [{ title: 'Structural opening planning', body: 'A load-bearing wall removal begins with assessment of the existing structure and coordination with the required engineering and permit process. Temporary support, beam and post installation, framing repairs and finishes are planned as connected work—not separate tasks.' }, { title: 'Open-concept transitions', body: 'Openings can improve the relationship between kitchens, dining areas and living spaces. Ceiling, flooring and adjacent-wall transitions are considered so the completed space reads as one room.' }, { title: 'Common layout-change possibilities', body: 'Depending on the structure, homeowners may explore a kitchen-to-dining opening, a clearer connection to the living room, or improved main-floor circulation between adjoining spaces. These are planning examples, not claims about specific completed projects; every opening requires its own assessment.' }],
+  process: ['Review existing conditions and intended opening', 'Coordinate engineering and permit requirements', 'Prepare temporary support and protect the work area', 'Install required beam or posts and complete framing', 'Repair finishes and complete a final walkthrough'],
+  checklist: ['Desired opening and adjoining-room use', 'Existing services in or near the wall', 'Engineering and permit questions', 'Temporary access and dust-control planning'],
+  faqs: [{ question: 'Do all wall removals need engineering?', answer: 'Structural requirements depend on the wall and home. The existing load path is assessed and required engineering is coordinated before structural work proceeds.' }],
+});
+extendService('bathroom-renovations', {
+  sections: [{ title: 'Bathrooms for different ways of living', body: 'We renovate ensuites, main bathrooms, powder rooms and accessible bathrooms with attention to layout, clearances and everyday maintenance. Waterproofing, tile, fixtures, ventilation and lighting are coordinated before visible finishes are completed.' }, { title: 'Plan materials before the build', body: 'A bathroom plan benefits from confirming fixture locations, storage, tile coverage, surfaces and lighting early. That gives the construction team a clearer order of work and helps guide the project timeline.' }],
+  process: ['Review the room, use and accessibility needs', 'Confirm materials, fixtures and service locations', 'Prepare, waterproof and complete rough-in work', 'Install tile, fixtures, ventilation and lighting', 'Review the finished bathroom together'],
+  checklist: ['Ensuite, main bath, powder room or accessible use', 'Fixture and vanity locations', 'Waterproofing and tile selections', 'Ventilation, lighting and storage', 'Material decisions before construction'],
+  faqs: [{ question: 'Can I request a bathroom renovation estimate?', answer: 'Yes. Use the quote form below to share your Calgary bathroom project, contact details and the kind of room you are planning.' }],
+});
+extendService('home-additions', {
+  sections: [{ title: 'Feasibility before design moves forward', body: 'Rear additions, second-storey additions, garage additions and living-space expansions each begin with the lot, existing structure, access and desired connection to the home. We discuss feasibility, design direction, permits and how new construction can integrate with existing rooms and exterior details.' }],
+  process: ['Consult on use, lot and existing structure', 'Develop scope and coordinate design considerations', 'Review permit and structural requirements', 'Construct the addition and integrate services and finishes', 'Complete final walkthrough'],
+  checklist: ['Rear, second-storey, garage or living-space goal', 'Lot access and site constraints', 'Existing structure and roof connections', 'Utility and interior integration needs', 'Permit and feasibility questions'],
+  faqs: [{ question: 'How do you determine if an addition is feasible?', answer: 'Feasibility starts with the property, access, existing structure, intended use and applicable approval requirements. These items are discussed before a construction scope is finalized.' }],
+});
+extendService('basement-development', {
+  sections: [{ title: 'Develop the lower level around real life', body: 'Calgary basement development can include family rooms, recreation areas, bedrooms, offices, storage and bathrooms. We review layout, ceiling conditions, mechanical systems, insulation, sound considerations, lighting and egress as part of the same plan.' }, { title: 'Plan for suites and services early', body: 'Where appropriate, a secondary-suite-ready layout can consider independent daily use, plumbing rough-ins and future service routes from the start. Permit requirements, egress and insulation are reviewed alongside those decisions for the specific property.' }],
+  process: ['Review the unfinished basement and intended rooms', 'Plan layout, plumbing rough-ins, services, egress and finish priorities', 'Coordinate permits where required', 'Frame, insulate and complete construction', 'Walk through the finished lower level'],
+  checklist: ['Rooms, storage and future flexibility', 'Mechanical and ceiling constraints', 'Bedroom or egress needs', 'Bathroom, plumbing rough-in and lighting locations', 'Secondary-suite-ready layout considerations', 'Finish priorities and permit questions'],
+  faqs: [{ question: 'Can a basement be planned for future uses?', answer: 'Yes. Discuss current needs and anticipated future uses during the layout stage so framing, storage and services can be considered together.' }],
+});
+extendService('basement-finishing', {
+  sections: [{ title: 'From unfinished space to complete rooms', body: 'Basement finishing brings insulation, framing, drywall, ceilings, flooring, trim, lighting and practical storage into a coordinated plan. Existing mechanical equipment, moisture conditions and access remain important throughout the work.' }, { title: 'Cost and scope planning starts with current conditions', body: 'Rather than applying a generic price, we assess the basement as it is today. The estimate and scope can then reflect required moisture or insulation work and the selected framing, drywall, ceiling, flooring, lighting and trim options.' }],
+  process: ['Assess below-grade conditions and intended rooms', 'Confirm finishes and service coordination', 'Complete framing, insulation and wall or ceiling work', 'Install flooring, trim and final details'],
+  checklist: ['Current moisture, insulation and mechanical conditions', 'Framing, drywall and ceiling options', 'Flooring and trim choices', 'Lighting, storage and access needs', 'An estimate based on the current basement condition and selected scope'],
+  faqs: [{ question: 'What is the difference between basement development and finishing?', answer: 'The right term depends on the existing space and scope. We review what is already in place and identify the construction work needed to complete the rooms you want.' }],
+});
+extendService('secondary-suites', {
+  sections: [{ title: 'Independent, respectful living spaces', body: 'Secondary suite planning considers entry, kitchen and bathroom function, bedrooms, storage, sound separation, heating and service coordination. Permit and code requirements are confirmed for the specific Calgary property before construction decisions proceed.' }],
+  process: ['Discuss occupants, access and suite goals', 'Review existing conditions, services and privacy', 'Confirm applicable permit and code requirements', 'Construct and finish the coordinated suite scope'],
+  checklist: ['Separate entry and circulation', 'Kitchen, bathroom and bedroom needs', 'Sound and privacy considerations', 'Shared services and utility access', 'Property-specific approvals'],
+  faqs: [{ question: 'Can a suite be planned within an existing basement?', answer: 'Each home is different. We review access, layout, services, privacy and applicable requirements to determine a useful next step.' }, { question: 'How are suite entrances considered?', answer: 'Entry location, circulation, privacy and the existing home are reviewed as part of the property-specific layout.' }, { question: 'Can sound control and fire separation be planned?', answer: 'Sound-control assemblies and life-safety or fire-separation requirements are considered with the applicable code and permit requirements for the project.' }, { question: 'How are utilities handled for a secondary suite?', answer: 'Existing heating, electrical, plumbing and utility access are reviewed so the construction scope can be coordinated.' }, { question: 'Is my basement suitable for a secondary suite?', answer: 'Suitability depends on the home, layout, access, services, egress and applicable requirements. A site-specific consultation is the useful first step.' }],
+});
+extendService('basement-renovations', {
+  sections: [{ title: 'Update what no longer works', body: 'Existing basement renovations can address dated rooms, inefficient layouts, family areas, home theatres, wet bars, offices, bedrooms, bathrooms, storage, flooring, lighting and repairs. We begin by identifying what is worth retaining and what should change.' }, { title: 'Evaluate the existing lower level', body: 'Before selecting finishes, we assess moisture, insulation, ceiling height, electrical and plumbing alongside existing framing and utilities.' }, { title: 'Examples of a changed-use basement', body: 'A planning conversation might explore turning a divided lower level into a more connected family area, converting unused space into an office or bedroom, or creating a home theatre or wet-bar area. These are illustrative possibilities, not before-and-after claims about specific projects.' }],
+  process: ['Assess the current basement and its moisture, insulation, ceiling, electrical and plumbing conditions', 'Prioritize layout, repairs and finish changes', 'Coordinate demolition and construction', 'Complete finishes and walkthrough'],
+  checklist: ['Existing finishes, moisture and insulation conditions', 'Ceiling height, electrical and plumbing evaluation', 'Rooms to reconfigure or retain', 'Home theatre or wet-bar requirements', 'Lighting, storage and flooring updates'],
+  faqs: [{ question: 'Can a renovation be phased?', answer: 'Phasing depends on the project and connections between the work. We can discuss priorities and the sequence that makes sense for your basement.' }],
+});
+extendService('basement-framing', {
+  sections: [{ title: 'Frame with the finished basement in mind', body: 'Basement framing establishes room divisions, door openings, backing, bulkheads and clearances around mechanical systems. We coordinate the walls with insulation, drywall, bathrooms, storage, lighting and future finishes.' }],
+  process: ['Review layout and foundation or service conditions', 'Lay out walls, openings and bulkheads', 'Frame, block and provide needed backing', 'Review readiness for the next construction stage'],
+  checklist: ['Room and door layout', 'Mechanical clearances and bulkheads', 'Bathroom or storage walls', 'Backing for future finishes'],
+  faqs: [{ question: 'Why plan services before framing?', answer: 'Mechanical, electrical and plumbing routes affect wall locations and bulkheads. Reviewing them early helps the finished rooms work as intended.' }],
+});
+extendService('garages', {
+  sections: [{ title: 'Garage planning starts at the property line', body: 'Custom Calgary garages are planned around vehicle and storage needs, workshop use, lot access, driveway connections, utilities, exterior materials and the relationship to the home. Detached structures require a clear site and approval conversation before construction.' }, { title: 'Build, expand or renew the right structure', body: 'We can discuss attached and detached garages, expansions and rebuilds. The existing structure, desired capacity, site access and how the garage should connect visually and functionally to the home guide the appropriate path.' }],
+  process: ['Discuss use, vehicles and property access', 'Review lot, utilities and exterior integration', 'Confirm design, permit and construction requirements', 'Build and complete final walkthrough'],
+  checklist: ['Vehicle capacity, storage and workshop use', 'Lot placement and rear-lane or driveway access', 'Insulation and electrical needs', 'Exterior materials that match the home', 'Utilities and interior needs', 'Permit questions'],
+  faqs: [{ question: 'Can an existing garage be upgraded instead of rebuilt?', answer: 'Possibly. An existing-condition review helps identify practical repairs, upgrades or a different construction approach.' }],
+});
+extendService('detached-garage-builds', {
+  sections: [{ title: 'A complete detached building plan', body: 'Detached garage builds coordinate site access, foundation, drainage, framing, roof, doors, power, exterior envelope and interior use. Vehicle clearance, storage and workshop needs guide decisions without assuming a one-size-fits-all structure.' }, { title: 'Layouts sized for the intended use', body: 'Single, double and oversized garage layouts can be considered alongside loft storage or workshop space. Placement, construction access, foundation and drainage, power needs and exterior finishes that relate to the home are all part of the early conversation.' }],
+  process: ['Review site, access and intended use', 'Coordinate structure, utilities and approvals', 'Complete foundation and building construction', 'Install openings, exterior finishes and final details'],
+  checklist: ['Single, double or oversized vehicle and door needs', 'Loft storage or workshop requirements', 'Site and construction access', 'Foundation, drainage and power needs', 'Exterior finishes that match the home'],
+  faqs: [{ question: 'What needs to be reviewed before a detached garage build?', answer: 'We discuss the property, access, intended use, structure, utilities and applicable requirements before a detailed construction scope is developed.' }],
+});
+extendService('garage-renovations', {
+  sections: [{ title: 'Make the existing garage work harder', body: 'Garage renovations can address deteriorated framing, weather exposure, doors and openings, insulation, drywall, lighting, electrical, storage, flooring, workshop finishes and exterior repairs. The existing structure is assessed before recommending targeted work.' }, { title: 'Renovate, expand or rebuild?', body: 'An existing-condition review helps distinguish targeted renovation work from an expansion or rebuild. Structure, enclosure, desired use, capacity, site constraints and the amount of change needed all inform that decision.' }],
+  process: ['Assess existing garage conditions', 'Prioritize repairs and functional upgrades', 'Coordinate construction and required services', 'Complete details and walkthrough'],
+  checklist: ['Roof, framing, insulation and enclosure condition', 'Door, lighting and electrical needs', 'Drywall, flooring, storage or workshop finish goals', 'Interior and exterior repair priorities', 'Renovation, expansion or rebuild considerations'],
+  faqs: [{ question: 'Can garage renovations improve workshop use?', answer: 'Yes. Storage, access, wall upgrades and service needs can be discussed in relation to how you want to use the space.' }],
+});
+extendService('garage-framing', {
+  sections: [{ title: 'Structure aligned with openings and roof work', body: 'Garage framing coordinates walls, headers, overhead-door openings, windows, service doors, roof geometry, backing and structural connections before enclosure and finishes. Vehicle clearance and future storage or workshop use are considered at the layout stage.' }, { title: 'Attached and detached framing considerations', body: 'Attached framing must coordinate with the existing home and its connections, while detached framing is planned around its own site, foundation and enclosure. In both cases, openings and future finishing needs should be understood before framing begins.' }],
+  process: ['Confirm garage layout and structural requirements', 'Lay out walls, openings and roof connections', 'Frame and review alignment before enclosure'],
+  checklist: ['Overhead doors, windows, service doors and vehicle clearance', 'Roof structure and exterior finish', 'Headers, backing and storage or workshop use', 'Future insulation, drywall or interior finishing'],
+  faqs: [{ question: 'Why coordinate doors before framing?', answer: 'Garage door openings and headers affect the framing layout, so they should be considered before the structural package is built.' }],
+});
+extendService('accessory-residential-buildings', {
+  sections: [{ title: 'Accessory buildings matched to the site', body: 'Backyard, garden and garage suites need more than a useful interior: lot placement, access, utilities, privacy, exterior integration and property-specific permits all shape feasibility. We start with the intended use and the conditions of the Calgary property.' }, { title: 'Layout considerations by building type', body: 'A backyard suite may prioritize a private entry and relationship to the yard; a garden suite may balance living space with paths and outdoor privacy; and a garage suite may coordinate vehicle access below with stairs and living space above. These are discussion points, not downloadable floor plans or claims about specific projects.' }],
+  process: ['Discuss the building use and site', 'Review lot access, privacy and utilities', 'Confirm feasibility, design and permit requirements', 'Coordinate construction and final walkthrough'],
+  checklist: ['Backyard, garden or garage-suite goal', 'Lot placement and construction access', 'Utility connections', 'Neighbouring privacy and exterior relationship', 'Permit and feasibility questions'],
+  faqs: [{ question: 'Can Falcon assess an accessory building idea?', answer: 'Yes. Request a feasibility conversation to discuss the property, access, utilities, privacy, intended use and approval considerations.' }],
+});
+
 const galleryItems = [
   { image: falconKitchen, width: 1200, height: 900, label: 'Interior · Kitchen renovation', title: 'A kitchen made for the everyday.', alt: 'Bright kitchen renovation with white cabinets, quartz counters and stainless steel appliances.' },
   { image: falconLivingRoom, width: 1200, height: 900, label: 'Interior · Main living space', title: 'Room to gather, room to live.', alt: 'Open-concept living and dining room with a fireplace, seating and warm wood floors.' },
@@ -331,7 +451,7 @@ const featuredReviews = [
 ];
 
 const pageMeta: Record<string, { title: string; description: string }> = {
-  '/': { title: 'Calgary General Contractor | Falcon Contracting Inc.', description: 'Falcon Contracting builds basements, secondary suites, renovations, kitchens, bathrooms and more for Calgary homeowners and surrounding communities.' },
+  '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.' },
   '/services/basement-development': { title: 'Basement Development Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.' },
   '/services/secondary-suites': { title: 'Secondary Suites Calgary | Falcon Contracting', description: 'Build a thoughtful secondary suite in Calgary with practical layouts, durable finishes and a clear residential construction process.' },
   '/services/home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting', description: 'Improve the way your Calgary home works with careful renovation planning, direct communication and dependable residential construction.' },
@@ -349,20 +469,22 @@ const pageMeta: Record<string, { title: string; description: string }> = {
 type SeoProps = {
   title: string;
   description: string;
+  canonical?: string;
   article?: boolean;
   schemaType?: 'website' | 'service' | 'article';
   serviceName?: string;
   articleDate?: string;
   articleCategory?: string;
+  faqs?: { question: string; answer: string }[];
 };
 
-function Seo({ title, description, article = false, schemaType = 'website', serviceName, articleDate, articleCategory }: SeoProps) {
+function Seo({ title, description, canonical: canonicalOverride, article = false, schemaType = 'website', serviceName, articleDate, articleCategory, faqs }: SeoProps) {
   const [location] = useLocation();
   useEffect(() => {
     const configuredOrigin = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim();
     const siteOrigin = (configuredOrigin || window.location.origin).replace(/\/+$/, '');
     const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
-    const pageUrl = `${siteOrigin}${pathname}`;
+    const pageUrl = canonicalOverride || `${siteOrigin}${pathname}`;
     const imageUrl = `${siteOrigin}/og-image.svg`;
     const currentArticle = article ? posts.find((post) => pathname.endsWith(post.slug)) : undefined;
     const resolvedSchemaType = article ? 'article' : schemaType;
@@ -437,11 +559,12 @@ function Seo({ title, description, article = false, schemaType = 'website', serv
     document.getElementById(scriptId)?.remove();
     const script = document.createElement('script');
     script.id = scriptId; script.type = 'application/ld+json';
-    script.text = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, { '@type': 'WebSite', '@id': `${siteOrigin}/#website`, name: 'Falcon Contracting Inc.', url: `${siteOrigin}/`, publisher: { '@id': businessId } }, pageEntity, { '@type': 'BreadcrumbList', itemListElement: breadcrumbs }] });
+    const faqEntity = faqs?.length ? { '@type': 'FAQPage', '@id': `${pageUrl}#faq`, mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) } : null;
+    script.text = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, { '@type': 'WebSite', '@id': `${siteOrigin}/#website`, name: 'Falcon Contracting Inc.', url: `${siteOrigin}/`, publisher: { '@id': businessId } }, pageEntity, { '@type': 'BreadcrumbList', itemListElement: breadcrumbs }, ...(faqEntity ? [faqEntity] : [])] });
     document.head.appendChild(script);
     
     return () => document.getElementById(scriptId)?.remove();
-  }, [title, description, article, schemaType, serviceName, articleDate, articleCategory, location]);
+  }, [title, description, canonicalOverride, article, schemaType, serviceName, articleDate, articleCategory, faqs, location]);
   
   return null;
 }
@@ -729,7 +852,7 @@ function ReviewsSection() {
 function Home() {
   return (
     <div className="bg-noise min-h-screen">
-      <Seo title={pageMeta['/'].title} description={pageMeta['/'].description} />
+      <Seo title={pageMeta['/'].title} description={pageMeta['/'].description} canonical="https://falconcontractinginc.com/" />
       <Header />
       <main>
         {/* HERO */}
@@ -744,13 +867,39 @@ function Home() {
               </h1>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Falcon Contracting specializes in home renovations, basements, landscaping, and garages. We build practical spaces that work for the people living in them.</p>
               <div className="mt-12 flex flex-wrap items-center gap-6">
-                <Link href="/contact" className="inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-8 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-1" data-testid="button-home-hero-cta">Talk to us about your project <ArrowUpRight size={15} /></Link>
+                <Link href="/contact" className="inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-8 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-1" data-testid="button-home-hero-cta">Request a Calgary quote <ArrowUpRight size={15} /></Link>
                 <a href="#services" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.14em] text-[hsl(var(--foreground))]" data-testid="link-hero-services">See what we build <ArrowDownRight size={15} className="text-[hsl(var(--primary))]" /></a>
               </div>
             </div>
             <div className="relative border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 shadow-2xl md:p-8 reveal reveal-d2">
               <QuickQuoteForm idPrefix="hero" />
               <div className="mt-6 flex justify-end"><div className="flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--primary))] text-center text-[9px] font-extrabold uppercase leading-3 tracking-[.1em] text-[hsl(var(--primary-foreground))]">Calgary<br />built</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.45)] py-20 md:py-24">
+          <div className="container-wide grid gap-12 lg:grid-cols-[1fr_1fr]">
+            <div>
+              <p className="eyebrow mb-5">Calgary renovation services</p>
+              <h2 className="font-display text-4xl font-medium md:text-5xl">Plan the rooms—and structural changes—that make home work better.</h2>
+              <p className="mt-6 max-w-xl text-base leading-7 text-[hsl(var(--muted-foreground))]">From a focused kitchen or bathroom to a basement, addition, suite or open-concept change, Falcon helps Calgary-area homeowners connect the existing home, intended use and construction scope.</p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {[
+                ['Home renovations', 'home-renovations'], ['Kitchen renovations', 'kitchen-renovations'], ['Bathroom renovations', 'bathroom-renovations'], ['Basement development', 'basement-development'],
+                ['Home additions', 'home-additions'], ['Secondary suites', 'secondary-suites'], ['Load-bearing wall removal', 'load-bearing-wall-removal'],
+              ].map(([label, slug]) => <Link key={slug} href={`/services/${slug}`} className="group flex items-center justify-between border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-5 py-4 text-sm font-semibold transition-colors hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]">{label}<ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></Link>)}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-[hsl(var(--border))] py-20 md:py-24">
+          <div className="container-wide">
+            <p className="eyebrow mb-5">A simple process</p>
+            <h2 className="font-display text-4xl font-medium md:text-5xl">From first consultation to final walkthrough.</h2>
+            <div className="mt-10 grid gap-px bg-[hsl(var(--border))] md:grid-cols-4">
+              {['Consultation: discuss your home, priorities and questions.', 'Scope: review conditions and define the work to plan.', 'Construction: coordinate the work and keep communication direct.', 'Final walkthrough: review the completed space together.'].map((step, index) => <div key={step} className="bg-[hsl(var(--background))] p-7"><p className="font-mono-brand text-xs text-[hsl(var(--primary))]">0{index + 1}</p><p className="mt-5 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{step}</p></div>)}
             </div>
           </div>
         </section>
@@ -872,7 +1021,7 @@ function ServicePage({ slug }: { slug: string }) {
   
   return (
     <div className="bg-noise min-h-screen">
-      <Seo title={`${service.title} Calgary | Falcon Contracting`} description={service.short} schemaType="service" serviceName={service.title} />
+      <Seo title={content?.seo?.title || `${service.title} Calgary | Falcon Contracting`} description={content?.seo?.description || service.short} canonical={content?.seo?.canonical} schemaType="service" serviceName={service.title} faqs={content?.faqs} />
       <Header />
       <main>
         <section className="border-b border-[hsl(var(--border))] py-16 md:py-24">
@@ -899,6 +1048,22 @@ function ServicePage({ slug }: { slug: string }) {
               {content && <div className="mt-10 border-t border-[hsl(var(--border))] pt-8"><p className="eyebrow mb-5">Project scope can include</p><div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">{content.scope.map((item) => <div key={item} className="flex items-start gap-3 text-sm"><Check size={16} className="mt-0.5 shrink-0 text-[hsl(var(--primary))]" /><span>{item}</span></div>)}</div></div>}
               <Link href="/contact" className="mt-10 inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]" data-testid={`link-${slug}-discuss-project`}>Discuss your project <ArrowUpRight size={15} /></Link>
             </div>
+          </div>
+        </section>
+        {(content?.process || content?.checklist) && (
+          <section className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.45)] py-16 md:py-20">
+            <div className="container-wide grid gap-12 lg:grid-cols-2">
+              {content.process && <div><p className="eyebrow mb-5">How we approach the work</p><h2 className="font-display text-3xl font-medium">A clear project path.</h2><ol className="mt-7 grid gap-4">{content.process.map((step, index) => <li key={step} className="flex gap-4 border-l border-[hsl(var(--primary)/.55)] pl-4 text-sm leading-6 text-[hsl(var(--muted-foreground))]"><span className="font-mono-brand text-xs text-[hsl(var(--primary))]">{String(index + 1).padStart(2, '0')}</span>{step}</li>)}</ol></div>}
+              {content.checklist && <div><p className="eyebrow mb-5">Planning checklist</p><h2 className="font-display text-3xl font-medium">Useful items to consider.</h2><ul className="mt-7 grid gap-4">{content.checklist.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]"><Check size={16} className="mt-1 shrink-0 text-[hsl(var(--primary))]" />{item}</li>)}</ul></div>}
+            </div>
+          </section>
+        )}
+        {content?.gallery?.length ? <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide"><p className="eyebrow mb-5">Related work</p><h2 className="font-display text-3xl font-medium">A look at the details.</h2><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{content.gallery.map((item) => <figure key={item.alt} className="overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]"><img src={item.image} alt={item.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" /><figcaption className="p-4 font-mono-brand text-[10px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{item.label}</figcaption></figure>)}</div></div></section> : null}
+        {content?.faqs && <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide max-w-4xl"><p className="eyebrow mb-5">Questions Calgary homeowners ask</p><h2 className="font-display text-3xl font-medium md:text-4xl">Frequently asked questions.</h2><div className="mt-8 grid gap-4">{content.faqs.map((faq) => <article key={faq.question} className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><h3 className="font-display text-xl">{faq.question}</h3><p className="mt-3 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{faq.answer}</p></article>)}</div></div></section>}
+        <section className="border-t border-[hsl(var(--border))] py-16 md:py-20">
+          <div className="container-wide grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-center">
+            <div><p className="eyebrow mb-5">Request a quote</p><h2 className="font-display text-4xl font-medium">Tell us about your Calgary project.</h2><p className="mt-5 max-w-xl leading-7 text-[hsl(var(--muted-foreground))]">Share the basics of your project and a way to reach you. Falcon can help identify a practical next step.</p></div>
+            <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><QuickQuoteForm idPrefix={`${slug}-service`} /></div>
           </div>
         </section>
         {legacyServicePage && (
