@@ -1066,7 +1066,7 @@ function Home() {
             <div className="reveal">
               <p className="eyebrow mb-6">Calgary, Alberta</p>
               <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl lg:text-[5.5rem]">
-                Calgary general contractor for home renovations and <span className="text-[hsl(var(--primary))] italic">residential construction.</span>
+                Calgary general contractor for <span className="text-[hsl(var(--primary))] italic">home renovations.</span>
               </h1>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Falcon Contracting specializes in home renovations, basements, landscaping, and garages. We build practical spaces that work for the people living in them.</p>
               <div className="mt-12 flex flex-wrap items-center gap-6">
