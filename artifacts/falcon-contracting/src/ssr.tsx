@@ -3,6 +3,27 @@ import App, { guideContent, pageMeta, posts, serviceSeo, services } from './App'
 
 const siteOrigin = 'https://falconcontractinginc.com';
 
+const legacyRouteAliases: Record<string, string> = {
+  '/renovation': '/services/home-renovations',
+  '/landscaping-service': '/services/landscaping',
+  '/detached-garage-calgary': '/services/garages',
+  '/contact-us': '/contact',
+  '/projects': '/gallery',
+  '/portfolio/kitchen-renovation': '/services/kitchen-renovations',
+  '/portfolio/house-addition': '/services/home-additions',
+  '/portfolio/basement-development': '/services/basement-development',
+  '/portfolio/load-bearing-wall-removal': '/services/load-bearing-wall-removal',
+  '/portfolio/bathroom-renovation': '/services/bathroom-renovations',
+  '/portfolio/paving-stone': '/services/paving-stones',
+  '/portfolio/fence': '/services/fence-installations',
+  '/portfolio/deck': '/services/deck-building',
+  '/portfolio/pergola': '/services/custom-pergolas',
+  '/portfolio/concrete': '/services/concrete-services',
+  '/portfolio/retaining-wall': '/services/retaining-walls',
+  '/portfolio/accessory-residential-building': '/services/accessory-residential-buildings',
+  '/portfolio/detached-garage-portfolio': '/services/detached-garage-builds',
+};
+
 export const publicRoutes = Array.from(new Set([
   '/',
   '/about',
@@ -14,6 +35,7 @@ export const publicRoutes = Array.from(new Set([
   ...services.map((service) => `/services/${service.slug}`),
   ...Object.keys(guideContent).map((slug) => `/${slug}`),
   ...posts.map((post) => `/${post.slug}`),
+  ...Object.keys(legacyRouteAliases),
 ]));
 
 export function render(url: string, staticArticleBody?: string) {
@@ -22,20 +44,21 @@ export function render(url: string, staticArticleBody?: string) {
 
 export function seoForPath(url: string) {
   const pathname = url.split('?')[0].replace(/\/+$/, '') || '/';
-  const guide = guideContent[pathname.slice(1)];
-  const article = posts.find((post) => `/${post.slug}` === pathname);
-  const serviceSlug = pathname.startsWith('/services/') ? pathname.slice('/services/'.length) : '';
+  const canonicalPath = legacyRouteAliases[pathname] ?? pathname;
+  const guide = guideContent[canonicalPath.slice(1)];
+  const article = posts.find((post) => `/${post.slug}` === canonicalPath);
+  const serviceSlug = canonicalPath.startsWith('/services/') ? canonicalPath.slice('/services/'.length) : '';
   const service = services.find((item) => item.slug === serviceSlug);
   const serviceMeta = serviceSeo[serviceSlug];
   return guide
     ? { title: guide.title, description: guide.description, canonical: guide.canonical }
     : article
       ? { title: `${article.title} | Falcon Field Notes`, description: article.seoDescription, canonical: `${siteOrigin}/${article.slug}` }
-      : pageMeta[pathname] ?? (service
+      : pageMeta[canonicalPath] ?? (service
         ? {
             title: serviceMeta?.title ?? `${service.title} Calgary | Falcon Contracting`,
             description: service.short,
-            canonical: serviceMeta?.canonical ?? `${siteOrigin}${pathname}`,
+            canonical: serviceMeta?.canonical ?? `${siteOrigin}${canonicalPath}`,
           }
         : pageMeta['/']);
 }
