@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter } from 'wouter';
+import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter, type BaseLocationHook } from 'wouter';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight, Clock3, Hammer, House, Mail, MapPin, Menu, Phone, Quote, Ruler, ShieldCheck, Star, StarHalf, X, ExternalLink } from 'lucide-react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -29,6 +29,16 @@ const phoneHref = 'tel:+15874357321';
 const email = 'info@falconcontractinginc.com';
 const emailHref = `mailto:${email}`;
 const address = '20 Discovery Ridge Close SW #421, Calgary, AB T3H 5X4';
+
+type FalconEventDetails = Record<string, string | undefined>;
+
+function trackFalconEvent(name: string, details: FalconEventDetails = {}) {
+  if (typeof window === 'undefined') return;
+  const payload = { event: `falcon_${name}`, ...details };
+  const dataLayer = (window as Window & { dataLayer?: Record<string, string | undefined>[] }).dataLayer;
+  dataLayer?.push(payload);
+  window.dispatchEvent(new CustomEvent('falcon:conversion', { detail: payload }));
+}
 
 const primaryServices = [
   {
@@ -399,17 +409,22 @@ extendService('accessory-residential-buildings', {
 });
 
 const galleryItems = [
-  { image: falconKitchen, width: 1200, height: 900, category: 'Kitchens', label: 'Kitchens · Calgary area', title: 'A kitchen made for the everyday.', caption: 'Scope: kitchen renovation. Design challenge: coordinate an inviting work zone with storage and durable finishes. Materials shown: white cabinetry, light counters and stainless appliances. Location: Calgary area.', alt: 'Completed Calgary-area kitchen renovation with white cabinets, counters and stainless steel appliances.' },
-  { image: falconLivingRoom, width: 1200, height: 900, category: 'Framing & renovations', label: 'Framing & renovations · Calgary area', title: 'Room to gather, room to live.', caption: 'Scope: main living-space renovation. Design challenge: connect living and dining areas while keeping the room comfortable for daily use. Finishes shown: fireplace surround, warm flooring and neutral surfaces. Location: Calgary area.', alt: 'Open-concept living and dining room renovation with a fireplace, seating and warm wood floors.' },
-  { image: falconDeck, width: 1200, height: 900, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'Outdoor space with a little more purpose.', caption: 'Scope: deck and backyard improvement. Design challenge: create a durable transition between the home and yard. Materials shown: wood deck boards and white railing. Location: Calgary area.', alt: 'Completed wood deck with white railings leading into a fenced Calgary backyard.' },
-  { image: falconExterior, width: 1200, height: 900, category: 'Garages & exteriors', label: 'Garages & exteriors · Calgary area', title: 'The first impression starts outside.', caption: 'Scope: residential exterior and entry work. Design challenge: coordinate the front approach, landscaping and garage-facing details. Finishes shown: stone, siding, planting and a wood garage door. Location: Calgary area.', alt: 'Finished Calgary-area residential front entry with landscaping, stone, siding and a wood garage door.' },
-  { image: patioPaversAerial, width: 4032, height: 2268, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A patio built for long evenings.', caption: 'Scope: patio paving and backyard construction. Design challenge: establish a useful outdoor surface beside garden beds and fencing. Materials shown: patterned paving stones and raised planting areas. Location: Calgary area.', alt: 'Newly installed patio pavers beside raised garden beds and a privacy fence in a Calgary backyard.' },
-  { image: patioPaversFinished, width: 3024, height: 3024, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A clean base for outdoor living.', caption: 'Scope: patio installation. Design challenge: create a clean connection between the paved area, fence and garden. Finish shown: patterned patio pavers. Location: Calgary area.', alt: 'Patterned patio pavers installed beside a backyard fence and raised garden bed in Calgary.' },
-  { image: patioPaversGarden, width: 4032, height: 2268, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'More room to step outside.', caption: 'Scope: backyard patio and garden-edge work. Design challenge: make outdoor circulation feel intentional around planting areas. Materials shown: patio pavers, raised garden beds and privacy fencing. Location: Calgary area.', alt: 'Completed Calgary-area backyard patio with pavers, raised garden bed and privacy fencing.' },
-  { image: frontLandscaping, width: 4000, height: 1800, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A low-maintenance first impression.', caption: 'Scope: front-yard landscaping. Design challenge: create a tidy, durable entry landscape with simple maintenance. Materials shown: decorative rock, river stones and evergreen shrubs. Location: Calgary area.', alt: 'Front-yard landscaping in Calgary with white decorative rock, river stones and shaped evergreen shrubs.' },
-  { image: compositeDeck, width: 4000, height: 1800, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A deck that feels like part of home.', caption: 'Scope: deck renovation. Design challenge: add a durable outdoor living surface that relates to the home. Materials shown: dark composite decking and white railings. Location: Calgary area.', alt: 'Dark composite deck with white railings beside a Calgary home.' },
-  { image: cedarFence, width: 4000, height: 1848, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A better boundary for the backyard.', caption: 'Scope: cedar privacy fence. Design challenge: establish a clean, useful backyard boundary. Material shown: cedar fencing. Location: Calgary area.', alt: 'New cedar privacy fence enclosing a sunny Calgary-area residential backyard.' },
+  { image: falconKitchen, width: 1360, height: 612, category: 'Kitchens', label: 'Kitchens · Calgary area', title: 'A kitchen made for the everyday.', caption: 'Scope: kitchen renovation. Design challenge: coordinate an inviting work zone with storage and durable finishes. Materials shown: white cabinetry, light counters and stainless appliances. Location: Calgary area.', alt: 'Completed Calgary-area kitchen renovation with white cabinets, counters and stainless steel appliances.' },
+  { image: falconLivingRoom, width: 768, height: 1020, category: 'Framing & renovations', label: 'Framing & renovations · Calgary area', title: 'Room to gather, room to live.', caption: 'Scope: main living-space renovation. Design challenge: connect living and dining areas while keeping the room comfortable for daily use. Finishes shown: fireplace surround, warm flooring and neutral surfaces. Location: Calgary area.', alt: 'Open-concept living and dining room renovation with a fireplace, seating and warm wood floors.' },
+  { image: falconDeck, width: 765, height: 1020, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'Outdoor space with a little more purpose.', caption: 'Scope: deck and backyard improvement. Design challenge: create a durable transition between the home and yard. Materials shown: wood deck boards and white railing. Location: Calgary area.', alt: 'Completed wood deck with white railings leading into a fenced Calgary backyard.' },
+  { image: falconExterior, width: 765, height: 1020, category: 'Garages & exteriors', label: 'Garages & exteriors · Calgary area', title: 'The first impression starts outside.', caption: 'Scope: residential exterior and entry work. Design challenge: coordinate the front approach, landscaping and garage-facing details. Finishes shown: stone, siding, planting and a wood garage door. Location: Calgary area.', alt: 'Finished Calgary-area residential front entry with landscaping, stone, siding and a wood garage door.' },
+  { image: patioPaversAerial, width: 2000, height: 1125, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A patio built for long evenings.', caption: 'Scope: patio paving and backyard construction. Design challenge: establish a useful outdoor surface beside garden beds and fencing. Materials shown: patterned paving stones and raised planting areas. Location: Calgary area.', alt: 'Newly installed patio pavers beside raised garden beds and a privacy fence in a Calgary backyard.' },
+  { image: patioPaversFinished, width: 2000, height: 2000, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A clean base for outdoor living.', caption: 'Scope: patio installation. Design challenge: create a clean connection between the paved area, fence and garden. Finish shown: patterned patio pavers. Location: Calgary area.', alt: 'Patterned patio pavers installed beside a backyard fence and raised garden bed in Calgary.' },
+  { image: patioPaversGarden, width: 2000, height: 1125, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'More room to step outside.', caption: 'Scope: backyard patio and garden-edge work. Design challenge: make outdoor circulation feel intentional around planting areas. Materials shown: patio pavers, raised garden beds and privacy fencing. Location: Calgary area.', alt: 'Completed Calgary-area backyard patio with pavers, raised garden bed and privacy fencing.' },
+  { image: frontLandscaping, width: 2000, height: 900, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A low-maintenance first impression.', caption: 'Scope: front-yard landscaping. Design challenge: create a tidy, durable entry landscape with simple maintenance. Materials shown: decorative rock, river stones and evergreen shrubs. Location: Calgary area.', alt: 'Front-yard landscaping in Calgary with white decorative rock, river stones and shaped evergreen shrubs.' },
+  { image: compositeDeck, width: 2000, height: 900, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A deck that feels like part of home.', caption: 'Scope: deck renovation. Design challenge: add a durable outdoor living surface that relates to the home. Materials shown: dark composite decking and white railings. Location: Calgary area.', alt: 'Dark composite deck with white railings beside a Calgary home.' },
+  { image: cedarFence, width: 2000, height: 924, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A better boundary for the backyard.', caption: 'Scope: cedar privacy fence. Design challenge: establish a clean, useful backyard boundary. Material shown: cedar fencing. Location: Calgary area.', alt: 'New cedar privacy fence enclosing a sunny Calgary-area residential backyard.' },
 ];
+
+function getImageDimensions(image: string) {
+  const item = galleryItems.find((galleryItem) => galleryItem.image === image);
+  return item ? { width: item.width, height: item.height } : { width: 1200, height: 900 };
+}
 
 const posts = legacyPosts;
 
@@ -464,7 +479,7 @@ const featuredReviews = [
   },
 ];
 
-const pageMeta: Record<string, { title: string; description: string; canonical?: string }> = {
+export const pageMeta: Record<string, { title: string; description: string; canonical?: string }> = {
   '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.', canonical: 'https://falconcontractinginc.com/' },
   '/services/basement-development': { title: 'Basement Development Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.', canonical: 'https://falconcontractinginc.com/services/basement-development' },
   '/services/secondary-suites': { title: 'Secondary Suites Calgary | Falcon Contracting', description: 'Build a thoughtful secondary suite in Calgary with practical layouts, durable finishes and a clear residential construction process.', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
@@ -495,7 +510,7 @@ type GuideContent = {
   relatedLinks: { label: string; href: string }[];
 };
 
-const guideContent: Record<string, GuideContent> = {
+export const guideContent: Record<string, GuideContent> = {
   'cost-of-load-bearing-wall-removal-in-calgary': {
     title: 'Load-Bearing Wall Costs Calgary | Falcon Contracting',
     canonical: 'https://falconcontractinginc.com/cost-of-load-bearing-wall-removal-in-calgary',
@@ -853,7 +868,7 @@ function Header() {
           <Link href="/contact" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-contact">Contact us</Link>
         </nav>
         <div className="flex items-center gap-4">
-          <a href={phoneHref} className="hidden items-center gap-2 text-sm font-bold tracking-wider text-[hsl(var(--foreground))] transition-colors hover:text-[hsl(var(--primary))] xl:flex" data-testid="link-header-phone"><Phone size={16} className="text-[hsl(var(--primary))]" /> {phone}</a>
+          <a href={phoneHref} onClick={() => trackFalconEvent('phone_click', { location: 'header' })} className="hidden items-center gap-2 text-sm font-bold tracking-wider text-[hsl(var(--foreground))] transition-colors hover:text-[hsl(var(--primary))] xl:flex" data-testid="link-header-phone"><Phone size={16} className="text-[hsl(var(--primary))]" /> {phone}</a>
           <button type="button" onClick={() => { setContactOpen(!contactOpen); setServicesOpen(false); }} className={`hidden items-center gap-2 px-6 py-3 text-[11px] font-extrabold uppercase tracking-[.15em] transition-transform hover:-translate-y-0.5 md:flex ${contactOpen ? 'bg-[hsl(var(--card))] text-[hsl(var(--foreground))]' : 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]'}`} aria-expanded={contactOpen} aria-haspopup="dialog" data-testid="button-header-quote">{contactOpen ? 'Close form' : 'Quick Quote'} <ArrowUpRight size={14} /></button>
           <button type="button" onClick={() => setOpen(!open)} className="p-2 lg:hidden text-[hsl(var(--primary))]" aria-label={open ? 'Close menu' : 'Open menu'} data-testid="button-mobile-menu">{open ? <X size={24} /> : <Menu size={24} />}</button>
         </div>
@@ -909,6 +924,7 @@ function QuickQuoteForm({ idPrefix }: { idPrefix: string }) {
       return;
     }
     setError(false);
+    trackFalconEvent('quick_quote_submit', { location: idPrefix, projectType: String(form.get('projectType') ?? '') });
   };
 
   if (submitted) {
@@ -942,6 +958,8 @@ function Footer() {
             {primaryServices.map(service => (
                <Link key={service.slug} href={`/services/${service.slug}`} className="transition-colors hover:text-[hsl(var(--primary))]" data-testid={`link-footer-${service.slug}`}>{service.title}</Link>
             ))}
+            <Link href="/services/kitchens-bathrooms" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-kitchens-bathrooms">Kitchen & bathroom renovations</Link>
+            <Link href="/services/roofing" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-roofing">Roofing</Link>
             <Link href="/gallery" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-gallery">Gallery</Link>
              <Link href="/about" className="transition-colors hover:text-[hsl(var(--primary))]">About Falcon</Link>
             <Link href="/contact" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-contact-page">Contact us</Link>
@@ -950,8 +968,8 @@ function Footer() {
         <div>
           <p className="eyebrow mb-6">Talk to Falcon</p>
           <div className="grid gap-5 text-sm font-medium">
-            <a href={phoneHref} className="flex items-center gap-3 text-lg transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-phone"><Phone size={18} className="text-[hsl(var(--primary))]" /> {phone}</a>
-            <a href={emailHref} className="flex items-center gap-3 transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-email"><Mail size={18} className="shrink-0 text-[hsl(var(--primary))]" /> {email}</a>
+            <a href={phoneHref} onClick={() => trackFalconEvent('phone_click', { location: 'footer' })} className="flex items-center gap-3 text-lg transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-phone"><Phone size={18} className="text-[hsl(var(--primary))]" /> {phone}</a>
+            <a href={emailHref} onClick={() => trackFalconEvent('email_click', { location: 'footer' })} className="flex items-center gap-3 transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-email"><Mail size={18} className="shrink-0 text-[hsl(var(--primary))]" /> {email}</a>
             <p className="flex items-start gap-3 leading-relaxed text-[hsl(var(--muted-foreground))]"><MapPin size={18} className="mt-1 shrink-0 text-[hsl(var(--primary))]" />{address}</p>
             <Link href="/contact" className="mt-3 inline-flex w-fit items-center gap-2 border-b-2 border-[hsl(var(--primary))] pb-1 text-sm font-bold uppercase tracking-wider text-[hsl(var(--primary))]" data-testid="link-footer-contact">Start a project <ArrowRight size={15} /></Link>
           </div>
@@ -985,7 +1003,7 @@ function PhotoLightbox({ photo, onClose }: { photo: typeof galleryItems[number];
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 md:p-10" role="dialog" aria-modal="true" aria-label={`Enlarged photo: ${photo.title}`} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <button type="button" onClick={onClose} className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:right-8 md:top-8" aria-label="Close photo" data-testid="button-lightbox-close"><X size={24} /></button>
       <div className="relative flex max-h-full max-w-full flex-col">
-        <img src={photo.image} alt={photo.alt} width={photo.width} height={photo.height} className="max-h-[85vh] w-auto max-w-full object-contain" />
+          <img src={photo.image} alt={photo.alt} width={photo.width} height={photo.height} decoding="async" className="max-h-[85vh] w-auto max-w-full object-contain" />
         <div className="mt-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <p className="font-display text-xl text-white md:text-2xl">{photo.title}</p>
           <p className="font-mono-brand text-[10px] uppercase tracking-[.15em] text-white/60">{photo.label}</p>
@@ -1004,7 +1022,7 @@ function CtaBand() {
         </div>
         <h2 className="mb-6 font-display text-4xl font-medium tracking-tight md:text-5xl">Ready to talk details?</h2>
         <p className="mx-auto mb-10 max-w-lg text-base leading-relaxed text-[hsl(var(--muted-foreground))]">Tell us about your home, your ideas, and the space you're looking to change. We’ll help you find a clear, practical next step.</p>
-        <Link href="/contact" className="inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-8 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-1">Start the conversation <ArrowRight size={16} /></Link>
+         <Link href="/contact" onClick={() => trackFalconEvent('quote_cta_click', { location: 'cta_band' })} className="inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-8 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-1">Start the conversation <ArrowRight size={16} /></Link>
       </div>
     </section>
   );
@@ -1070,7 +1088,7 @@ function Home() {
               </h1>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Falcon Contracting specializes in home renovations, basements, landscaping, and garages. We build practical spaces that work for the people living in them.</p>
               <div className="mt-12 flex flex-wrap items-center gap-6">
-                <Link href="/contact" className="inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-8 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-1" data-testid="button-home-hero-cta">Request a Calgary quote <ArrowUpRight size={15} /></Link>
+                <Link href="/contact" onClick={() => trackFalconEvent('quote_cta_click', { location: 'home_hero' })} className="inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-8 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-1" data-testid="button-home-hero-cta">Request a Calgary quote <ArrowUpRight size={15} /></Link>
                 <a href="#services" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.14em] text-[hsl(var(--foreground))]" data-testid="link-hero-services">See what we build <ArrowDownRight size={15} className="text-[hsl(var(--primary))]" /></a>
               </div>
             </div>
@@ -1093,6 +1111,29 @@ function Home() {
                 ['Home renovations', 'home-renovations'], ['Kitchen renovations', 'kitchen-renovations'], ['Bathroom renovations', 'bathroom-renovations'], ['Basement development', 'basement-development'],
                 ['Home additions', 'home-additions'], ['Secondary suites', 'secondary-suites'], ['Load-bearing wall removal', 'load-bearing-wall-removal'],
               ].map(([label, slug]) => <Link key={slug} href={`/services/${slug}`} className="group flex items-center justify-between border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-5 py-4 text-sm font-semibold transition-colors hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]">{label}<ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></Link>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="service-area" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.45)] py-16 md:py-20">
+          <div className="container-wide grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
+            <div>
+              <p className="eyebrow mb-5">Calgary service area</p>
+              <h2 className="font-display text-4xl font-medium leading-tight md:text-5xl">Residential projects planned around Calgary homes.</h2>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-3">
+              <div className="border-l border-[hsl(var(--primary)/.55)] pl-5">
+                <h3 className="font-display text-xl">Calgary homeowners</h3>
+                <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Renovations, basements, suites and exterior work shaped around the existing property.</p>
+              </div>
+              <div className="border-l border-[hsl(var(--primary)/.55)] pl-5">
+                <h3 className="font-display text-xl">Discovery Ridge SW</h3>
+                <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">A Calgary-based company with a direct conversation from the first call to the final walkthrough.</p>
+              </div>
+              <div className="border-l border-[hsl(var(--primary)/.55)] pl-5">
+                <h3 className="font-display text-xl">Surrounding communities</h3>
+                <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Ask about your property location, access conditions and the right next step for the scope.</p>
+              </div>
             </div>
           </div>
         </section>
@@ -1190,7 +1231,7 @@ function Home() {
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {galleryItems.slice(0, 4).map((item, idx) => (
                 <Link key={idx} href="/gallery" className="group relative aspect-[4/5] overflow-hidden bg-[hsl(var(--card))]">
-                  <img src={item.image} alt={item.alt} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <div className="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                     <p className="font-display text-lg text-white">{item.title}</p>
@@ -1212,7 +1253,14 @@ function ServicePage({ slug }: { slug: string }) {
   const service = services.find((s) => s.slug === slug);
   if (!service) return <NotFound />;
   const content = serviceContent[slug];
-  const displayTitle = slug === 'kitchens-bathrooms' ? 'Kitchen & bathroom renovations Calgary' : service.title;
+  const displayTitle = ({
+    'basement-development': 'Calgary basement development',
+    garages: 'Calgary garage construction',
+    landscaping: 'Calgary landscaping construction',
+    framing: 'Calgary framing contractor',
+    roofing: 'Calgary roofing contractor',
+    'kitchens-bathrooms': 'Kitchen & bathroom renovations Calgary',
+  } as Record<string, string>)[slug] || `Calgary ${service.title.toLowerCase()}`;
   const legacyPageKey: Record<string, 'renovation' | 'landscaping-service' | 'detached-garage-calgary'> = {
     'home-renovations': 'renovation',
     landscaping: 'landscaping-service',
@@ -1250,7 +1298,7 @@ function ServicePage({ slug }: { slug: string }) {
                 ]).map((section) => <div key={section.title} className="border-l border-[hsl(var(--primary)/.55)] pl-6"><h3 className="font-display text-2xl font-medium">{section.title}</h3><p className="mt-3 text-base leading-7 text-[hsl(var(--muted-foreground))]">{section.body}</p></div>)}
               </div>
               {content && <div className="mt-10 border-t border-[hsl(var(--border))] pt-8"><p className="eyebrow mb-5">Project scope can include</p><div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">{content.scope.map((item) => <div key={item} className="flex items-start gap-3 text-sm"><Check size={16} className="mt-0.5 shrink-0 text-[hsl(var(--primary))]" /><span>{item}</span></div>)}</div></div>}
-              <Link href="/contact" className="mt-10 inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]" data-testid={`link-${slug}-discuss-project`}>Discuss your project <ArrowUpRight size={15} /></Link>
+              <Link href="/contact" onClick={() => trackFalconEvent('quote_cta_click', { location: `service_${slug}` })} className="mt-10 inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]" data-testid={`link-${slug}-discuss-project`}>Discuss your project <ArrowUpRight size={15} /></Link>
             </div>
           </div>
         </section>
@@ -1262,7 +1310,7 @@ function ServicePage({ slug }: { slug: string }) {
             </div>
           </section>
         )}
-        {content?.gallery?.length ? <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide"><p className="eyebrow mb-5">Related work</p><h2 className="font-display text-3xl font-medium">A look at the details.</h2><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{content.gallery.map((item) => <figure key={item.alt} className="overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]"><img src={item.image} alt={item.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" /><figcaption className="p-4 font-mono-brand text-[10px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{item.label}</figcaption></figure>)}</div></div></section> : null}
+         {content?.gallery?.length ? <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide"><p className="eyebrow mb-5">Related work</p><h2 className="font-display text-3xl font-medium">A look at the details.</h2><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{content.gallery.map((item) => { const dimensions = getImageDimensions(item.image); return <figure key={item.alt} className="overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]"><img src={item.image} alt={item.alt} width={dimensions.width} height={dimensions.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" /><figcaption className="p-4 font-mono-brand text-[10px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{item.label}</figcaption></figure>; })}</div></div></section> : null}
         {content?.faqs && <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide max-w-4xl"><p className="eyebrow mb-5">Questions Calgary homeowners ask</p><h2 className="font-display text-3xl font-medium md:text-4xl">Frequently asked questions.</h2><div className="mt-8 grid gap-4">{content.faqs.map((faq) => <article key={faq.question} className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><h3 className="font-display text-xl">{faq.question}</h3><p className="mt-3 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{faq.answer}</p></article>)}</div></div></section>}
         <section className="border-t border-[hsl(var(--border))] py-16 md:py-20">
           <div className="container-wide grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-center">
@@ -1568,7 +1616,7 @@ function Gallery() {
             </div>
             {visibleItems.length > 0 ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {visibleItems.map((item, index) => (
-                <div key={item.label} className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}>
+                 <div key={`${item.label}-${index}`} className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}>
                   <button type="button" onClick={() => setSelectedPhoto(item)} className={`group relative block w-full overflow-hidden bg-[hsl(var(--card))] text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[hsl(var(--primary))] ${index === 0 ? 'min-h-[400px]' : 'min-h-[300px]'}`} aria-label={`View ${item.title} larger`} data-testid={`button-gallery-photo-${index}`}>
                     <img src={item.image} alt={item.alt} width={item.width} height={item.height} loading={index === 0 ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
@@ -1613,6 +1661,7 @@ function Contact() {
       return;
     }
     setErrors([]);
+    trackFalconEvent('project_inquiry_submit', { projectType: String(form.get('projectType') ?? ''), propertyLocation: String(form.get('propertyLocation') ?? '') });
   };
 
   return (
@@ -1801,11 +1850,15 @@ function Router() {
   );
 }
 
-function App() {
+function App({ staticLocation }: { staticLocation?: string } = {}) {
+  const staticLocationHook: BaseLocationHook | undefined = staticLocation
+    ? () => [staticLocation, () => undefined]
+    : undefined;
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} hook={staticLocationHook}>
           <Router />
         </WouterRouter>
         <Toaster />
