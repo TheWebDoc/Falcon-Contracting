@@ -812,7 +812,7 @@ function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-[hsl(var(--border))] bg-[hsl(var(--background)/.95)] backdrop-blur-lg">
       <div className="container-wide relative flex h-20 items-center justify-between gap-5">
-        <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-90" data-testid="link-header-logo">
+        <Link href="/" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })} className="flex items-center gap-3 transition-opacity hover:opacity-90" data-testid="link-header-logo" aria-label="Go to Falcon Contracting homepage">
           <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="48" height="48" className="h-11 w-11 rounded-full border-2 border-[hsl(var(--primary))] object-cover object-top" data-testid="img-header-logo" />
           <span className="hidden text-xs font-bold uppercase tracking-[.2em] text-[hsl(var(--foreground))] sm:block">Falcon<br /><span className="font-mono-brand font-normal tracking-[.1em] text-[hsl(var(--muted-foreground))]">Contracting Inc.</span></span>
         </Link>
