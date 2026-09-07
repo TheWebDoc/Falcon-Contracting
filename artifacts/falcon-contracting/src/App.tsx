@@ -1738,7 +1738,7 @@ function Contact() {
                   
                   <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
                     Project type <span className="text-[hsl(var(--primary))]">*</span>
-                    <select name="projectType" defaultValue="" className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('projectType') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-project-type">
+                    <select name="projectType" defaultValue="" required className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('projectType') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-project-type">
                       <option value="" disabled>Select a service</option>
                       {primaryServices.map((service) => <option key={service.slug} value={service.title}>{service.title}</option>)}
                     </select>
@@ -1771,7 +1771,7 @@ function Contact() {
                   
                   <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
                     Tell us about the project <span className="text-[hsl(var(--primary))]">*</span>
-                    <textarea name="message" rows={5} placeholder="What are you hoping to change?" className={`resize-y border bg-[hsl(var(--background))] px-4 py-3 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('message') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="textarea-project-message" />
+                    <textarea name="message" rows={5} required placeholder="What are you hoping to change?" className={`resize-y border bg-[hsl(var(--background))] px-4 py-3 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('message') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="textarea-project-message" />
                   </label>
                   <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
                     Project photos <span className="font-normal normal-case tracking-normal text-[hsl(var(--muted-foreground))]">(optional)</span>
@@ -1815,6 +1815,9 @@ function LegacyRedirect({ to }: { to: string }) {
 function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
   const [location] = useLocation();
   const serviceSlug = location.replace('/services/', '');
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [location]);
   return (
     <ErrorBoundary resetKey={location}>
       <Switch>
