@@ -1,0 +1,1 @@
+- [External mail hostname](external-mail-hostname.md) — Use the hosting server hostname for secure mail clients; the branded mail hostname has a certificate mismatch.
