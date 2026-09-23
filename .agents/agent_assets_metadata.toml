@@ -56,3 +56,17 @@ mtime_ms = 1788796942198
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/a85fc8d0-4a2e-4d3a-a83c-2cd5ac8d8935/255aca03-52b8-411c-bf13-234d18213dc7"
 storage_version_token = "1788796949334436"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "uKbkkJO4p4Lunh5lI9Ki2"
+uri = "file://falcon-contracting-netlify-seo-fixes-2026-09-23.zip"
+type = "unspecified"
+title = "Falcon Contracting Netlify SEO package"
+description = "Final Netlify upload package with the merged SEO updates, 104 prerendered pages, sitemap, robots.txt, Google Search Console verification, and both Netlify forms."
+logical_id = "f4017371-e596-4868-a1f5-ef121fdb2187"
+content_hash = "sha256:35d2afda50ebd57e46361b013b785aadb2bb2d22ed8f64d5072912b35f660b41"
+size = 6824983
+mtime_ms = 1790196601124
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/f4017371-e596-4868-a1f5-ef121fdb2187/fbd0a8d3-39c0-41a9-813a-614fa07e5c83"
+storage_version_token = "1790196609498588"
+content_type = "application/octet-stream"
