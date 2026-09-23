@@ -301,17 +301,24 @@ export const serviceSeo: Record<string, { title: string; canonical: string }> = 
   'load-bearing-wall-removal': { title: 'Load-Bearing Wall Removal Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/load-bearing-wall-removal' },
   'bathroom-renovations': { title: 'Bathroom Renovation Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/bathroom-renovations' },
   'home-additions': { title: 'Home Addition Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/home-additions' },
-  'basement-development': { title: 'Calgary Basement Development Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-development' },
+  'basement-development': { title: 'Basement Development Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-development' },
   'basement-finishing': { title: 'Calgary Basement Finishing Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-finishing' },
   'secondary-suites': { title: 'Secondary Suite Builders in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
   'basement-renovations': { title: 'Basement Renovations in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-renovations' },
   'basement-framing': { title: 'Basement Framing Contractors in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-framing' },
-  garages: { title: 'Custom Garage Builders in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garages' },
-  'detached-garage-builds': { title: 'Detached Garage Builds in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/detached-garage-builds' },
+  garages: { title: 'Garage Construction in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garages' },
+  'detached-garage-builds': { title: 'Detached Garage Builds Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/detached-garage-builds' },
   'garage-renovations': { title: 'Custom Garage Renovations in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garage-renovations' },
   'garage-framing': { title: 'Garage Framing Contractors in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garage-framing' },
-  'accessory-residential-buildings': { title: 'Calgary Accessory Residential Buildings | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/accessory-residential-buildings' },
+  'accessory-residential-buildings': { title: 'Accessory Residential Buildings Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/accessory-residential-buildings' },
   'kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
+  landscaping: { title: 'Landscaping Construction in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/landscaping' },
+  'custom-pergolas': { title: 'Custom Pergola Builders Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/custom-pergolas' },
+  'concrete-services': { title: 'Concrete Contractors in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/concrete-services' },
+  'retaining-walls': { title: 'Retaining Wall Builders Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/retaining-walls' },
+  'paving-stones': { title: 'Paving Stone Installation Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/paving-stones' },
+  'fence-installations': { title: 'Fence Installation in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/fence-installations' },
+  'deck-building': { title: 'Custom Deck Builders in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/deck-building' },
 };
 
 const extendService = (slug: string, details: Omit<typeof serviceContent[string], 'intro' | 'sections' | 'scope'> & { sections?: { title: string; body: string }[] }) => {
@@ -465,12 +472,12 @@ const featuredReviews = [
 
 export const pageMeta: Record<string, { title: string; description: string; canonical?: string }> = {
   '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.', canonical: 'https://falconcontractinginc.com/' },
-  '/services/basement-development': { title: 'Basement Development Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.', canonical: 'https://falconcontractinginc.com/services/basement-development' },
+  '/services/basement-development': { title: 'Basement Development Services Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.', canonical: 'https://falconcontractinginc.com/services/basement-development' },
   '/services/secondary-suites': { title: 'Secondary Suites Calgary | Falcon Contracting', description: 'Build a thoughtful secondary suite in Calgary with practical layouts, durable finishes and a clear residential construction process.', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
   '/services/home-renovations': { title: 'Home Renovation Services Calgary | Falcon Contracting', description: 'Improve the way your Calgary home works with careful renovation planning, direct communication and dependable residential construction.', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
   '/services/kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', description: 'Plan Calgary kitchen and bathroom renovations around layouts, cabinetry, countertops, tile, fixtures, lighting and practical storage upgrades.', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
-  '/services/garages': { title: 'Garage Construction Calgary | Falcon Contracting', description: 'Add useful, durable garage space to your Calgary property with a construction approach shaped around storage, access and everyday use.', canonical: 'https://falconcontractinginc.com/services/garages' },
-  '/services/landscaping': { title: 'Landscaping Construction Calgary | Falcon', description: 'Complete your Calgary property with practical landscaping construction, outdoor spaces, hard-working surfaces and details built for local seasons.', canonical: 'https://falconcontractinginc.com/services/landscaping' },
+  '/services/garages': { title: 'Garage Construction in Calgary | Falcon Contracting', description: 'Add useful, durable garage space to your Calgary property with a construction approach shaped around storage, access and everyday use.', canonical: 'https://falconcontractinginc.com/services/garages' },
+  '/services/landscaping': { title: 'Landscaping Construction in Calgary | Falcon Contracting', description: 'Complete your Calgary property with practical landscaping construction, outdoor spaces, hard-working surfaces and details built for local seasons.', canonical: 'https://falconcontractinginc.com/services/landscaping' },
   '/services/framing': { title: 'Framing Contractor Calgary | Falcon Contracting', description: 'Start your residential construction project with accurate, dependable framing for basements, suites, renovations and additions in Calgary.', canonical: 'https://falconcontractinginc.com/services/framing' },
   '/services/roofing': { title: 'Roofing Contractor Calgary | Falcon Contracting', description: 'Protect your Calgary home with dependable residential roofing work, clear scope and careful installation from Falcon Contracting.', canonical: 'https://falconcontractinginc.com/services/roofing' },
   '/blog': { title: 'Calgary Home Renovation Ideas Blog | Falcon Contracting', description: 'Read practical Calgary renovation advice about basement costs, secondary suites, structural walls, kitchens and roof damage after hail.', canonical: 'https://falconcontractinginc.com/blog' },
@@ -1084,7 +1091,7 @@ function Home() {
         {/* HERO */}
         <section className="relative min-h-[720px] overflow-hidden border-b border-[hsl(var(--border))] py-16 md:min-h-[790px] md:py-20">
           <div className="pointer-events-none absolute inset-0">
-            <img src={heroLivingRoom} alt="" width="768" height="1020" loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover object-[center_58%]" data-testid="img-home-hero" />
+            <img src={heroLivingRoom} alt="Calgary home renovation living room with a fireplace and warm wood flooring." width="768" height="1020" loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover object-[center_58%]" data-testid="img-home-hero" />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--background)/.98)_0%,hsl(var(--background)/.91)_34%,hsl(var(--background)/.62)_68%,hsl(var(--background)/.48)_100%)]" />
             <div className="absolute inset-0 bg-[hsl(var(--background)/.16)]" />
           </div>
