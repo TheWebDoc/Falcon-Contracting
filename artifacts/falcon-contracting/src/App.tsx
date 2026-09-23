@@ -296,11 +296,11 @@ const serviceContent: Record<string, {
 };
 
 export const serviceSeo: Record<string, { title: string; canonical: string }> = {
-  'home-renovations': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
-  'kitchen-renovations': { title: 'Calgary Kitchen Renovation Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchen-renovations' },
-  'load-bearing-wall-removal': { title: 'Calgary Load-Bearing Wall Removal | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/load-bearing-wall-removal' },
-  'bathroom-renovations': { title: 'Calgary Bathroom Renovation Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/bathroom-renovations' },
-  'home-additions': { title: 'Calgary Home Addition Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/home-additions' },
+  'home-renovations': { title: 'Home Renovation Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
+  'kitchen-renovations': { title: 'Kitchen Renovation Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchen-renovations' },
+  'load-bearing-wall-removal': { title: 'Load-Bearing Wall Removal Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/load-bearing-wall-removal' },
+  'bathroom-renovations': { title: 'Bathroom Renovation Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/bathroom-renovations' },
+  'home-additions': { title: 'Home Addition Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/home-additions' },
   'basement-development': { title: 'Calgary Basement Development Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-development' },
   'basement-finishing': { title: 'Calgary Basement Finishing Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-finishing' },
   'secondary-suites': { title: 'Secondary Suite Builders in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
@@ -467,7 +467,7 @@ export const pageMeta: Record<string, { title: string; description: string; cano
   '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.', canonical: 'https://falconcontractinginc.com/' },
   '/services/basement-development': { title: 'Basement Development Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.', canonical: 'https://falconcontractinginc.com/services/basement-development' },
   '/services/secondary-suites': { title: 'Secondary Suites Calgary | Falcon Contracting', description: 'Build a thoughtful secondary suite in Calgary with practical layouts, durable finishes and a clear residential construction process.', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
-  '/services/home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting', description: 'Improve the way your Calgary home works with careful renovation planning, direct communication and dependable residential construction.', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
+  '/services/home-renovations': { title: 'Home Renovation Services Calgary | Falcon Contracting', description: 'Improve the way your Calgary home works with careful renovation planning, direct communication and dependable residential construction.', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
   '/services/kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', description: 'Plan Calgary kitchen and bathroom renovations around layouts, cabinetry, countertops, tile, fixtures, lighting and practical storage upgrades.', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
   '/services/garages': { title: 'Garage Construction Calgary | Falcon Contracting', description: 'Add useful, durable garage space to your Calgary property with a construction approach shaped around storage, access and everyday use.', canonical: 'https://falconcontractinginc.com/services/garages' },
   '/services/landscaping': { title: 'Landscaping Construction Calgary | Falcon', description: 'Complete your Calgary property with practical landscaping construction, outdoor spaces, hard-working surfaces and details built for local seasons.', canonical: 'https://falconcontractinginc.com/services/landscaping' },
