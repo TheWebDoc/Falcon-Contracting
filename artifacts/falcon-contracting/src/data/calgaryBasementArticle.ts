@@ -74,7 +74,7 @@ export const calgaryBasementArticleBody = `
 
 <p>A full basement build is a complex puzzle requiring framers, plumbers, electricians, and drywallers. If they aren't working in perfect sequence, your project will stall.</p>
 
-<p>When comparing contractors, look for a team that offers a coordinated process, transparent trade scheduling, and a clear change-order policy. For Calgary homeowners looking for a seamless start-to-finish transformation, Falcon Contracting handles everything from professional <a href="/services/basement-framing">basement framing</a>—which sets the stage for a durable build—through to the final coat of paint.</p>
+<p>When comparing contractors, look for a team that offers a coordinated process, transparent trade scheduling, and a clear change-order policy. For Calgary homeowners planning a start-to-finish transformation, Falcon Contracting Inc. can discuss the full <a href="/services/basement-development">basement development</a> scope, from planning and framing within the larger build through final finishes.</p>
 
 <p>Taking the time to assess your moisture risks, pull the right permits, budget for hidden surprises, and choose durable materials will result in a lower level that feels just as inviting as your main floor.</p>
 

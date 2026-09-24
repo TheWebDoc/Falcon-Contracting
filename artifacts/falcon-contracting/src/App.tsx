@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter, type BaseLocationHook } from 'wouter';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight, Clock3, Hammer, House, Mail, MapPin, Menu, Phone, Quote, Ruler, ShieldCheck, Star, StarHalf, X, ExternalLink } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight, Clock3, Hammer, House, Mail, MapPin, Menu, Phone, Ruler, ShieldCheck, Star, X, ExternalLink } from 'lucide-react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -31,7 +31,7 @@ const phone = '587-435-7321';
 const phoneHref = 'tel:+15874357321';
 const email = 'info@falconcontractinginc.com';
 const emailHref = `mailto:${email}`;
-const address = '20 Discovery Ridge Close SW #421, Calgary, AB T3H 5X4';
+const reviewSearchUrl = 'https://www.google.com/search?q=Falcon+Contracting+Inc.+Calgary+reviews';
 
 type FalconEventDetails = Record<string, string | undefined>;
 
@@ -48,9 +48,10 @@ const primaryServices = [
     slug: 'home-renovations', title: 'Home renovations', short: 'Careful improvements, load-bearing walls, kitchens, bathrooms, and additions.', number: '01', icon: Hammer,
     subservices: [
       { slug: 'kitchen-renovations', title: 'Kitchen renovations', short: 'Functional kitchen transformations planned around daily life.', number: '01.1' },
-      { slug: 'load-bearing-wall-removal', title: 'Load-bearing wall removal', short: 'Structural openings coordinated from planning through finishing.', number: '01.2' },
-      { slug: 'bathroom-renovations', title: 'Bathroom renovations', short: 'Durable, carefully finished bathrooms built for everyday use.', number: '01.3' },
+      { slug: 'bathroom-renovations', title: 'Bathroom renovations', short: 'Durable, carefully finished bathrooms built for everyday use.', number: '01.2' },
+      { slug: 'load-bearing-wall-removal', title: 'Load-bearing wall removal', short: 'Structural openings coordinated from planning through finishing.', number: '01.3' },
       { slug: 'home-additions', title: 'Home additions', short: 'Thoughtful additions that expand the way your home works.', number: '01.4' },
+      { slug: 'accessory-residential-buildings', title: 'Accessory residential buildings', short: 'Backyard, garden and garage suites considered alongside the home and property.', number: '01.5' },
     ],
   },
   {
@@ -59,7 +60,6 @@ const primaryServices = [
       { slug: 'basement-finishing', title: 'Basement finishing', short: 'Complete unfinished square footage with a coordinated construction plan.', number: '02.1' },
       { slug: 'secondary-suites', title: 'Secondary suites', short: 'Practical, code-conscious spaces designed for family or tenants.', number: '02.2' },
       { slug: 'basement-renovations', title: 'Basement renovations', short: 'Rework an existing basement for better function, comfort, and flow.', number: '02.3' },
-      { slug: 'basement-framing', title: 'Basement framing', short: 'Accurate framing that establishes a reliable base for the work ahead.', number: '02.4' },
     ],
   },
   {
@@ -67,28 +67,24 @@ const primaryServices = [
     subservices: [
       { slug: 'detached-garage-builds', title: 'Detached garage builds', short: 'Complete detached garages planned for vehicles, storage, and access.', number: '03.1' },
       { slug: 'garage-renovations', title: 'Garage renovations', short: 'Upgrade existing garage space for better performance and usability.', number: '03.2' },
-      { slug: 'garage-framing', title: 'Garage framing', short: 'Straight, dependable framing for new and expanded garage structures.', number: '03.3' },
-      { slug: 'accessory-residential-buildings', title: 'Accessory residential buildings', short: 'Purpose-built backyard structures that complement the property.', number: '03.4' },
+      { slug: 'garage-flooring', title: 'Epoxy garage flooring', short: 'A practical garage floor coating planned around preparation, use and upkeep.', number: '03.3' },
     ],
   },
   {
-    slug: 'landscaping', title: 'Landscaping', short: 'Concrete work, fences, decks, retaining walls, and paving stones.', number: '04', icon: Ruler,
+    slug: 'landscaping', title: 'Landscaping', short: 'Retaining walls, paving stones, fences, and decks.', number: '04', icon: Ruler,
     subservices: [
-      { slug: 'custom-pergolas', title: 'Custom pergolas', short: 'Defined outdoor spaces with shade, structure, and architectural character.', number: '04.1' },
-      { slug: 'concrete-services', title: 'Concrete services', short: 'Durable concrete surfaces prepared for Calgary conditions.', number: '04.2' },
-      { slug: 'retaining-walls', title: 'Retaining walls', short: 'Well-planned walls that manage grade changes and shape the yard.', number: '04.3' },
-      { slug: 'paving-stones', title: 'Paving stones', short: 'Carefully prepared patios and walkways with a clean, lasting finish.', number: '04.4' },
-      { slug: 'fence-installations', title: 'Fence installations', short: 'Straight, durable fencing that improves privacy and defines the property.', number: '04.5' },
-      { slug: 'deck-building', title: 'Deck building', short: 'Outdoor living spaces built for gathering, access, and long-term use.', number: '04.6' },
+      { slug: 'retaining-walls', title: 'Retaining walls', short: 'Well-planned walls that manage grade changes and shape the yard.', number: '04.1' },
+      { slug: 'paving-stones', title: 'Paving stones', short: 'Carefully prepared patios and walkways with a clean, lasting finish.', number: '04.2' },
+      { slug: 'fence-installations', title: 'Fence installations', short: 'Straight, durable fencing that improves privacy and defines the property.', number: '04.3' },
+      { slug: 'deck-building', title: 'Deck building', short: 'Outdoor living spaces built for gathering, access, and long-term use.', number: '04.4' },
     ],
   },
 ];
 
 const legacyServices = [
-  { slug: 'secondary-suites', title: 'Secondary suites', short: 'Thoughtful, code-conscious spaces that work for family or tenants.', number: '05', icon: ShieldCheck },
-  { slug: 'kitchens-bathrooms', title: 'Kitchens & bathrooms', short: 'Hard-working rooms, resolved down to the last finish.', number: '06', icon: Ruler },
-  { slug: 'framing', title: 'Framing', short: 'A straight, considered structure for the work that follows.', number: '07', icon: Hammer },
-  { slug: 'roofing', title: 'Roofing', short: 'Dependable protection, installed with an eye for the details.', number: '08', icon: ShieldCheck },
+  { slug: 'kitchens-bathrooms', title: 'Kitchens & bathrooms', short: 'Hard-working rooms, resolved down to the last finish.', number: '05', icon: Ruler },
+  { slug: 'framing', title: 'Framing', short: 'A straight, considered structure for the work that follows.', number: '06', icon: Hammer },
+  { slug: 'roofing', title: 'Roofing', short: 'Dependable protection, installed with an eye for the details.', number: '07', icon: ShieldCheck },
 ];
 
 const subservices = primaryServices.flatMap((service) => service.subservices.map((subservice) => ({ ...subservice, icon: service.icon, parentSlug: service.slug, parentTitle: service.title })));
@@ -132,9 +128,9 @@ const serviceContent: Record<string, {
     intro: 'Construction-minded landscaping that makes outdoor areas more useful, durable and connected to the home.',
     sections: [
       { title: 'Outdoor work made for Calgary conditions', body: 'Exterior improvements need to manage weather, drainage, movement and everyday use—not simply look finished on installation day. We consider the base, materials and site conditions that help outdoor construction hold up.' },
-      { title: 'A complete property, beyond the front door', body: 'Concrete work, fences, decks, retaining walls and paving stones can define how a property functions. Falcon brings these pieces into a practical scope so paths, boundaries, gathering areas and grade changes feel intentional together.' },
+      { title: 'A complete property, beyond the front door', body: 'Fences, decks, retaining walls and paving stones can define how a property functions. Falcon brings these pieces into a practical scope so paths, boundaries, gathering areas and grade changes feel intentional together.' },
     ],
-    scope: ['Concrete work', 'Fences and privacy structures', 'Deck construction', 'Retaining walls', 'Paving stones and patios', 'Construction-focused landscaping'],
+    scope: ['Fences and privacy structures', 'Deck construction', 'Retaining walls', 'Paving stones and patios', 'Construction-focused landscaping'],
   },
   'kitchen-renovations': {
     intro: 'Kitchen renovations shaped around movement, storage, durable finishes, and the way your household uses the room every day.',
@@ -215,6 +211,14 @@ const serviceContent: Record<string, {
       { title: 'Upgrade function without unnecessary work', body: 'Targeted changes can improve organization, weather protection, workshop use, and everyday access while making practical use of the existing structure.' },
     ],
     scope: ['Existing-condition review', 'Framing repairs', 'Door and opening changes', 'Interior wall upgrades', 'Storage improvements', 'Exterior repairs'],
+  },
+  'garage-flooring': {
+    intro: 'Epoxy garage flooring that makes an existing garage easier to clean and use, with the coating approach selected for the condition of the concrete.',
+    sections: [
+      { title: 'Start with the slab', body: 'The condition of the existing concrete, moisture, cracks and previous coatings should be assessed before recommending a floor system. Surface preparation matters as much as the final colour or finish.' },
+      { title: 'A floor matched to the garage', body: 'Traffic, seasonal moisture and the way the space is used guide coating and finish decisions. Discuss your garage with us to determine an appropriate scope and maintenance expectations.' },
+    ],
+    scope: ['Existing concrete assessment', 'Surface preparation', 'Crack and coating review', 'Epoxy coating options', 'Finish and upkeep planning'],
   },
   'garage-framing': {
     intro: 'Straight, dependable garage framing built around the final door openings, roof structure, exterior finish, and interior use.',
@@ -305,16 +309,13 @@ export const serviceSeo: Record<string, { title: string; canonical: string }> = 
   'basement-finishing': { title: 'Calgary Basement Finishing Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-finishing' },
   'secondary-suites': { title: 'Secondary Suite Builders in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
   'basement-renovations': { title: 'Basement Renovations in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-renovations' },
-  'basement-framing': { title: 'Basement Framing Contractors in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-framing' },
   garages: { title: 'Garage Construction in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garages' },
   'detached-garage-builds': { title: 'Detached Garage Builds Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/detached-garage-builds' },
   'garage-renovations': { title: 'Custom Garage Renovations in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garage-renovations' },
-  'garage-framing': { title: 'Garage Framing Contractors in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garage-framing' },
+  'garage-flooring': { title: 'Epoxy Garage Flooring Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/garage-flooring' },
   'accessory-residential-buildings': { title: 'Accessory Residential Buildings Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/accessory-residential-buildings' },
   'kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
   landscaping: { title: 'Landscaping Construction in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/landscaping' },
-  'custom-pergolas': { title: 'Custom Pergola Builders Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/custom-pergolas' },
-  'concrete-services': { title: 'Concrete Contractors in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/concrete-services' },
   'retaining-walls': { title: 'Retaining Wall Builders Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/retaining-walls' },
   'paving-stones': { title: 'Paving Stone Installation Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/paving-stones' },
   'fence-installations': { title: 'Fence Installation in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/fence-installations' },
@@ -443,33 +444,6 @@ const authoredArticleBodies: Record<string, string> = {
 
 export const posts = [featuredArticle, calgaryBasementArticle, ...legacyPosts];
 
-const featuredReviews = [
-  {
-    name: 'Vicente Stefani',
-    meta: '2 reviews · 2 photos · 2 days ago',
-    service: 'Home renovations',
-    quote: 'Shaheen and his team were excellent to deal with. They were always on time, kept us updated on schedule, and always keeping everything organized at the end of each day, which made the entire process much easier. We are very happy with the final result, and will definitely be reaching out to Shaheen again for any future project.',
-  },
-  {
-    name: 'Bernard Egan',
-    meta: '6 reviews · 5 photos · 4 weeks ago',
-    service: 'Landscaping',
-    quote: 'After several discussions, Shaheen offered suggestions that allowed me to reduce my costs, which was especially appreciated after receiving five estimates from other companies. The quality of the work truly stands out— it’s evident that they use top-notch materials you won’t find at the big box stores.',
-  },
-  {
-    name: 'Theresa Calmusky',
-    meta: '3 reviews · 2 photos · 5 weeks ago',
-    service: 'Landscaping & fencing',
-    quote: 'Everything I asked for was completed exactly as discussed, and the quality of the workmanship exceeded my expectation. The team was professional, reliable, and attentive to detail from start to finish. The quote was very reasonable, and there was no surprises throughout the project.',
-  },
-  {
-    name: 'Simon Khong',
-    meta: 'Local Guide · 265 reviews · 9 weeks ago',
-    service: 'Retaining walls & stairs',
-    quote: 'Shaheen was very upfront about his costs and kept the promises he made throughout the project. Anything damaged during the reno was fixed including the grass. I’d be happy to work with Falcon Contracting again in the future for any major yard projects.',
-  },
-];
-
 export const pageMeta: Record<string, { title: string; description: string; canonical?: string }> = {
   '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.', canonical: 'https://falconcontractinginc.com/' },
   '/services/basement-development': { title: 'Basement Development Services Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.', canonical: 'https://falconcontractinginc.com/services/basement-development' },
@@ -484,7 +458,10 @@ export const pageMeta: Record<string, { title: string; description: string; cano
   '/gallery': { title: 'Calgary Renovation Project Gallery | Falcon Contracting', description: 'Explore labelled Falcon Contracting renovation and landscaping project photography from Calgary-area residential work, with scope and finish details.', canonical: 'https://falconcontractinginc.com/gallery' },
   '/contact': { title: 'Contact Calgary Renovation Contractors | Falcon Contracting', description: 'Contact Falcon Contracting about your Calgary renovation, basement, suite, garage or residential construction project and request a consultation.', canonical: 'https://falconcontractinginc.com/contact' },
   '/about': { title: 'About Falcon Contracting | Calgary Renovation Contractors', description: 'Learn how Falcon Contracting serves Calgary homeowners with residential renovations, basements, suites, garages, landscaping and careful project planning.', canonical: 'https://falconcontractinginc.com/about' },
+  '/service-areas': { title: 'Calgary Service Areas | Falcon Contracting Inc.', description: 'Discuss your Calgary home renovation, basement, garage or landscaping project with Falcon Contracting Inc. Ask about service in your community.', canonical: 'https://falconcontractinginc.com/service-areas' },
 };
+
+export const businessName = (text: string) => text.replace(/Falcon Contracting(?!\s*(?:Inc\.?|INC\.?))/gi, 'Falcon Contracting Inc.').replace(/Falcon Contracting\s+INC\.?/gi, 'Falcon Contracting Inc.');
 
 type GuideSection = { title: string; body: string };
 type GuideContent = {
@@ -565,7 +542,7 @@ export const guideContent: Record<string, GuideContent> = {
     sections: [
       { title: 'A homeowner-focused selection checklist', body: 'Ask about licensing and insurance documentation, written scopes, permit experience, trade coordination, warranties, references, change-order handling, site protection, communication and who manages the project day to day.' },
       { title: 'Look for a scope that matches the basement', body: 'A credible plan should address ceiling height, moisture, insulation, mechanical rooms, egress, plumbing, electrical, framing, drywall, flooring, storage and the intended rooms. Generic allowances can hide important work.' },
-      { title: 'What to ask Falcon', body: 'Falcon Contracting can discuss Calgary basement development, finishing, renovations, framing and suite-ready planning. Review the available project photography and testimonials, then request a consultation around your actual home and priorities.' },
+      { title: 'What to ask Falcon', body: 'Falcon Contracting Inc. can discuss Calgary basement development, finishing, renovations and suite-ready planning. Review the available project photography and current customer reviews on Google, then request a consultation around your actual home and priorities.' },
     ],
     checklist: ['Licensing and insurance documentation', 'Written scope and allowance clarity', 'Permit and inspection experience', 'Trade and schedule coordination', 'Warranty and deficiency process', 'References or verifiable reviews', 'A realistic renovation timeline'],
     relatedLinks: [{ label: 'Basement development service', href: '/services/basement-development' }, { label: 'Basement renovations service', href: '/services/basement-renovations' }, { label: 'View project gallery', href: '/gallery' }, { label: 'Read customer reviews', href: '/#reviews' }, { label: 'Request a basement consultation', href: '/contact' }],
@@ -697,8 +674,8 @@ function Seo({ title, description, canonical: canonicalOverride, article = false
     const imageUrl = `${siteOrigin}/og-image.svg`;
     const currentArticle = article ? posts.find((post) => pathname.endsWith(post.slug)) : undefined;
     const resolvedSchemaType = article ? 'article' : schemaType;
-    const resolvedTitle = currentArticle?.title || title;
-    const resolvedDescription = currentArticle?.seoDescription || description;
+    const resolvedTitle = businessName(currentArticle?.title || title);
+    const resolvedDescription = businessName(currentArticle?.seoDescription || description);
     const resolvedArticleDate = articleDate || currentArticle?.datePublished;
     const resolvedArticleCategory = articleCategory || currentArticle?.category;
     
@@ -754,7 +731,6 @@ function Seo({ title, description, canonical: canonicalOverride, article = false
       foundingDate: '2021',
       logo: `${siteOrigin}/favicon.svg`,
       image: imageUrl,
-      address: { '@type': 'PostalAddress', streetAddress: '20 Discovery Ridge Close SW #421', addressLocality: 'Calgary', addressRegion: 'AB', postalCode: 'T3H 5X4', addressCountry: 'CA' },
       areaServed: ['Calgary', 'surrounding communities'],
     };
     
@@ -854,6 +830,7 @@ function Header() {
             )}
           </div>
           <Link href="/gallery" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-gallery">Gallery</Link>
+          <Link href="/service-areas" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]">Service areas</Link>
            <Link href="/about" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-about">About</Link>
           <Link href="/blog" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-blog">Blog</Link>
           <Link href="/contact" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-contact">Contact us</Link>
@@ -889,6 +866,7 @@ function Header() {
                 ))}
               </div>
             )}
+            <Link href="/service-areas" className="border-b border-[hsl(var(--border))] py-3 font-display text-2xl">Service areas</Link>
             <Link href="/gallery" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-gallery">Gallery</Link>
              <Link href="/about" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-about">About</Link>
             <Link href="/blog" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-blog">Blog</Link>
@@ -941,7 +919,7 @@ function Footer() {
     <footer className="border-t border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))]">
       <div className="container-wide grid gap-16 py-20 lg:grid-cols-[1.5fr_1fr_1fr]">
         <div className="max-w-sm">
-          <img src={falconWordmark} alt="Falcon Contracting Inc. logo" width="1000" height="343" loading="lazy" className="mb-8 h-auto w-56 max-w-full object-contain object-left invert" data-testid="img-footer-logo" />
+          <img src={falconWordmark} alt="Falcon Contracting Inc. logo" width="1000" height="343" loading="lazy" className="mb-8 h-auto w-56 max-w-full object-contain object-left" data-testid="img-footer-logo" />
           <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">Compact, capable, and grounded residential construction for Calgary homeowners. A clear conversation from the first call to the final detail.</p>
         </div>
         <div>
@@ -950,9 +928,10 @@ function Footer() {
             {primaryServices.map(service => (
                <Link key={service.slug} href={`/services/${service.slug}`} className="transition-colors hover:text-[hsl(var(--primary))]" data-testid={`link-footer-${service.slug}`}>{service.title}</Link>
             ))}
-            <Link href="/services/kitchens-bathrooms" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-kitchens-bathrooms">Kitchen & bathroom renovations</Link>
-            <Link href="/services/roofing" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-roofing">Roofing</Link>
+            <Link href="/services/kitchen-renovations" className="transition-colors hover:text-[hsl(var(--primary))]">Kitchen renovations</Link>
+            <Link href="/services/bathroom-renovations" className="transition-colors hover:text-[hsl(var(--primary))]">Bathroom renovations</Link>
             <Link href="/gallery" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-gallery">Gallery</Link>
+            <Link href="/service-areas" className="transition-colors hover:text-[hsl(var(--primary))]">Service areas</Link>
              <Link href="/about" className="transition-colors hover:text-[hsl(var(--primary))]">About Falcon</Link>
             <Link href="/contact" className="transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-contact-page">Contact us</Link>
           </div>
@@ -962,7 +941,7 @@ function Footer() {
           <div className="grid gap-5 text-sm font-medium">
             <a href={phoneHref} onClick={() => trackFalconEvent('phone_click', { location: 'footer' })} className="flex items-center gap-3 text-lg transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-phone"><Phone size={18} className="text-[hsl(var(--primary))]" /> {phone}</a>
             <a href={emailHref} onClick={() => trackFalconEvent('email_click', { location: 'footer' })} className="flex items-center gap-3 transition-colors hover:text-[hsl(var(--primary))]" data-testid="link-footer-email"><Mail size={18} className="shrink-0 text-[hsl(var(--primary))]" /> {email}</a>
-            <p className="flex items-start gap-3 leading-relaxed text-[hsl(var(--muted-foreground))]"><MapPin size={18} className="mt-1 shrink-0 text-[hsl(var(--primary))]" />{address}</p>
+            <p className="flex items-start gap-3 leading-relaxed text-[hsl(var(--muted-foreground))]"><MapPin size={18} className="mt-1 shrink-0 text-[hsl(var(--primary))]" />Serving Calgary and surrounding communities. Please contact us to discuss your project location.</p>
             <Link href="/contact" className="mt-3 inline-flex w-fit items-center gap-2 border-b-2 border-[hsl(var(--primary))] pb-1 text-sm font-bold uppercase tracking-wider text-[hsl(var(--primary))]" data-testid="link-footer-contact">Start a project <ArrowRight size={15} /></Link>
           </div>
         </div>
@@ -1023,60 +1002,13 @@ function CtaBand() {
 function ReviewsSection() {
   return (
     <section id="reviews" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] py-16 md:py-20">
-      <div className="container-wide">
-        <div className="grid items-center gap-8 lg:grid-cols-[.8fr_1.2fr]">
-          <div className="border-t-2 border-[#4285F4] bg-[hsl(var(--background))] p-6 md:p-8">
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-3xl font-bold text-[#4285F4] shadow-sm" aria-hidden="true">G</div>
-              <div>
-                <p className="font-sans text-lg font-medium text-[hsl(var(--foreground))]">Google reviews</p>
-                <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">Falcon Contracting Inc.</p>
-              </div>
-            </div>
-            <div className="mt-7 flex items-end gap-3">
-              <p className="font-display text-5xl font-medium leading-none">4.5</p>
-              <div className="pb-1">
-                <div className="flex gap-0.5 text-[#FBBC04]" aria-label="4.5 out of 5 stars">
-                  <Star className="fill-current" size={18} />
-                  <Star className="fill-current" size={18} />
-                  <Star className="fill-current" size={18} />
-                  <Star className="fill-current" size={18} />
-                  <StarHalf className="fill-current" size={18} />
-                </div>
-                <p className="mt-2 text-xs text-[hsl(var(--muted-foreground))]">Based on 51 reviews</p>
-              </div>
-            </div>
-            <a href="https://www.google.com/search?q=Falcon+Contracting+Inc.+Calgary" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] text-[#4285F4] transition-colors hover:text-[#1a73e8]">
-              View on Google <ExternalLink size={14} />
-            </a>
-          </div>
-          <div>
-            <p className="eyebrow mb-4">Customer experiences</p>
-            <h2 className="font-display text-4xl font-medium md:text-5xl">What Calgary homeowners say.</h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Read the experiences behind Falcon’s Google rating and see what homeowners say about planning and building with our team.</p>
-          </div>
+      <div className="container-wide grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+        <div>
+          <p className="eyebrow mb-4">Customer experiences</p>
+          <h2 className="font-display text-4xl font-medium md:text-5xl">Hear directly from our customers.</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">For current ratings, photos and customer comments, see Falcon Contracting Inc. on Google. Reviews are hosted and updated there.</p>
         </div>
-        <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {featuredReviews.map((review) => (
-            <article key={review.name} className="flex flex-col border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-6 text-left transition-colors hover:border-[hsl(var(--primary)/.55)] md:p-7">
-              <div className="mb-6 flex items-center justify-between gap-4">
-                <Quote size={22} className="text-[hsl(var(--primary))]" />
-                <div className="flex gap-0.5 text-[hsl(var(--primary))]" aria-label="5 out of 5 stars">
-                  {Array.from({ length: 5 }).map((_, index) => <Star key={index} size={13} className="fill-current" />)}
-                </div>
-              </div>
-              <p className="flex-1 text-sm leading-7 text-[hsl(var(--foreground)/.82)]">“{review.quote}”</p>
-              <div className="mt-7 border-t border-[hsl(var(--border))] pt-5">
-                <p className="font-display text-lg">{review.name}</p>
-                <p className="mt-1 font-mono-brand text-[9px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{review.meta}</p>
-                <div className="mt-3 flex items-center justify-between gap-3">
-                  <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[hsl(var(--primary))]">{review.service}</p>
-                  <span className="font-sans text-[10px] font-semibold text-[#4285F4]">Google</span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <a href={reviewSearchUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 border border-[hsl(var(--primary))] px-6 py-4 text-sm font-bold text-[hsl(var(--foreground))] hover:bg-[hsl(var(--primary)/.12)]">Read reviews on Google <ExternalLink size={16} /></a>
       </div>
     </section>
   );
@@ -1103,7 +1035,7 @@ function Home() {
               <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl lg:text-[5.5rem]">
                 Calgary general contractor for <span className="text-[hsl(var(--primary))] italic">home renovations.</span>
               </h1>
-              <p className="mt-8 max-w-xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Falcon Contracting specializes in home renovations, basements, landscaping, and garages. We build practical spaces that work for the people living in them.</p>
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Falcon Contracting Inc. specializes in home renovations, basements, landscaping, and garages. We build practical spaces that work for the people living in them.</p>
               <div className="mt-12 flex flex-wrap items-center gap-6">
                 <Link href="/contact" onClick={() => trackFalconEvent('quote_cta_click', { location: 'home_hero' })} className="inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-8 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-1" data-testid="button-home-hero-cta">Request a Calgary quote <ArrowUpRight size={15} /></Link>
                 <a href="#services" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.14em] text-[hsl(var(--foreground))]" data-testid="link-hero-services">See what we build <ArrowDownRight size={15} className="text-[hsl(var(--primary))]" /></a>
@@ -1145,8 +1077,8 @@ function Home() {
                 <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Renovations, basements, suites and exterior work shaped around the existing property.</p>
               </div>
               <div className="border-l border-[hsl(var(--primary)/.55)] pl-5">
-                <h3 className="font-display text-xl">Discovery Ridge SW</h3>
-                <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">A Calgary-based company with a direct conversation from the first call to the final walkthrough.</p>
+                <h3 className="font-display text-xl">Across Calgary</h3>
+                <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Tell us your community and your project needs so we can discuss the right next step.</p>
               </div>
               <div className="border-l border-[hsl(var(--primary)/.55)] pl-5">
                 <h3 className="font-display text-xl">Surrounding communities</h3>
@@ -1158,11 +1090,17 @@ function Home() {
 
         <section className="border-t border-[hsl(var(--border))] py-20 md:py-24">
           <div className="container-wide">
-            <p className="eyebrow mb-5">A simple process</p>
+            <p className="eyebrow mb-5">Our process</p>
             <h2 className="font-display text-4xl font-medium md:text-5xl">From first consultation to final walkthrough.</h2>
-            <div className="mt-10 grid gap-px bg-[hsl(var(--border))] md:grid-cols-4">
-              {['Consultation: discuss your home, priorities and questions.', 'Scope: review conditions and define the work to plan.', 'Construction: coordinate the work and keep communication direct.', 'Final walkthrough: review the completed space together.'].map((step, index) => <div key={step} className="bg-[hsl(var(--background))] p-7"><p className="font-mono-brand text-xs text-[hsl(var(--primary))]">0{index + 1}</p><p className="mt-5 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{step}</p></div>)}
-            </div>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-[hsl(var(--muted-foreground))]">The details vary by property and scope. These four stages show how we turn an initial idea into a workable plan and a finished space.</p>
+            <ol className="mt-10 grid gap-px bg-[hsl(var(--border))] md:grid-cols-4">
+              {[
+                { title: 'Consultation', body: 'We discuss what you want to change, how you use the space, your priorities and the questions that need answering before a scope can be set.', Icon: Phone },
+                { title: 'Site & scope', body: 'Existing conditions, access, services, materials and any structural or permit considerations inform a realistic sequence and project scope.', Icon: Ruler },
+                { title: 'Construction', body: 'Work proceeds in a coordinated order, with practical communication about progress, decisions and any conditions uncovered along the way.', Icon: Hammer },
+                { title: 'Walkthrough', body: 'We review the completed work together, discuss finishing details and confirm the next steps before closing out the project.', Icon: Check },
+              ].map((step, index) => <li key={step.title} className="bg-[hsl(var(--background))] p-7"><div className="flex items-center justify-between text-[hsl(var(--primary))]"><span className="font-mono-brand text-xs">0{index + 1}</span><step.Icon size={28} aria-hidden="true" /></div><h3 className="mt-7 font-display text-xl">{step.title}</h3><p className="mt-4 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{step.body}</p></li>)}
+            </ol>
           </div>
         </section>
 
@@ -1210,7 +1148,7 @@ function Home() {
                   { title: 'Expert craftsmanship & quality', body: 'Our highly skilled team and network of trusted professionals ensure every detail of your project meets the highest standards of quality. We build to last.' },
                   { title: 'Customer-focused service', body: 'Your satisfaction is our priority. We maintain transparent communication and work closely with you to ensure your vision is realized exactly as you imagined.' },
                   { title: 'On-time, on-budget delivery', body: 'We are known for our meticulous project management. This means we complete your project efficiently, punctually, and without unexpected costs.' },
-                  { title: 'Calgary project planning', body: 'Falcon Contracting is a Calgary-based company founded in 2021. Ask about current insurance, licensing, warranty and trade-partner documentation for the specific project scope.' },
+                  { title: 'Calgary project planning', body: 'Falcon Contracting Inc. is a Calgary-based company founded in 2021. Ask about current insurance, licensing, warranty and trade-partner documentation for the specific project scope.' },
                 ].map((item) => (
                   <div key={item.title} className="bg-[hsl(var(--background))] p-7 md:p-8">
                     <h3 className="font-display text-2xl font-medium">{item.title}</h3>
@@ -1277,19 +1215,12 @@ function ServicePage({ slug }: { slug: string }) {
     roofing: 'Calgary roofing contractor',
     'kitchens-bathrooms': 'Kitchen & bathroom renovations Calgary',
   } as Record<string, string>)[slug] || `Calgary ${service.title.toLowerCase()}`;
-  const legacyPageKey: Record<string, 'renovation' | 'landscaping-service' | 'detached-garage-calgary'> = {
-    'home-renovations': 'renovation',
-    landscaping: 'landscaping-service',
-    garages: 'detached-garage-calgary',
-  };
-  const legacyPageSlug = legacyPageKey[slug];
-  const legacyServicePage = legacyPageSlug ? legacyPages[legacyPageSlug] : undefined;
   const parentService = primaryServices.find((item) => item.slug === slug || item.subservices.some((subservice) => subservice.slug === slug));
   const isPrimaryService = parentService?.slug === slug;
   
   return (
     <div className="bg-noise min-h-screen">
-      <Seo title={content?.seo?.title || `${service.title} Calgary | Falcon Contracting`} description={content?.seo?.description || service.short} canonical={content?.seo?.canonical} schemaType="service" serviceName={service.title} faqs={content?.faqs} />
+      <Seo title={content?.seo?.title || `${service.title} Calgary | Falcon Contracting Inc.`} description={content?.seo?.description || service.short} canonical={content?.seo?.canonical} schemaType="service" serviceName={service.title} faqs={content?.faqs} />
       <Header />
       <main>
         <section className="border-b border-[hsl(var(--border))] py-16 md:py-24">
@@ -1334,14 +1265,6 @@ function ServicePage({ slug }: { slug: string }) {
             <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><QuickQuoteForm idPrefix={`${slug}-service`} /></div>
           </div>
         </section>
-        {legacyServicePage && (
-          <section className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.5)] py-16 md:py-20">
-            <div className="container-wide max-w-3xl">
-              <p className="eyebrow mb-6">More from Falcon</p>
-              <div className="prose prose-invert prose-p:text-[hsl(var(--muted-foreground))] prose-headings:font-display prose-headings:text-[hsl(var(--foreground))] prose-a:text-[hsl(var(--primary))] max-w-none" dangerouslySetInnerHTML={{ __html: legacyServicePage.html }} />
-            </div>
-          </section>
-        )}
         {parentService && (
           <section className="border-t border-[hsl(var(--border))] py-16 md:py-20">
             <div className="container-wide">
@@ -1415,7 +1338,7 @@ function Blog() {
             <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
               <div>
                 <p className="eyebrow mb-3">Falcon Contracting Inc.</p>
-                <p className="text-sm text-[hsl(var(--muted-foreground))]">Written by the Falcon Contracting team · Calgary renovation planning and construction.</p>
+                <p className="text-sm text-[hsl(var(--muted-foreground))]">Written by the Falcon Contracting Inc. team · Calgary renovation planning and construction.</p>
               </div>
               <Link href="/contact" className="inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-1 text-[10px] font-bold uppercase tracking-[.13em] text-[hsl(var(--primary))]">Request a project estimate <ArrowUpRight size={13} /></Link>
             </div>
@@ -1476,8 +1399,8 @@ function Article({ staticArticleBody }: { staticArticleBody?: string } = {}) {
           <section className="border-b border-[hsl(var(--border))] py-20 md:py-32">
             <div className="container-wide max-w-4xl text-center">
               <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">{post.category} <span className="mx-2 text-[hsl(var(--muted-foreground))]">/</span> {post.date}</p>
-              <h1 className="mx-auto mb-8 max-w-3xl font-display text-4xl font-medium tracking-tight md:text-6xl">{post.title}</h1>
-              <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">{post.excerpt}</p>
+              <h1 className="mx-auto mb-8 max-w-3xl font-display text-4xl font-medium tracking-tight md:text-6xl">{businessName(post.title)}</h1>
+              <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">{businessName(post.excerpt)}</p>
               <p className="mt-6 text-xs uppercase tracking-[.13em] text-[hsl(var(--muted-foreground))]">By Falcon Contracting Inc. · Published {post.date}</p>
             </div>
           </section>
@@ -1485,11 +1408,11 @@ function Article({ staticArticleBody }: { staticArticleBody?: string } = {}) {
             <div className="container-wide max-w-3xl">
               <div className="prose prose-invert prose-p:text-[hsl(var(--muted-foreground))] prose-headings:font-display prose-a:text-[hsl(var(--primary))] max-w-none">
                 {bodyError ? (
-                  <p>We could not load this article. Please refresh the page or contact Falcon Contracting for help.</p>
+                  <p>We could not load this article. Please refresh the page or contact Falcon Contracting Inc. for help.</p>
                 ) : html === null ? (
                   <p aria-live="polite">Loading article…</p>
                 ) : (
-                  <div dangerouslySetInnerHTML={{ __html: html }} />
+                  <div dangerouslySetInnerHTML={{ __html: businessName(html) }} />
                 )}
               </div>
             </div>
@@ -1516,7 +1439,7 @@ function GuidePage({ slug }: { slug: string }) {
             <div className="container-wide max-w-4xl text-center">
               <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">{guide.category} <span className="mx-2 text-[hsl(var(--muted-foreground))]">/</span> {guide.dateLabel}</p>
               <h1 className="mx-auto mb-8 max-w-4xl font-display text-4xl font-medium tracking-tight md:text-6xl">{guide.title.replace(' | Falcon Contracting', '')}</h1>
-              <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">{guide.intro}</p>
+              <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">{businessName(guide.intro)}</p>
               <p className="mt-6 text-xs uppercase tracking-[.13em] text-[hsl(var(--muted-foreground))]">By Falcon Contracting Inc.</p>
             </div>
           </section>
@@ -1527,7 +1450,7 @@ function GuidePage({ slug }: { slug: string }) {
                   <section key={section.title} className="border-l border-[hsl(var(--primary)/.55)] pl-6">
                     <p className="font-mono-brand text-xs text-[hsl(var(--primary))]">0{index + 1}</p>
                     <h2 className="mt-3 font-display text-3xl font-medium">{section.title}</h2>
-                    <p className="mt-4 text-base leading-8 text-[hsl(var(--muted-foreground))]">{section.body}</p>
+                    <p className="mt-4 text-base leading-8 text-[hsl(var(--muted-foreground))]">{businessName(section.body)}</p>
                   </section>
                 ))}
               </div>
@@ -1557,8 +1480,6 @@ function GuidePage({ slug }: { slug: string }) {
 }
 
 function About() {
-  const about = legacyPages['about-us'];
-  const home = legacyPages.home;
   return (
     <div className="bg-noise min-h-screen">
       <Seo title={pageMeta['/about'].title} description={pageMeta['/about'].description} canonical={pageMeta['/about'].canonical} />
@@ -1573,6 +1494,11 @@ function About() {
         <section className="py-20 md:py-28">
           <div className="container-wide max-w-3xl">
             <div className="grid gap-10">
+              <section className="border-l-2 border-[hsl(var(--primary))] pl-6">
+                <p className="eyebrow mb-5">Meet the person behind Falcon</p>
+                <h2 className="font-display text-3xl font-medium md:text-4xl">Shaheen Manouchehr</h2>
+                <p className="mt-5 text-base leading-8 text-[hsl(var(--muted-foreground))]">For a conversation about your project, connect directly with Shaheen and the Falcon Contracting Inc. team. We’ll discuss your home, the work you have in mind and the next steps before making assumptions about the scope.</p>
+              </section>
               <section>
                 <p className="eyebrow mb-5">Our Calgary focus</p>
                 <h2 className="font-display text-3xl font-medium md:text-4xl">Residential construction shaped around real homes.</h2>
@@ -1586,7 +1512,7 @@ function About() {
                 <p className="eyebrow mb-5">Trust signals</p>
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5"><p className="font-display text-2xl">2021</p><p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">Founded and serving Calgary homeowners.</p></div>
-                  <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5"><p className="font-display text-2xl">4.5 / 5</p><p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">Based on 51 Google reviews.</p></div>
+                  <a href={reviewSearchUrl} target="_blank" rel="noopener noreferrer" className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5 hover:border-[hsl(var(--primary))]"><p className="font-display text-2xl">Reviews</p><p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">Read current customer comments on Google.</p></a>
                   <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5"><p className="font-display text-2xl">Calgary</p><p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">Serving Calgary and surrounding communities.</p></div>
                 </div>
                 <p className="mt-5 text-sm leading-7 text-[hsl(var(--muted-foreground))]">Questions about licensing, insurance, warranties or trade qualifications should be confirmed directly for the specific project scope. We do not publish credentials that have not been verified in the supplied business information.</p>
@@ -1596,7 +1522,32 @@ function About() {
                 <Link href="/contact" className="inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-1 text-xs font-bold uppercase tracking-[.13em] text-[hsl(var(--primary))]">Contact Falcon <ArrowUpRight size={14} /></Link>
               </div>
             </div>
-            <div className="prose prose-invert prose-p:text-[hsl(var(--muted-foreground))] prose-headings:font-display prose-headings:text-[hsl(var(--foreground))] prose-a:text-[hsl(var(--primary))] max-w-none" dangerouslySetInnerHTML={{ __html: about?.html || home?.html || '' }} />
+          </div>
+        </section>
+        <CtaBand />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function ServiceAreas() {
+  return (
+    <div className="bg-noise min-h-screen">
+      <Seo {...pageMeta['/service-areas']} />
+      <Header />
+      <main>
+        <section className="border-b border-[hsl(var(--border))] py-20 md:py-28">
+          <div className="container-wide max-w-4xl">
+            <p className="eyebrow mb-6">Service areas</p>
+            <h1 className="font-display text-5xl font-medium md:text-7xl">Residential construction in Calgary.</h1>
+            <p className="mt-8 max-w-2xl text-lg leading-8 text-[hsl(var(--muted-foreground))]">Falcon Contracting Inc. serves homeowners in Calgary and surrounding communities. The location, scope and timing of each project are discussed individually.</p>
+          </div>
+        </section>
+        <section className="py-16 md:py-24">
+          <div className="container-wide grid gap-10 md:grid-cols-2">
+            <div><MapPin size={32} className="text-[hsl(var(--primary))]" aria-hidden="true" /><h2 className="mt-6 font-display text-3xl">Tell us where you are.</h2><p className="mt-4 leading-8 text-[hsl(var(--muted-foreground))]">Share your community or property location in the project form. We’ll confirm availability and discuss access, local requirements and the right next step. We don’t publish an office or mailing address as a customer visit location.</p></div>
+            <div><House size={32} className="text-[hsl(var(--primary))]" aria-hidden="true" /><h2 className="mt-6 font-display text-3xl">Tell us what you’re planning.</h2><p className="mt-4 leading-8 text-[hsl(var(--muted-foreground))]">We discuss renovations, kitchens and bathrooms, basement development, detached garages and landscaping construction. Explore the services or send us a note about your project.</p><Link href="/contact" className="mt-7 inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-2 text-sm font-bold">Discuss a project <ArrowUpRight size={16} /></Link></div>
           </div>
         </section>
         <CtaBand />
@@ -1706,10 +1657,6 @@ function Contact() {
                   <a href={emailHref} className="text-base font-medium transition-colors hover:text-[hsl(var(--primary))]">{email}</a>
                 </div>
                 <div>
-                  <p className="mb-1 font-mono-brand text-[10px] uppercase tracking-widest text-[hsl(var(--muted-foreground))]">Office (By appointment)</p>
-                  <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[200px]">{address}</p>
-                </div>
-                <div>
                   <p className="mb-1 font-mono-brand text-[10px] uppercase tracking-widest text-[hsl(var(--muted-foreground))]">Service area</p>
                   <p className="max-w-full text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">Calgary and surrounding communities. Preferred contact: phone or email. Falcon aims to respond to project inquiries within two business days.</p>
                 </div>
@@ -1786,7 +1733,7 @@ function Contact() {
                   <button type="submit" className="group mt-2 inline-flex w-full items-center justify-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-0.5 sm:w-auto sm:justify-start" data-testid="button-submit-quote">
                     Send project note <ArrowUpRight size={15} />
                   </button>
-                  <p className="text-[10px] text-[hsl(var(--muted-foreground))]">Your message and optional photos will be sent securely to Falcon Contracting. We aim to respond within two business days.</p>
+                  <p className="text-[10px] text-[hsl(var(--muted-foreground))]">Your message and optional photos will be sent securely to Falcon Contracting Inc. We aim to respond within two business days.</p>
                 </form>
               )}
             </div>
@@ -1811,7 +1758,7 @@ function LegacyRedirect({ to }: { to: string }) {
   useEffect(() => {
     window.location.replace(to);
   }, [to]);
-  return <main className="min-h-screen bg-[hsl(var(--background))] p-10 text-center text-sm text-[hsl(var(--muted-foreground))]">Redirecting to Falcon Contracting…</main>;
+  return <main className="min-h-screen bg-[hsl(var(--background))] p-10 text-center text-sm text-[hsl(var(--muted-foreground))]">Redirecting to Falcon Contracting Inc.…</main>;
 }
 
 function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
@@ -1835,6 +1782,7 @@ function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
         <Route path="/blog" component={Blog} />
         <Route path="/blog/:slug"><Article staticArticleBody={staticArticleBody} /></Route>
         <Route path="/about" component={About} />
+        <Route path="/service-areas" component={ServiceAreas} />
         <Route path="/about-us"><LegacyRedirect to="/about" /></Route>
         <Route path="/gallery" component={Gallery} />
         <Route path="/contact" component={Contact} />
@@ -1861,8 +1809,12 @@ function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
         <Route path="/portfolio/paving-stone"><ServicePage slug="paving-stones" /></Route>
         <Route path="/portfolio/fence"><ServicePage slug="fence-installations" /></Route>
         <Route path="/portfolio/deck"><ServicePage slug="deck-building" /></Route>
-        <Route path="/portfolio/pergola"><ServicePage slug="custom-pergolas" /></Route>
-        <Route path="/portfolio/concrete"><ServicePage slug="concrete-services" /></Route>
+        <Route path="/portfolio/pergola"><LegacyRedirect to="/services/landscaping" /></Route>
+        <Route path="/portfolio/concrete"><LegacyRedirect to="/services/landscaping" /></Route>
+        <Route path="/services/custom-pergolas"><LegacyRedirect to="/services/landscaping" /></Route>
+        <Route path="/services/concrete-services"><LegacyRedirect to="/services/landscaping" /></Route>
+        <Route path="/services/basement-framing"><LegacyRedirect to="/services/basement-development" /></Route>
+        <Route path="/services/garage-framing"><LegacyRedirect to="/services/garages" /></Route>
         <Route path="/portfolio/retaining-wall"><ServicePage slug="retaining-walls" /></Route>
         <Route path="/portfolio/accessory-residential-building"><ServicePage slug="accessory-residential-buildings" /></Route>
         <Route path="/portfolio/detached-garage-portfolio"><ServicePage slug="detached-garage-builds" /></Route>

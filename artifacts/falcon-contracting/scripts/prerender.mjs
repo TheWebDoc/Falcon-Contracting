@@ -49,17 +49,13 @@ try {
   }
 
   const sitemapPath = path.join(outputRoot, 'sitemap.xml');
-  const sitemap = await readFile(sitemapPath, 'utf8');
-  const existingRoutes = new Set(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, route]) => route));
-  const missingRoutes = publicRoutes.filter((route) => !existingRoutes.has(route));
-  const additions = missingRoutes.map((route) => {
+  const additions = publicRoutes.map((route) => {
     const isService = route.startsWith('/services/');
-    const isArticle = route !== '/' && !isService && !['/about', '/gallery', '/contact', '/blog'].includes(route);
+    const isArticle = route !== '/' && !isService && !['/about', '/gallery', '/contact', '/blog', '/service-areas'].includes(route);
     const lastmod = new Date().toISOString().slice(0, 10);
-    return `  <url><loc>${route}</loc><lastmod>${lastmod}</lastmod><changefreq>${isArticle ? 'yearly' : isService ? 'monthly' : 'monthly'}</changefreq><priority>${route === '/' ? '1.0' : isService ? '0.8' : '0.6'}</priority></url>`;
+    return `  <url><loc>${siteOrigin}${route}</loc><lastmod>${lastmod}</lastmod><changefreq>${isArticle ? 'yearly' : 'monthly'}</changefreq><priority>${route === '/' ? '1.0' : isService ? '0.8' : '0.6'}</priority></url>`;
   }).join('\n');
-  const augmentedSitemap = additions ? sitemap.replace('</urlset>', `${additions}\n</urlset>`) : sitemap;
-  await writeFile(sitemapPath, augmentedSitemap.replaceAll('<loc>/', `<loc>${siteOrigin}/`));
+  await writeFile(sitemapPath, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${additions}\n</urlset>\n`);
 } finally {
   await vite.close();
 }

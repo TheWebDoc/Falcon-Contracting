@@ -70,3 +70,17 @@ mtime_ms = 1790196601124
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/f4017371-e596-4868-a1f5-ef121fdb2187/fbd0a8d3-39c0-41a9-813a-614fa07e5c83"
 storage_version_token = "1790196609498588"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "7rVTh4rACCzNlIyzmbfv4"
+uri = "file://falcon-contracting-website-doctor-2026-09-24.zip"
+type = "unspecified"
+title = "Updated Falcon Contracting Netlify ZIP"
+description = "Ready-to-upload site files at the ZIP root, including redirects, sitemap, forms and verification file."
+logical_id = "78bfb848-3129-40df-9000-9dd37408f010"
+content_hash = "sha256:8e343b6c4c505782138ac6bdc2fab39b39c4672b5b2271b9f1514cfe933bd797"
+size = 6604413
+mtime_ms = 1790275678738
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/78bfb848-3129-40df-9000-9dd37408f010/80ff01d1-9a76-47f0-a2a8-c0958f018132"
+storage_version_token = "1790275713093548"
+content_type = "application/octet-stream"

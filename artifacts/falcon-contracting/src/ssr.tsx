@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import App, { guideContent, pageMeta, posts, serviceSeo, services } from './App';
+import App, { businessName, guideContent, pageMeta, posts, serviceSeo, services } from './App';
 
 const siteOrigin = 'https://falconcontractinginc.com';
 
@@ -17,8 +17,8 @@ const legacyRouteAliases: Record<string, string> = {
   '/portfolio/paving-stone': '/services/paving-stones',
   '/portfolio/fence': '/services/fence-installations',
   '/portfolio/deck': '/services/deck-building',
-  '/portfolio/pergola': '/services/custom-pergolas',
-  '/portfolio/concrete': '/services/concrete-services',
+  '/portfolio/pergola': '/services/landscaping',
+  '/portfolio/concrete': '/services/landscaping',
   '/portfolio/retaining-wall': '/services/retaining-walls',
   '/portfolio/accessory-residential-building': '/services/accessory-residential-buildings',
   '/portfolio/detached-garage-portfolio': '/services/detached-garage-builds',
@@ -30,12 +30,12 @@ export const publicRoutes = Array.from(new Set([
   '/gallery',
   '/contact',
   '/blog',
-  ...Object.keys(pageMeta).filter((path) => path.startsWith('/services/')),
+  '/service-areas',
+  ...Object.keys(pageMeta).filter((path) => path.startsWith('/services/') && services.some((service) => `/services/${service.slug}` === path)),
   ...Object.keys(serviceSeo).map((slug) => `/services/${slug}`),
   ...services.map((service) => `/services/${service.slug}`),
   ...Object.keys(guideContent).map((slug) => `/${slug}`),
   ...posts.map((post) => `/${post.slug}`),
-  ...Object.keys(legacyRouteAliases),
 ]));
 
 export function render(url: string, staticArticleBody?: string) {
@@ -50,7 +50,7 @@ export function seoForPath(url: string) {
   const serviceSlug = canonicalPath.startsWith('/services/') ? canonicalPath.slice('/services/'.length) : '';
   const service = services.find((item) => item.slug === serviceSlug);
   const serviceMeta = serviceSeo[serviceSlug];
-  return guide
+  const result = guide
     ? { title: guide.title, description: guide.description, canonical: guide.canonical }
     : article
       ? { title: `${article.title} | Falcon Field Notes`, description: article.seoDescription, canonical: `${siteOrigin}/${article.slug}` }
@@ -61,4 +61,5 @@ export function seoForPath(url: string) {
             canonical: serviceMeta?.canonical ?? `${siteOrigin}${canonicalPath}`,
           }
         : pageMeta['/']);
+  return { ...result, title: businessName(result.title), description: businessName(result.description) };
 }
