@@ -101,12 +101,15 @@ const serviceContent: Record<string, {
   gallery?: { image: string; label: string; alt: string }[];
 }> = {
   'home-renovations': {
-    intro: 'Whole-home and focused residential renovations shaped around how the space needs to work, how the structure needs to perform, and how the finished rooms should feel together.',
+    intro: 'A home renovation should make everyday life work better, not just make a room look different. Falcon Contracting Inc. helps Calgary homeowners plan whole-home and focused renovations around how they live, the condition of the existing home, and the result they want to achieve.',
     sections: [
-      { title: 'A clear plan before demolition', body: 'Good renovation work starts by understanding the existing home. We talk through the intended use, structural conditions, priorities, finishes and practical constraints before the work begins, creating a scope that is easier to price, sequence and communicate.' },
-      { title: 'Structural and finish work under one conversation', body: 'From load-bearing wall removals and layout changes to kitchens, bathrooms and general renovations, Falcon keeps the structural decisions connected to the final result. Home additions and residential accessory units receive the same careful approach to planning, transitions and everyday function.' },
+      { title: 'Start with the home you have', body: 'We discuss the existing layout, what is working, what is not, and which details you hope to keep. Site conditions, access, utilities, structural questions and daily routines help shape a scope that responds to the actual home rather than a generic renovation checklist.' },
+      { title: 'Coordinate the big decisions early', body: 'Changes to walls, room layouts, services and finishes affect one another. Planning the sequence and decisions together helps clarify where engineering, permits, trade coordination or selections need to happen before construction moves ahead.' },
+      { title: 'Choose a renovation scope that fits', body: 'Some homeowners are updating a few connected rooms; others are reworking a main floor or planning work across the whole house. We can discuss priorities, phasing, access and how the work may affect living at home, then define a practical next step.' },
+      { title: 'Connect the rooms and the details', body: 'Floor levels, trim, lighting, paint, cabinetry and transitions between old and new work all contribute to a cohesive result. We consider those connections as part of the project scope and finish plan.' },
+      { title: 'Calgary home renovation planning', body: 'Every property is different. Older homes, condos and additions can involve distinct access, existing-condition and approval considerations. Requirements are reviewed for the specific home and project; timelines and scope are confirmed after those details are understood.' },
     ],
-    scope: ['Load-bearing wall removals', 'Kitchen renovations', 'Bathroom renovations', 'General home renovations', 'Residential accessory units', 'Home additions'],
+    scope: ['Whole-home and main-floor renovations', 'Room and layout updates', 'Kitchen and bathroom renovations', 'Load-bearing wall changes, with required coordination', 'Repairs and finish updates', 'Additions and accessory residential buildings'],
   },
   'basement-development': {
     intro: 'Basement development that turns unfinished or underused square footage into a practical, comfortable part of the home.',
@@ -328,10 +331,20 @@ const extendService = (slug: string, details: Omit<typeof serviceContent[string]
 };
 
 extendService('home-renovations', {
-  sections: [{ title: 'Renovation planning for Calgary homes', body: 'We plan whole-home, main-floor, condo and older-home renovations around existing conditions and the rooms that matter most. Early conversations cover design priorities, budget direction, permit needs, construction access and timeline planning before work is committed.' }],
-  process: ['Request a renovation consultation by phone, email or the quote form', 'Consultation and existing-home review', 'Scope, design priorities, timeline planning and feasibility', 'Required permit or structural coordination', 'Construction sequencing, communication and final walkthrough'],
-  checklist: ['Which rooms and daily routines need to change?', 'Which existing details should be retained or matched?', 'Budget priorities and finish decisions', 'Condo, older-home or access constraints', 'Questions to confirm about permits and timing'],
-  faqs: [{ question: 'Can Falcon help with a whole-home or main-floor renovation?', answer: 'Yes. We can discuss focused rooms, main-floor changes, whole-home work, condos and older Calgary homes, then define a practical scope for the property.' }, { question: 'When are permits considered?', answer: 'Permit requirements depend on the work and property. They are reviewed during planning so structural and construction decisions can be coordinated appropriately.' }],
+  process: ['Share your goals, property location and the parts of the home you want to change', 'Review existing conditions, access and how the household uses the space', 'Define priorities, scope, finish direction and project sequence', 'Identify property-specific permit, engineering and trade-coordination needs', 'Schedule construction, communicate through the work and review the completed scope together'],
+  checklist: ['Rooms, routines and priorities for the renovation', 'Existing details or materials to keep, repair or match', 'Layout changes and structural questions', 'Finish selections and decisions that affect the sequence', 'Access, parking, pets and day-to-day living arrangements', 'Budget direction and timing expectations', 'Permit, engineering or condo approval questions'],
+  faqs: [
+    { question: 'What types of home renovations can Falcon discuss?', answer: 'We can discuss focused room updates, main-floor changes and whole-home renovation scopes, as well as related kitchen, bathroom and structural work. The right scope depends on your home and priorities.' },
+    { question: 'Can Falcon help plan a whole-home renovation?', answer: 'Yes. We can review how the rooms connect, identify priorities and discuss sequencing. A project-specific scope follows a conversation about the home, access, selections and existing conditions.' },
+    { question: 'Can I renovate in phases?', answer: 'Phasing may be possible, depending on how the work, utilities and finish transitions connect. We can discuss priorities and sequencing during planning.' },
+    { question: 'Will I be able to live at home during construction?', answer: 'It depends on which areas are affected, the project sequence and access to essential rooms. We can discuss expected disruption and practical arrangements for your specific scope.' },
+    { question: 'Do renovations require permits or engineering?', answer: 'Requirements depend on the work and property. Structural changes, additions and other regulated work are reviewed for applicable approvals and professional coordination before construction proceeds.' },
+    { question: 'How is the renovation budget and timeline determined?', answer: 'Cost and duration depend on existing conditions, project scope, selected materials, approvals and construction sequence. We discuss those factors before confirming a project-specific estimate and schedule.' },
+  ],
+  gallery: [
+    { image: falconLivingRoom, label: 'Main living space · Calgary area', alt: 'Completed Calgary-area living and dining room renovation with a fireplace and warm wood flooring.' },
+    { image: falconKitchen, label: 'Kitchen · Calgary area', alt: 'Completed Calgary-area kitchen renovation with white cabinetry, light counters and stainless steel appliances.' },
+  ],
 });
 extendService('kitchen-renovations', {
   sections: [{ title: 'A kitchen that supports the way you cook and gather', body: 'Galley, L-shaped, U-shaped and open kitchen layouts each need thoughtful circulation. We coordinate cabinetry, islands, countertops, lighting, flooring, plumbing and electrical with the planned appliances and adjacent rooms.' }],
