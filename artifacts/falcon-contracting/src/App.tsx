@@ -302,8 +302,8 @@ const serviceContent: Record<string, {
   },
 };
 
-export const serviceSeo: Record<string, { title: string; canonical: string }> = {
-  'home-renovations': { title: 'Home Renovation Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
+export const serviceSeo: Record<string, { title: string; canonical: string; description?: string }> = {
+  'home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/home-renovations', description: 'Plan whole-home, main-floor and focused renovations in Calgary with Falcon Contracting Inc. Explore the process, project scope and related services.' },
   'kitchen-renovations': { title: 'Kitchen Renovation Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchen-renovations' },
   'load-bearing-wall-removal': { title: 'Load-Bearing Wall Removal Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/load-bearing-wall-removal' },
   'bathroom-renovations': { title: 'Bathroom Renovation Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/bathroom-renovations' },
@@ -461,7 +461,7 @@ export const pageMeta: Record<string, { title: string; description: string; cano
   '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.', canonical: 'https://falconcontractinginc.com/' },
   '/services/basement-development': { title: 'Basement Development Services Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.', canonical: 'https://falconcontractinginc.com/services/basement-development' },
   '/services/secondary-suites': { title: 'Secondary Suites Calgary | Falcon Contracting', description: 'Build a thoughtful secondary suite in Calgary with practical layouts, durable finishes and a clear residential construction process.', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
-  '/services/home-renovations': { title: 'Home Renovation Services Calgary | Falcon Contracting', description: 'Improve the way your Calgary home works with careful renovation planning, direct communication and dependable residential construction.', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
+  '/services/home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting Inc.', description: 'Plan whole-home, main-floor and focused renovations in Calgary with Falcon Contracting Inc. Explore the process, project scope and related services.', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
   '/services/kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', description: 'Plan Calgary kitchen and bathroom renovations around layouts, cabinetry, countertops, tile, fixtures, lighting and practical storage upgrades.', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
   '/services/garages': { title: 'Garage Construction in Calgary | Falcon Contracting', description: 'Add useful, durable garage space to your Calgary property with a construction approach shaped around storage, access and everyday use.', canonical: 'https://falconcontractinginc.com/services/garages' },
   '/services/landscaping': { title: 'Landscaping Construction in Calgary | Falcon Contracting', description: 'Complete your Calgary property with practical landscaping construction, outdoor spaces, hard-working surfaces and details built for local seasons.', canonical: 'https://falconcontractinginc.com/services/landscaping' },
@@ -1220,6 +1220,7 @@ function ServicePage({ slug }: { slug: string }) {
   const service = services.find((s) => s.slug === slug);
   if (!service) return <NotFound />;
   const content = serviceContent[slug];
+  const isHomeRenovations = slug === 'home-renovations';
   const displayTitle = ({
     'basement-development': 'Calgary basement development',
     garages: 'Calgary garage construction',
@@ -1236,13 +1237,32 @@ function ServicePage({ slug }: { slug: string }) {
       <Seo title={content?.seo?.title || `${service.title} Calgary | Falcon Contracting Inc.`} description={content?.seo?.description || service.short} canonical={content?.seo?.canonical} schemaType="service" serviceName={service.title} faqs={content?.faqs} />
       <Header />
       <main>
-        <section className="border-b border-[hsl(var(--border))] py-16 md:py-24">
+        {isHomeRenovations ? (
+          <section className="border-b border-[hsl(var(--border))] py-12 md:py-20">
+            <div className="container-wide grid items-center gap-12 lg:grid-cols-[1fr_.9fr] lg:gap-16">
+              <div>
+                <p className="eyebrow mb-6 text-[hsl(var(--primary))]">Home renovations · Calgary, AB</p>
+                <h1 className="max-w-3xl font-display text-5xl font-medium leading-[1.08] tracking-tight md:text-6xl xl:text-7xl">Calgary home renovations, planned around you.</h1>
+                <p className="mt-7 max-w-2xl text-lg leading-8 text-[hsl(var(--muted-foreground))]">From one connected room to a whole-home transformation, Falcon Contracting Inc. helps Calgary homeowners make thoughtful changes with a clear plan for the existing space, the construction work and the finished result.</p>
+                <div className="mt-9 flex flex-wrap items-center gap-6">
+                  <Link href="/contact" onClick={() => trackFalconEvent('quote_cta_click', { location: 'home_renovations_hero' })} className="inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]">Plan your renovation <ArrowUpRight size={16} /></Link>
+                  <a href="#home-renovation-options" className="inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-2 text-xs font-bold uppercase tracking-[.12em]">Explore the possibilities <ArrowDownRight size={16} /></a>
+                </div>
+                <p className="mt-9 border-l border-[hsl(var(--primary)/.7)] pl-4 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Whole-home & main-floor work · Kitchens & bathrooms · Structural changes · Additions</p>
+              </div>
+              <figure className="overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]">
+                <img src={falconLivingRoom} alt="Calgary-area living and dining room renovation with a fireplace and warm wood flooring." width="768" height="1020" loading="eager" fetchPriority="high" className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]" />
+                <figcaption className="px-5 py-4 font-mono-brand text-[10px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">Main living space · Calgary area</figcaption>
+              </figure>
+            </div>
+          </section>
+        ) : <section className="border-b border-[hsl(var(--border))] py-16 md:py-24">
           <div className="container-wide max-w-4xl text-center">
             <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">{parentService && !isPrimaryService ? `${parentService.title} · ` : ''}{service.number}</p>
             <h1 className="mb-8 font-display text-5xl font-medium tracking-tight md:text-7xl">{displayTitle}.</h1>
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))] md:text-xl">{service.short}</p>
           </div>
-        </section>
+        </section>}
         <section className="py-16 md:py-20">
           <div className="container-wide grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
             <div>
@@ -1262,6 +1282,30 @@ function ServicePage({ slug }: { slug: string }) {
             </div>
           </div>
         </section>
+        {isHomeRenovations && (
+          <section id="home-renovation-options" className="scroll-mt-20 border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.45)] py-16 md:py-20">
+            <div className="container-wide">
+              <p className="eyebrow mb-5">Where to start</p>
+              <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+                <h2 className="max-w-2xl font-display text-4xl font-medium md:text-5xl">A renovation shaped around your priorities.</h2>
+                <p className="max-w-md text-sm leading-7 text-[hsl(var(--muted-foreground))]">These are common starting points, not preset packages. We discuss the home and your goals before recommending a project scope.</p>
+              </div>
+              <div className="grid gap-px bg-[hsl(var(--border))] md:grid-cols-3">
+                {[
+                  { number: '01', title: 'Whole-home & main-floor', body: 'Bring connected rooms, circulation and finishes into a coherent plan, whether the changes span one level or the whole house.', href: '/contact', link: 'Discuss your home' },
+                  { number: '02', title: 'Kitchens & bathrooms', body: 'Improve the spaces you use every day with thoughtful layouts, durable finishes and coordinated services.', href: '/services/kitchen-renovations', link: 'Explore kitchens' },
+                  { number: '03', title: 'Layout & structure', body: 'Consider a more open or functional layout with the assessment, engineering and permit coordination the work requires.', href: '/services/load-bearing-wall-removal', link: 'Explore wall changes' },
+                ].map((option) => <article key={option.title} className="flex flex-col bg-[hsl(var(--background))] p-7 md:p-8">
+                  <span className="font-mono-brand text-xs text-[hsl(var(--primary))]">{option.number}</span>
+                  <h3 className="mt-8 font-display text-2xl">{option.title}</h3>
+                  <p className="mt-4 flex-1 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{option.body}</p>
+                  <Link href={option.href} className="mt-8 inline-flex w-fit items-center gap-2 border-b border-[hsl(var(--primary))] pb-2 text-xs font-bold uppercase tracking-[.1em]">{option.link} <ArrowUpRight size={15} /></Link>
+                </article>)}
+              </div>
+              <p className="mt-8 text-sm leading-7 text-[hsl(var(--muted-foreground))]">Considering a bathroom, addition or accessory residential building? Explore all the specialized services below.</p>
+            </div>
+          </section>
+        )}
         {(content?.process || content?.checklist) && (
           <section className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.45)] py-16 md:py-20">
             <div className="container-wide grid gap-12 lg:grid-cols-2">

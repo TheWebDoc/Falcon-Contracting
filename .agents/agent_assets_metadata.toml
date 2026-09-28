@@ -84,3 +84,17 @@ mtime_ms = 1790275678738
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/78bfb848-3129-40df-9000-9dd37408f010/80ff01d1-9a76-47f0-a2a8-c0958f018132"
 storage_version_token = "1790275713093548"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "TxleNeENjDC0Y4EYcQT6z"
+uri = "file://falcon-contracting-home-renovations-2026-09-28.zip"
+type = "unspecified"
+title = "Falcon Contracting — updated Netlify ZIP"
+description = "Ready-to-upload site with the expanded Home Renovations page, generated SEO pages, forms, redirects, and sitemap."
+logical_id = "d8726462-9347-426d-a60f-e3727ce24fee"
+content_hash = "sha256:58c6871606fe9e42f4fcd9fbe16c54d72850dc1602ecb2d7d220aaf91440a289"
+size = 6608717
+mtime_ms = 1790626274356
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/d8726462-9347-426d-a60f-e3727ce24fee/59e2f38e-2b0a-4e79-9904-999514b6ec1f"
+storage_version_token = "1790626284011187"
+content_type = "application/octet-stream"
