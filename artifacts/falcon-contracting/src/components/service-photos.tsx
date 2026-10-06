@@ -1,0 +1,94 @@
+import falconKitchen from '@assets/falcon2_1787964570371.webp';
+import falconLivingRoom from '@assets/Falcon3_1787964656305.webp';
+import falconDeck from '@assets/falcon4_1787964676730.webp';
+import falconExterior from '@assets/falcon6_1787964708171.webp';
+import patioPaversAerial from '@assets/PXL_20250609_221959473_1788206953307.webp';
+import patioPaversFinished from '@assets/20250605_200900_1788206982005.webp';
+import patioPaversGarden from '@assets/PXL_20250609_221615345_1788206995349.webp';
+import frontLandscaping from '@assets/20250725_144702_1788207036749.webp';
+import compositeDeck from '@assets/20250928_170229_1788207115440.webp';
+import cedarFence from '@assets/20251003_104810_1788207160724.webp';
+import freestandingTub from '@assets/falcon-bathroom-freestanding-tub.webp';
+import greyVanity from '@assets/falcon-bathroom-grey-vanity.webp';
+import finishedBasement from '@assets/falcon-house-finished-basement.webp';
+import bedroomAdjoining from '@assets/falcon-house-bedroom-adjoining-room.webp';
+import mainLiving from '@assets/falcon-house-main-living-room.webp';
+import finishedBedroom from '@assets/falcon-house-finished-bedroom.webp';
+import interiorFraming from '@assets/falcon-house-interior-framing.webp';
+
+type Photo = { src: string; w: number; h: number; alt: string; caption: string };
+
+const P = {
+  kitchen: { src: falconKitchen, w: 1360, h: 612, alt: 'Completed Calgary-area kitchen with white cabinetry, countertops and stainless steel appliances.', caption: 'Kitchen · Calgary area' },
+  living: { src: falconLivingRoom, w: 768, h: 1020, alt: 'Calgary-area living and dining room with a fireplace and warm wood flooring.', caption: 'Related interior · Calgary area' },
+  deck: { src: falconDeck, w: 765, h: 1020, alt: 'Finished Calgary-area residential deck beside the home.', caption: 'Outdoor living · Calgary area' },
+  exterior: { src: falconExterior, w: 765, h: 1020, alt: 'Calgary-area home exterior with stone, siding, landscaping and a wood garage door.', caption: 'Related residential exterior · Calgary area' },
+  aerial: { src: patioPaversAerial, w: 2000, h: 1125, alt: 'Aerial view of a paving-stone patio and landscaped backyard.', caption: 'Paving-stone patio · Calgary area' },
+  pavers: { src: patioPaversFinished, w: 2000, h: 2000, alt: 'Finished paving-stone patio with a clean pattern and edging.', caption: 'Paving-stone patio, finished' },
+  garden: { src: patioPaversGarden, w: 2000, h: 1125, alt: 'Paving-stone patio set within a residential garden.', caption: 'Related landscaping · patio and garden' },
+  front: { src: frontLandscaping, w: 2000, h: 900, alt: 'Landscaped residential front yard with planting beds and grade work.', caption: 'Related landscaping · front yard' },
+  composite: { src: compositeDeck, w: 2000, h: 900, alt: 'Composite deck with railings attached to a residential home.', caption: 'Composite deck · Calgary area' },
+  fence: { src: cedarFence, w: 2000, h: 924, alt: 'Cedar privacy fence along a residential property line.', caption: 'Cedar fence · Calgary area' },
+  tub: { src: freestandingTub, w: 1800, h: 832, alt: 'Bathroom with white freestanding tub, marble-look tile and dark hexagonal floor.', caption: 'Bathroom renovation · Freestanding tub' },
+  vanity: { src: greyVanity, w: 1800, h: 1800, alt: 'Light grey bathroom vanity with white basin, round mirror and dark tile floor.', caption: 'Bathroom renovation · Vanity' },
+  basement: { src: finishedBasement, w: 1800, h: 1352, alt: 'Finished basement room with wood-look flooring and grey walls.', caption: 'Basement renovation · Finished room' },
+  bedroomAdj: { src: bedroomAdjoining, w: 1800, h: 1352, alt: 'Finished bedroom with an open doorway to an adjoining room.', caption: 'Home renovation · Bedroom' },
+  mainLiving: { src: mainLiving, w: 1800, h: 1352, alt: 'Renovated living space with grey walls, white trim and wood-look flooring.', caption: 'Home renovation · Living space' },
+  bedroom: { src: finishedBedroom, w: 1800, h: 1352, alt: 'Renovated bedroom with grey walls, white baseboards and wood-look flooring.', caption: 'Home renovation · Interior finishes' },
+  framing: { src: interiorFraming, w: 1800, h: 1352, alt: 'Interior framing with exposed wood studs before drywall.', caption: 'Interior framing · Work in progress' },
+};
+const related = (p: Photo, note: string): Photo => ({ ...p, caption: `${note} · ${p.caption.split(' · ').pop()}` });
+
+const map: Record<string, [Photo, Photo]> = {
+  'home-renovations': [P.living, P.bedroomAdj],
+  'kitchen-renovations': [P.kitchen, related(P.living, 'Related interior')],
+  'bathroom-renovations': [P.tub, P.vanity],
+  'kitchens-bathrooms': [P.kitchen, P.vanity],
+  'load-bearing-wall-removal': [P.mainLiving, related(P.living, 'Related open interior')],
+  'home-additions': [P.mainLiving, P.bedroomAdj],
+  'accessory-residential-buildings': [related(P.exterior, 'Related exterior'), related(P.garden, 'Related yard')],
+  'basement-development': [P.basement, P.bedroom],
+  'basement-finishing': [P.basement, P.bedroomAdj],
+  'basement-renovations': [P.basement, P.bedroom],
+  'secondary-suites': [P.basement, related(P.bedroom, 'Related finished room')],
+  'basement-framing': [P.basement, P.framing],
+  framing: [P.mainLiving, P.framing],
+  garages: [related(P.exterior, 'Related exterior'), related(P.front, 'Related property')],
+  'detached-garage-builds': [related(P.exterior, 'Related garage door and exterior'), related(P.front, 'Related property')],
+  'garage-renovations': [related(P.exterior, 'Related garage exterior'), related(P.front, 'Related property')],
+  'garage-flooring': [related(P.exterior, 'Related residential exterior'), related(P.pavers, 'Related paving-stone surface')],
+  'garage-framing': [related(P.exterior, 'Related garage exterior'), related(P.front, 'Related property')],
+  roofing: [related(P.exterior, 'Related residential exterior'), related(P.front, 'Related property')],
+  landscaping: [P.aerial, P.deck],
+  'retaining-walls': [related(P.front, 'Related grade and landscaping'), related(P.garden, 'Related yard')],
+  'paving-stones': [P.aerial, P.pavers],
+  'fence-installations': [P.fence, related(P.front, 'Related property')],
+  'deck-building': [P.composite, P.deck],
+  'custom-pergolas': [related(P.deck, 'Related outdoor living'), related(P.pavers, 'Related patio')],
+  'concrete-services': [related(P.pavers, 'Related patio surface'), related(P.aerial, 'Related patio')],
+};
+const fallback: [Photo, Photo] = [P.mainLiving, related(P.exterior, 'Related exterior')];
+
+export const servicePhotoSlugs = Object.keys(map);
+export const getServicePhotos = (slug: string) => map[slug] ?? fallback;
+export const approachPhotoFor = (slug: string): Photo => getServicePhotos(slug)[1];
+
+export function ServiceHeroPhoto({ slug }: { slug: string }) {
+  const p = getServicePhotos(slug)[0];
+  return (
+    <figure className="mx-auto mt-12 max-w-5xl overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]" data-testid={`img-service-hero-${slug}`}>
+      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="eager" fetchPriority="high" decoding="async" className="aspect-[4/3] w-full object-cover sm:aspect-[16/8]" />
+      <figcaption className="px-5 py-4 text-left font-mono-brand text-[10px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{p.caption}</figcaption>
+    </figure>
+  );
+}
+
+export function ServiceApproachPhoto({ slug }: { slug: string }) {
+  const p = approachPhotoFor(slug);
+  return (
+    <figure className="mt-10 max-w-lg overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]" data-testid={`img-service-approach-${slug}`}>
+      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+      <figcaption className="px-4 py-3 font-mono-brand text-[10px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{p.caption}</figcaption>
+    </figure>
+  );
+}

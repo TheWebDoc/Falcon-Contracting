@@ -12,6 +12,7 @@ import { legacyPosts } from '@/data/legacyPostMetadata';
 import { featuredArticle, featuredArticleBody } from '@/data/featuredArticle';
 import { calgaryBasementArticle, calgaryBasementArticleBody } from '@/data/calgaryBasementArticle';
 import { renovationProjectPhotos } from '@/data/renovationProjectPhotos';
+import { ServiceHeroPhoto, ServiceApproachPhoto } from '@/components/service-photos';
 import { bathroomProjectPhotos } from '@/data/bathroomProjectPhotos';
 
 // Asset Imports
@@ -1287,6 +1288,7 @@ function ServicePage({ slug }: { slug: string }) {
             <h1 className="mb-8 font-display text-5xl font-medium tracking-tight md:text-7xl">{displayTitle}.</h1>
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))] md:text-xl">{service.short}</p>
           </div>
+          <div className="container-wide"><ServiceHeroPhoto slug={slug} /></div>
         </section>}
         <section className="py-16 md:py-20">
           <div className="container-wide grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
@@ -1294,6 +1296,7 @@ function ServicePage({ slug }: { slug: string }) {
               <p className="eyebrow mb-5">The Falcon approach</p>
               <h2 className="font-display text-4xl font-medium leading-tight md:text-5xl">Clear thinking.<br />Careful building.</h2>
               <p className="mt-6 max-w-lg text-lg leading-8 text-[hsl(var(--muted-foreground))]">{content?.intro ?? `Falcon brings a careful, disciplined approach to ${service.title.toLowerCase()}, with clear planning and a practical construction scope.`}</p>
+              <ServiceApproachPhoto slug={slug} />
             </div>
             <div>
               <div className="grid gap-9">

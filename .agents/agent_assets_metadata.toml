@@ -140,3 +140,31 @@ mtime_ms = 1791307488828
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/1f7cd6a3-eb83-4911-8277-dbdacbc557d8/e1bf5056-3d22-4d7d-99a1-bf22527e5ac6"
 storage_version_token = "1791307494882848"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "bg6VwtS1NWSBX9EtMr_l0"
+uri = "file://attached_assets/falcon-contracting-curated-bathrooms-2026-10-06.zip"
+type = "unspecified"
+title = "Falcon Contracting — updated website ZIP"
+description = "Complete Netlify-ready website with five curated bathroom photographs added to the gallery and Bathroom Renovations page, preserving all previous updates."
+logical_id = "e0db0cc4-442d-41a7-b619-763598ca8007"
+content_hash = "sha256:c8c972021dff058475a18abb2b30769ecde5a9cc835c8e13407a29eeaa72d7e4"
+size = 8363392
+mtime_ms = 1791307997530
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/e0db0cc4-442d-41a7-b619-763598ca8007/89bc750e-47cc-4c54-8ba8-0ee39668ef24"
+storage_version_token = "1791308004722293"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "my7THc4w5s8hIbfjBWiHd"
+uri = "file://attached_assets/falcon-contracting-service-page-photos-2026-10-06.zip"
+type = "unspecified"
+title = "Falcon Contracting — service-page photos"
+description = "Complete updated website ZIP with photos in the service-page header and Falcon approach section across all 22 service pages. Includes all previous galleries and updates; ready for Netlify upload."
+logical_id = "2dffe59e-9b09-45ad-9c65-1c44a3fe7356"
+content_hash = "sha256:27080bc6c132b3ff60d7f51bbef4d638a7bcf6e0466b47ac61c3edc80d3324ff"
+size = 8373226
+mtime_ms = 1791308184202
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/2dffe59e-9b09-45ad-9c65-1c44a3fe7356/dd4dd39c-9d1a-45f7-bb9d-b77fe5315ef4"
+storage_version_token = "1791308192594641"
+content_type = "application/octet-stream"
