@@ -58,7 +58,7 @@ const map: Record<string, [Photo, Photo]> = {
   'home-additions': [P.mainLiving, P.bedroomAdj],
   'accessory-residential-buildings': [P.accessoryBuilding, related(P.garden, 'Related yard')],
   'basement-development': [P.basement, P.bedroom],
-  'basement-finishing': [P.basementFinishing, P.bedroomAdj],
+  'basement-finishing': [P.secondarySuite, P.secondarySuiteBathroom],
   'basement-renovations': [P.basement, P.bedroom],
   'secondary-suites': [P.secondarySuite, P.secondarySuiteBathroom],
   'basement-framing': [P.basement, P.framing],
