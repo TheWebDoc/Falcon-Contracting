@@ -168,3 +168,17 @@ mtime_ms = 1791308184202
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/2dffe59e-9b09-45ad-9c65-1c44a3fe7356/dd4dd39c-9d1a-45f7-bb9d-b77fe5315ef4"
 storage_version_token = "1791308192594641"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "2D-THXMwOIkNYnrpHydVr"
+uri = "file://attached_assets/falcon-contracting-hero-backdrops-2026-10-06.zip"
+type = "unspecified"
+title = "Falcon Contracting — hero photo backdrops"
+description = "Complete updated website with full-width photo backdrops behind the hero text on all 22 service pages. Approach photos, galleries and prior updates are preserved."
+logical_id = "1d760993-6a8f-43cb-99bf-382806093aef"
+content_hash = "sha256:6c5cfd30abf402755a33a766b589d1a70b2812530e84eaef6ae8523902306d12"
+size = 8375179
+mtime_ms = 1791308553662
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/1d760993-6a8f-43cb-99bf-382806093aef/f57cc9c4-1d06-4857-8aa3-5985bd6d61e6"
+storage_version_token = "1791308559971402"
+content_type = "application/octet-stream"

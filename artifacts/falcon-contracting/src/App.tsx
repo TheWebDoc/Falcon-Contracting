@@ -1264,31 +1264,28 @@ function ServicePage({ slug }: { slug: string }) {
       <Header />
       <main>
         {isHomeRenovations ? (
-          <section className="border-b border-[hsl(var(--border))] py-12 md:py-20">
-            <div className="container-wide grid items-center gap-12 lg:grid-cols-[1fr_.9fr] lg:gap-16">
+          <section className="relative isolate overflow-hidden border-b border-[hsl(var(--border))] py-20 text-white md:py-28">
+            <ServiceHeroPhoto slug={slug} />
+            <div className="container-wide">
               <div>
                 <p className="eyebrow mb-6 text-[hsl(var(--primary))]">Home renovations · Calgary, AB</p>
                 <h1 className="max-w-3xl font-display text-5xl font-medium leading-[1.08] tracking-tight md:text-6xl xl:text-7xl">Calgary home renovations, planned around you.</h1>
-                <p className="mt-7 max-w-2xl text-lg leading-8 text-[hsl(var(--muted-foreground))]">From one connected room to a whole-home transformation, Falcon Contracting Inc. helps Calgary homeowners make thoughtful changes with a clear plan for the existing space, the construction work and the finished result.</p>
+                <p className="mt-7 max-w-2xl text-lg leading-8 text-white/85">From one connected room to a whole-home transformation, Falcon Contracting Inc. helps Calgary homeowners make thoughtful changes with a clear plan for the existing space, the construction work and the finished result.</p>
                 <div className="mt-9 flex flex-wrap items-center gap-6">
                   <Link href="/contact" onClick={() => trackFalconEvent('quote_cta_click', { location: 'home_renovations_hero' })} className="inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]">Plan your renovation <ArrowUpRight size={16} /></Link>
                   <a href="#home-renovation-options" className="inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-2 text-xs font-bold uppercase tracking-[.12em]">Explore the possibilities <ArrowDownRight size={16} /></a>
                 </div>
-                <p className="mt-9 border-l border-[hsl(var(--primary)/.7)] pl-4 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Whole-home & main-floor work · Kitchens & bathrooms · Structural changes · Additions</p>
+                <p className="mt-9 border-l border-[hsl(var(--primary)/.7)] pl-4 text-sm leading-6 text-white/85">Whole-home & main-floor work · Kitchens & bathrooms · Structural changes · Additions</p>
               </div>
-              <figure className="overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]">
-                <img src={falconLivingRoom} alt="Calgary-area living and dining room renovation with a fireplace and warm wood flooring." width="768" height="1020" loading="eager" fetchPriority="high" className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]" />
-                <figcaption className="px-5 py-4 font-mono-brand text-[10px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">Main living space · Calgary area</figcaption>
-              </figure>
             </div>
           </section>
-        ) : <section className="border-b border-[hsl(var(--border))] py-16 md:py-24">
+        ) : <section className="relative isolate flex min-h-[440px] items-center overflow-hidden border-b border-[hsl(var(--border))] py-20 text-white md:min-h-[520px] md:py-28">
+          <ServiceHeroPhoto slug={slug} />
           <div className="container-wide max-w-4xl text-center">
             <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">{parentService && !isPrimaryService ? `${parentService.title} · ` : ''}{service.number}</p>
             <h1 className="mb-8 font-display text-5xl font-medium tracking-tight md:text-7xl">{displayTitle}.</h1>
-            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))] md:text-xl">{service.short}</p>
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">{service.short}</p>
           </div>
-          <div className="container-wide"><ServiceHeroPhoto slug={slug} /></div>
         </section>}
         <section className="py-16 md:py-20">
           <div className="container-wide grid gap-12 lg:grid-cols-[.85fr_1.15fr]">

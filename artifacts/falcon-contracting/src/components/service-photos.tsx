@@ -76,9 +76,10 @@ export const approachPhotoFor = (slug: string): Photo => getServicePhotos(slug)[
 export function ServiceHeroPhoto({ slug }: { slug: string }) {
   const p = getServicePhotos(slug)[0];
   return (
-    <figure className="mx-auto mt-12 max-w-5xl overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]" data-testid={`img-service-hero-${slug}`}>
-      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="eager" fetchPriority="high" decoding="async" className="aspect-[4/3] w-full object-cover sm:aspect-[16/8]" />
-      <figcaption className="px-5 py-4 text-left font-mono-brand text-[10px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{p.caption}</figcaption>
+    <figure className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-black" data-testid={`img-service-hero-${slug}`}>
+      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/60 to-black/80" aria-hidden="true" />
+      <figcaption className="sr-only">{p.caption}</figcaption>
     </figure>
   );
 }
