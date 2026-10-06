@@ -1138,7 +1138,7 @@ function Home() {
           </div>
         </section>
 
-        <section id="our-process" className="scroll-mt-24 border-t border-[hsl(var(--border))] py-20 md:py-24 lg:scroll-mt-28">
+        <section id="our-process" className="scroll-mt-24 border-t border-[hsl(var(--border))] pt-20 pb-8 md:pt-24 md:pb-10 lg:scroll-mt-28">
           <div className="container-wide">
             <p className="eyebrow mb-5">Our process</p>
             <h2 className="font-display text-4xl font-medium md:text-5xl">From first consultation to final walkthrough.</h2>
@@ -1163,7 +1163,7 @@ function Home() {
         </section>
 
         {/* SERVICES */}
-        <section className="py-24 md:py-32">
+        <section className="pt-8 pb-24 md:pt-10 md:pb-32">
           <div className="container-wide">
             <div className="mb-16 md:flex md:items-end md:justify-between">
               <div>
