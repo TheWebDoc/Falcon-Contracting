@@ -34,6 +34,7 @@ import homeCardGarages from '@assets/falcon-home-card-garages.webp';
 import homeCardLandscaping from '@assets/falcon-home-card-landscaping.webp';
 import processSitePhoto from '@assets/falcon-detached-garage-siding-progress.webp';
 import processConstructionPhoto from '@assets/falcon-house-interior-framing.webp';
+import processWalkthroughPhoto from '@assets/falcon-bathroom-backlit-vanity.webp';
 
 const homeServiceImages: Record<string, string> = {
   'home-renovations': falconLivingRoom,
@@ -821,12 +822,12 @@ function Header() {
   
   return (
     <header className="sticky top-0 z-40 border-b border-[hsl(var(--border))] bg-[hsl(var(--background)/.95)] backdrop-blur-lg">
-      <div className="container-wide relative flex h-20 items-center justify-between gap-5">
+      <div className="container-wide relative flex h-24 items-center justify-between gap-4 lg:h-28">
         <Link href="/" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })} className="flex items-center gap-3 transition-opacity hover:opacity-90" data-testid="link-header-logo" aria-label="Go to Falcon Contracting homepage">
-          <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="48" height="48" className="h-11 w-11 rounded-full border-2 border-[hsl(var(--primary))] object-cover object-top" data-testid="img-header-logo" />
+          <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="80" height="80" className="h-16 w-16 shrink-0 rounded-full border-2 border-[hsl(var(--primary))] object-cover object-top lg:h-20 lg:w-20" data-testid="img-header-logo" />
           <span className="hidden text-xs font-bold uppercase tracking-[.2em] text-[hsl(var(--foreground))] sm:block">Falcon<br /><span className="font-mono-brand font-normal tracking-[.1em] text-[hsl(var(--muted-foreground))]">Contracting Inc.</span></span>
         </Link>
-        <nav className="hidden items-center gap-1 rounded-full bg-[hsl(var(--card))] px-1 py-1 shadow-sm lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 rounded-full bg-[hsl(var(--card))] px-1 py-1 shadow-sm xl:flex" aria-label="Primary navigation">
           <div className="relative">
             <button type="button" onClick={() => { setServicesOpen(!servicesOpen); setContactOpen(false); }} className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold transition-colors ${servicesOpen ? 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))]'}`} aria-expanded={servicesOpen} aria-haspopup="true" data-testid="button-nav-services">Services <ChevronDown size={14} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
             {servicesOpen && (
@@ -888,12 +889,12 @@ function Header() {
         <div className="flex items-center gap-4">
           <a href={phoneHref} onClick={() => trackFalconEvent('phone_click', { location: 'header' })} className="hidden items-center gap-2 text-sm font-bold tracking-wider text-[hsl(var(--foreground))] transition-colors hover:text-[hsl(var(--primary))] xl:flex" data-testid="link-header-phone"><Phone size={16} className="text-[hsl(var(--primary))]" /> {phone}</a>
           <button type="button" onClick={() => { setContactOpen(!contactOpen); setServicesOpen(false); }} className={`hidden items-center gap-2 px-6 py-3 text-[11px] font-extrabold uppercase tracking-[.15em] transition-transform hover:-translate-y-0.5 md:flex ${contactOpen ? 'bg-[hsl(var(--card))] text-[hsl(var(--foreground))]' : 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]'}`} aria-expanded={contactOpen} aria-haspopup="dialog" data-testid="button-header-quote">{contactOpen ? 'Close form' : 'Quick Quote'} <ArrowUpRight size={14} /></button>
-          <button type="button" onClick={() => setOpen(!open)} className="p-2 lg:hidden text-[hsl(var(--primary))]" aria-label={open ? 'Close menu' : 'Open menu'} data-testid="button-mobile-menu">{open ? <X size={24} /> : <Menu size={24} />}</button>
+          <button type="button" onClick={() => setOpen(!open)} className="p-2 xl:hidden text-[hsl(var(--primary))]" aria-label={open ? 'Close menu' : 'Open menu'} data-testid="button-mobile-menu">{open ? <X size={24} /> : <Menu size={24} />}</button>
         </div>
         {contactOpen && <div className="absolute right-0 top-[calc(100%+.75rem)] z-50 hidden w-[min(410px,calc(100vw-2rem))] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 shadow-2xl md:block" role="dialog" aria-label="Quick quote form" data-testid="header-contact-panel"><QuickQuoteForm idPrefix="header" /></div>}
       </div>
       {open && (
-        <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--background))] px-5 py-6 lg:hidden">
+        <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--background))] px-5 py-6 xl:hidden">
           <nav className="container-wide grid gap-2" aria-label="Mobile navigation">
             <button type="button" onClick={() => setServicesOpen(!servicesOpen)} className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-4 pt-2 text-left font-display text-2xl font-medium" aria-expanded={servicesOpen} data-testid="button-mobile-services">Services <ChevronDown size={22} className={`transition-transform text-[hsl(var(--primary))] ${servicesOpen ? 'rotate-180' : ''}`} /></button>
             {servicesOpen && (
@@ -1139,7 +1140,7 @@ function Home() {
           </div>
         </section>
 
-        <section id="our-process" className="scroll-mt-20 border-t border-[hsl(var(--border))] py-20 md:py-24">
+        <section id="our-process" className="scroll-mt-24 border-t border-[hsl(var(--border))] py-20 md:py-24 lg:scroll-mt-28">
           <div className="container-wide">
             <p className="eyebrow mb-5">Our process</p>
             <h2 className="font-display text-4xl font-medium md:text-5xl">From first consultation to final walkthrough.</h2>
@@ -1149,7 +1150,7 @@ function Home() {
                 { title: 'Consultation', body: 'We discuss what you want to change, how you use the space, your priorities and the questions that need answering before a scope can be set.', Icon: Phone, image: falconLivingRoom },
                 { title: 'Site & scope', body: 'Existing conditions, access, services, materials and any structural or permit considerations inform a realistic sequence and project scope.', Icon: Ruler, image: processSitePhoto },
                 { title: 'Construction', body: 'Work proceeds in a coordinated order, with practical communication about progress, decisions and any conditions uncovered along the way.', Icon: Hammer, image: processConstructionPhoto },
-                { title: 'Walkthrough', body: 'We review the completed work together, discuss finishing details and confirm the next steps before closing out the project.', Icon: Check, image: falconKitchen },
+                { title: 'Walkthrough', body: 'We review the completed work together, discuss finishing details and confirm the next steps before closing out the project.', Icon: Check, image: processWalkthroughPhoto },
               ].map((step, index) => (
                 <li key={step.title} className="relative isolate min-h-[340px] overflow-hidden bg-[hsl(var(--background))] p-7 text-white">
                   <img src={step.image} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover" />
@@ -1331,7 +1332,7 @@ function ServicePage({ slug }: { slug: string }) {
           </div>
         </section>
         {isHomeRenovations && (
-          <section id="home-renovation-options" className="scroll-mt-20 border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.45)] py-16 md:py-20">
+          <section id="home-renovation-options" className="scroll-mt-24 border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.45)] py-16 md:py-20 lg:scroll-mt-28">
             <div className="container-wide">
               <p className="eyebrow mb-5">Where to start</p>
               <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
