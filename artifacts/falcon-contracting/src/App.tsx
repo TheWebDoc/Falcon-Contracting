@@ -1051,15 +1051,14 @@ function CtaBand() {
 
 function ReviewsSection() {
   return (
-    <section id="reviews" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] py-16 md:py-20">
+    <section id="reviews" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] pt-16 md:pt-20">
       <div className="container-wide">
-        <div className="mb-10">
+        <div className="mb-6">
           <p className="eyebrow mb-4">Customer experiences</p>
           <h2 className="font-display text-4xl font-medium md:text-5xl">Hear directly from our customers.</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Read what customers say about working with Falcon Contracting Inc.</p>
         </div>
         <GoogleReviewsWidget />
-        <a href={reviewSearchUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-2 text-xs font-bold uppercase tracking-[.12em]">View reviews on Google <ExternalLink size={14} /></a>
       </div>
     </section>
   );

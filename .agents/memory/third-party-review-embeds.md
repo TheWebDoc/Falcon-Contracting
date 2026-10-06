@@ -14,3 +14,9 @@ Keep the live reviews widget while visually covering its free-widget branding wi
 **Why:** The user explicitly requested the cover and normal arrow cursor rather than replacing the review source, and confirmed the branding was gone after the cover was extended.
 
 **How to apply:** Preserve review cards, links, and navigation controls. Recheck the cover on desktop and mobile if the third-party layout changes.
+
+Use lazy loading at the outer iframe only when cropping the widget's duplicate heading.
+
+**Why:** Moving the initially empty widget above its viewport prevents Elfsight's own lazy-loading observer from activating, leaving the reviews blank.
+
+**How to apply:** Keep the iframe lazy-loaded, but initialize the widget normally inside it when its top is cropped.

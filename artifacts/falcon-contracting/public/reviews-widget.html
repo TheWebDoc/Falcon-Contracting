@@ -7,7 +7,8 @@
     <title>Falcon Contracting Inc. Google reviews</title>
     <style>
       html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
-      #reviews { position: relative; }
+      /* Crop the widget's duplicate heading; the host section already has one. */
+      #reviews { position: relative; margin-top: -64px; }
       #branding-cover {
         position: absolute;
         bottom: 0;
@@ -23,13 +24,14 @@
   </head>
   <body>
     <div id="reviews">
-      <div class="elfsight-app-5f9ac1e7-c2a9-42fe-a695-ff025a972c91" data-elfsight-app-lazy></div>
+      <div class="elfsight-app-5f9ac1e7-c2a9-42fe-a695-ff025a972c91"></div>
       <div id="branding-cover" aria-hidden="true"></div>
     </div>
     <script>
       const reviews = document.getElementById('reviews');
       const updateHeight = () => {
-        const height = reviews.getBoundingClientRect().height;
+        // Exclude the covered branding strip from the host layout's height.
+        const height = reviews.getBoundingClientRect().bottom - document.getElementById('branding-cover').offsetHeight;
         if (height > 0) {
           window.parent.postMessage({ type: 'falcon-reviews-height', height: height + 4 }, window.location.origin);
         }
