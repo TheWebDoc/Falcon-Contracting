@@ -20,6 +20,7 @@ import secondarySuiteBathroom from '@assets/falcon-secondary-suite-bathroom.webp
 import secondarySuiteShowerBathroom from '@assets/falcon-secondary-suite-shower-bathroom.webp';
 import basementRenovationStairs from '@assets/falcon-basement-renovations-stair-slat-wall.webp';
 import detachedGarageHero from '@assets/falcon-detached-garage-build-hero.webp';
+import garageRenovationsHero from '@assets/falcon-garage-renovations-hero.webp';
 import detachedGarageSiding from '@assets/falcon-detached-garage-siding-progress.webp';
 import bedroomAdjoining from '@assets/falcon-house-bedroom-adjoining-room.webp';
 import mainLiving from '@assets/falcon-house-main-living-room.webp';
@@ -29,6 +30,7 @@ import interiorFraming from '@assets/falcon-house-interior-framing.webp';
 type Photo = { src: string; w: number; h: number; alt: string; caption: string; aspect?: 'square' | 'portrait' | 'natural' };
 
 const P = {
+  garageRenovation: { src: garageRenovationsHero, w: 2000, h: 924, alt: 'Garage interior with a sectional garage door, ceiling opener, drywall, overhead storage shelving, recessed lights and a concrete floor.', caption: 'Garage renovations · Interior' },
   detachedGarageSiding: { src: detachedGarageSiding, w: 832, h: 1800, alt: 'Detached garage under construction with dark horizontal siding, exposed house wrap, an open garage doorway and snow on the ground.', caption: 'Detached garage build · Siding in progress', aspect: 'natural' as const },
   detachedGarage: { src: detachedGarageHero, w: 2000, h: 924, alt: 'Detached garage exterior with dark horizontal siding, a window, open side entry, fenced yard and paving-stone patio.', caption: 'Detached garage build · Exterior' },
   basementStairs: { src: basementRenovationStairs, w: 1350, h: 1800, alt: 'Renovated basement with carpeted stairs, a vertical wood-slat feature wall, wood-look flooring and a wet bar.', caption: 'Basement renovations · Stairs and feature wall', aspect: 'portrait' as const },
@@ -75,7 +77,7 @@ const map: Record<string, [Photo, Photo]> = {
   framing: [P.mainLiving, P.framing],
   garages: [related(P.exterior, 'Related exterior'), related(P.front, 'Related property')],
   'detached-garage-builds': [P.detachedGarage, P.detachedGarageSiding],
-  'garage-renovations': [related(P.exterior, 'Related garage exterior'), related(P.front, 'Related property')],
+  'garage-renovations': [P.garageRenovation, related(P.front, 'Related property')],
   'garage-flooring': [related(P.exterior, 'Related residential exterior'), related(P.pavers, 'Related paving-stone surface')],
   'garage-framing': [related(P.exterior, 'Related garage exterior'), related(P.front, 'Related property')],
   roofing: [related(P.exterior, 'Related residential exterior'), related(P.front, 'Related property')],
