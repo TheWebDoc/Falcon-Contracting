@@ -7,11 +7,24 @@
     <title>Falcon Contracting Inc. Google reviews</title>
     <style>
       html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+      #reviews { position: relative; }
+      #branding-cover {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 36px;
+        z-index: 2147483647;
+        background: hsl(0 0% 9%);
+        cursor: default;
+        pointer-events: auto;
+      }
     </style>
   </head>
   <body>
     <div id="reviews">
       <div class="elfsight-app-5f9ac1e7-c2a9-42fe-a695-ff025a972c91" data-elfsight-app-lazy></div>
+      <div id="branding-cover" aria-hidden="true"></div>
     </div>
     <script>
       const reviews = document.getElementById('reviews');

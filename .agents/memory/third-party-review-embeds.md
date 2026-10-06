@@ -8,3 +8,9 @@ Keep Elfsight in a separate static iframe document with validated height message
 **Why:** The widget rendered real reviews but raised an opaque exception that activated Replit's runtime error overlay. Anonymous cross-origin script loading did not resolve it. Static iframe isolation displayed the widget on desktop and mobile without obscuring the host page, while preserving host error reporting.
 
 **How to apply:** Preserve this isolation when updating the reviews embed. Check that the iframe document is served as plain static HTML without development overlay injection, and validate message origin and source before accepting resize updates.
+
+Keep the live reviews widget while visually covering its free-widget branding with a matching, non-clickable area.
+
+**Why:** The user explicitly requested the cover and normal arrow cursor rather than replacing the review source.
+
+**How to apply:** Preserve review cards, links, and navigation controls. Recheck the cover on desktop and mobile if the third-party layout changes.
