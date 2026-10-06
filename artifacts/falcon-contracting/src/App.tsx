@@ -11,6 +11,8 @@ import { legacyPages } from '@/data/legacyPages';
 import { legacyPosts } from '@/data/legacyPostMetadata';
 import { featuredArticle, featuredArticleBody } from '@/data/featuredArticle';
 import { calgaryBasementArticle, calgaryBasementArticleBody } from '@/data/calgaryBasementArticle';
+import { renovationProjectPhotos } from '@/data/renovationProjectPhotos';
+import { bathroomProjectPhotos } from '@/data/bathroomProjectPhotos';
 
 // Asset Imports
 import falconLogo from '@assets/Falcon_Contracting_Logo_1787963078644.webp';
@@ -433,6 +435,25 @@ extendService('accessory-residential-buildings', {
   faqs: [{ question: 'Can Falcon assess an accessory building idea?', answer: 'Yes. Request a feasibility conversation to discuss the property, access, utilities, privacy, intended use and approval considerations.' }],
 });
 
+for (const photo of [...renovationProjectPhotos, ...bathroomProjectPhotos]) {
+  for (const slug of photo.serviceSlugs) {
+    const content = serviceContent[slug];
+    if (!content) continue;
+    content.gallery = [...(content.gallery ?? []), { image: photo.image, label: photo.label, alt: photo.alt }];
+  }
+}
+
+const galleryServicePaths: Record<string, string> = {
+  Kitchens: '/services/kitchen-renovations',
+  Bathrooms: '/services/bathroom-renovations',
+  Basements: '/services/basement-development',
+  'Secondary suites': '/services/secondary-suites',
+  Roofing: '/services/roofing',
+  'Framing & renovations': '/services/home-renovations',
+  Landscaping: '/services/landscaping',
+  'Garages & exteriors': '/services/garages',
+};
+
 const galleryItems = [
   { image: falconKitchen, width: 1360, height: 612, category: 'Kitchens', label: 'Kitchens · Calgary area', title: 'A kitchen made for the everyday.', caption: 'Scope: kitchen renovation. Design challenge: coordinate an inviting work zone with storage and durable finishes. Materials shown: white cabinetry, light counters and stainless appliances. Location: Calgary area.', alt: 'Completed Calgary-area kitchen renovation with white cabinets, counters and stainless steel appliances.' },
   { image: falconLivingRoom, width: 768, height: 1020, category: 'Framing & renovations', label: 'Framing & renovations · Calgary area', title: 'Room to gather, room to live.', caption: 'Scope: main living-space renovation. Design challenge: connect living and dining areas while keeping the room comfortable for daily use. Finishes shown: fireplace surround, warm flooring and neutral surfaces. Location: Calgary area.', alt: 'Open-concept living and dining room renovation with a fireplace, seating and warm wood floors.' },
@@ -444,6 +465,8 @@ const galleryItems = [
   { image: frontLandscaping, width: 2000, height: 900, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A low-maintenance first impression.', caption: 'Scope: front-yard landscaping. Design challenge: create a tidy, durable entry landscape with simple maintenance. Materials shown: decorative rock, river stones and evergreen shrubs. Location: Calgary area.', alt: 'Front-yard landscaping in Calgary with white decorative rock, river stones and shaped evergreen shrubs.' },
   { image: compositeDeck, width: 2000, height: 900, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A deck that feels like part of home.', caption: 'Scope: deck renovation. Design challenge: add a durable outdoor living surface that relates to the home. Materials shown: dark composite decking and white railings. Location: Calgary area.', alt: 'Dark composite deck with white railings beside a Calgary home.' },
   { image: cedarFence, width: 2000, height: 924, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A better boundary for the backyard.', caption: 'Scope: cedar privacy fence. Design challenge: establish a clean, useful backyard boundary. Material shown: cedar fencing. Location: Calgary area.', alt: 'New cedar privacy fence enclosing a sunny Calgary-area residential backyard.' },
+  ...renovationProjectPhotos,
+  ...bathroomProjectPhotos,
 ];
 
 function getImageDimensions(image: string) {
@@ -1660,7 +1683,7 @@ function Gallery() {
                     <p className="font-display text-xl">{item.title}</p>
                     <p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">{item.caption}</p>
                     <div className="mt-4 flex flex-wrap gap-3 text-[10px] font-bold uppercase tracking-[.12em]">
-                      <Link href={item.category === 'Kitchens' ? '/services/kitchen-renovations' : item.category === 'Framing & renovations' ? '/services/home-renovations' : item.category === 'Garages & exteriors' ? '/services/garages' : '/services/landscaping'} className="text-[hsl(var(--primary))] hover:underline">Related service <ArrowUpRight size={13} className="ml-1 inline" /></Link>
+                       <Link href={galleryServicePaths[item.category] ?? '/services/home-renovations'} className="text-[hsl(var(--primary))] hover:underline">Related service <ArrowUpRight size={13} className="ml-1 inline" /></Link>
                       <Link href="/contact" className="text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))]">Discuss a project <ArrowUpRight size={13} className="ml-1 inline" /></Link>
                     </div>
                   </div>

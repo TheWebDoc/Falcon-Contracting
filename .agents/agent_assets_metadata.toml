@@ -112,3 +112,31 @@ mtime_ms = 1791306816367
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/0713bed7-c61b-4578-85ff-8f40209ae484/40f43252-fb51-449e-a93a-5eb9184a6661"
 storage_version_token = "1791306821837904"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "fexwkSD0yHULt09wfBINp"
+uri = "file://falcon-contracting-gallery-2026-10-06.zip"
+type = "unspecified"
+title = "Falcon Contracting — Updated Gallery & Service Photos"
+description = "Complete Netlify upload ZIP including five selected project photos, matching service-page images, and the Google Reviews widget."
+logical_id = "b3ac71e8-8ba8-456c-9297-4c97a0cdd2ae"
+content_hash = "sha256:ff92b81c1fc950dee6475c7cec8c8f37c2dee382e203fca51b2be112e1601164"
+size = 7231320
+mtime_ms = 1791307407137
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/b3ac71e8-8ba8-456c-9297-4c97a0cdd2ae/37be7bf1-8c83-4556-a218-6c4221de0c3a"
+storage_version_token = "1791307414958411"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "Hu94SsH7hblVWTSNiiYAK"
+uri = "file://falcon-contracting-bathroom-photos-2026-10-06.zip"
+type = "unspecified"
+title = "Falcon Contracting — Bathroom Photos Update"
+description = "Complete Netlify upload ZIP with all three bathroom photos in the gallery and Bathroom Renovations page, plus all previous updates."
+logical_id = "1f7cd6a3-eb83-4911-8277-dbdacbc557d8"
+content_hash = "sha256:cb13bccb03983d3003db24f594f5dc7cb66a0c597b913fe4fde032636089ff2b"
+size = 7618247
+mtime_ms = 1791307488828
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/1f7cd6a3-eb83-4911-8277-dbdacbc557d8/e1bf5056-3d22-4d7d-99a1-bf22527e5ac6"
+storage_version_token = "1791307494882848"
+content_type = "application/octet-stream"
