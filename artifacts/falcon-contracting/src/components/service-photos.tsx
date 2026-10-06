@@ -17,6 +17,7 @@ import basementFinishingHero from '@assets/falcon-basement-finishing-bar-hero.we
 import secondarySuitesHero from '@assets/falcon-secondary-suites-hero.webp';
 import secondarySuiteKitchenHero from '@assets/falcon-secondary-suite-kitchen-hero.webp';
 import secondarySuiteBathroom from '@assets/falcon-secondary-suite-bathroom.webp';
+import secondarySuiteShowerBathroom from '@assets/falcon-secondary-suite-shower-bathroom.webp';
 import bedroomAdjoining from '@assets/falcon-house-bedroom-adjoining-room.webp';
 import mainLiving from '@assets/falcon-house-main-living-room.webp';
 import finishedBedroom from '@assets/falcon-house-finished-bedroom.webp';
@@ -25,6 +26,7 @@ import interiorFraming from '@assets/falcon-house-interior-framing.webp';
 type Photo = { src: string; w: number; h: number; alt: string; caption: string; aspect?: 'square' | 'portrait' };
 
 const P = {
+  secondarySuiteShower: { src: secondarySuiteShowerBathroom, w: 1800, h: 1800, alt: 'Secondary suite bathroom with a frosted-glass corner shower, vertical grey tile, white vanity, large mirror and wood-look flooring.', caption: 'Secondary suites · Shower and vanity', aspect: 'square' as const },
   secondarySuiteKitchen: { src: secondarySuiteKitchenHero, w: 2000, h: 924, alt: 'Secondary suite kitchen with blue-fronted cabinets, white countertops, stainless steel appliances and wood-look flooring.', caption: 'Secondary suites · Kitchen' },
   secondarySuiteBathroom: { src: secondarySuiteBathroom, w: 1352, h: 1800, alt: 'Secondary suite bathroom with a light vanity, white basin, black-framed mirror, two wall lights, white toilet and wood-look flooring.', caption: 'Secondary suites · Bathroom', aspect: 'portrait' as const },
   secondarySuite: { src: secondarySuitesHero, w: 2000, h: 1502, alt: 'Finished lower-level interior with light grey walls, wood-look flooring, recessed lighting, white doors and a carpeted staircase.', caption: 'Secondary suites · Finished interior' },
@@ -62,7 +64,7 @@ const map: Record<string, [Photo, Photo]> = {
   'basement-development': [P.basement, P.bedroom],
   'basement-finishing': [P.secondarySuite, P.secondarySuiteBathroom],
   'basement-renovations': [P.basement, P.bedroom],
-  'secondary-suites': [P.secondarySuiteKitchen, P.secondarySuiteBathroom],
+  'secondary-suites': [P.secondarySuiteKitchen, P.secondarySuiteShower],
   'basement-framing': [P.basement, P.framing],
   framing: [P.mainLiving, P.framing],
   garages: [related(P.exterior, 'Related exterior'), related(P.front, 'Related property')],
