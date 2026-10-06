@@ -1,3 +1,4 @@
+- [Prerender duplicate images](prerender-duplicate-images.md) — Reuse identical existing image assets; deduplicated build filenames can break prerender URLs.
 - [Epoxy flooring photos](epoxy-flooring-photos.md) — No photos available yet; keep this service page photo-free until supplied.
 - [External mail hostname](external-mail-hostname.md) — Use the hosting server hostname for secure mail clients; the branded mail hostname has a certificate mismatch.
 - [Third-party review embeds](third-party-review-embeds.md) — Isolate Elfsight from the host page rather than disabling runtime error reporting.

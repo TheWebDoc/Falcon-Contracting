@@ -29,6 +29,18 @@ import patioPaversGarden from '@assets/PXL_20250609_221615345_1788206995349.webp
 import frontLandscaping from '@assets/20250725_144702_1788207036749.webp';
 import compositeDeck from '@assets/20250928_170229_1788207115440.webp';
 import cedarFence from '@assets/20251003_104810_1788207160724.webp';
+import homeCardBasements from '@assets/falcon-home-card-basements.webp';
+import homeCardGarages from '@assets/falcon-home-card-garages.webp';
+import homeCardLandscaping from '@assets/falcon-home-card-landscaping.webp';
+import processSitePhoto from '@assets/falcon-detached-garage-siding-progress.webp';
+import processConstructionPhoto from '@assets/falcon-house-interior-framing.webp';
+
+const homeServiceImages: Record<string, string> = {
+  'home-renovations': falconLivingRoom,
+  'basement-development': homeCardBasements,
+  garages: homeCardGarages,
+  landscaping: homeCardLandscaping,
+};
 
 const queryClient = new QueryClient();
 const phone = '587-435-7321';
@@ -1127,18 +1139,26 @@ function Home() {
           </div>
         </section>
 
-        <section className="border-t border-[hsl(var(--border))] py-20 md:py-24">
+        <section id="our-process" className="scroll-mt-20 border-t border-[hsl(var(--border))] py-20 md:py-24">
           <div className="container-wide">
             <p className="eyebrow mb-5">Our process</p>
             <h2 className="font-display text-4xl font-medium md:text-5xl">From first consultation to final walkthrough.</h2>
             <p className="mt-6 max-w-2xl text-base leading-7 text-[hsl(var(--muted-foreground))]">The details vary by property and scope. These four stages show how we turn an initial idea into a workable plan and a finished space.</p>
             <ol className="mt-10 grid gap-px bg-[hsl(var(--border))] md:grid-cols-4">
               {[
-                { title: 'Consultation', body: 'We discuss what you want to change, how you use the space, your priorities and the questions that need answering before a scope can be set.', Icon: Phone },
-                { title: 'Site & scope', body: 'Existing conditions, access, services, materials and any structural or permit considerations inform a realistic sequence and project scope.', Icon: Ruler },
-                { title: 'Construction', body: 'Work proceeds in a coordinated order, with practical communication about progress, decisions and any conditions uncovered along the way.', Icon: Hammer },
-                { title: 'Walkthrough', body: 'We review the completed work together, discuss finishing details and confirm the next steps before closing out the project.', Icon: Check },
-              ].map((step, index) => <li key={step.title} className="bg-[hsl(var(--background))] p-7"><div className="flex items-center justify-between text-[hsl(var(--primary))]"><span className="font-mono-brand text-xs">0{index + 1}</span><step.Icon size={28} aria-hidden="true" /></div><h3 className="mt-7 font-display text-xl">{step.title}</h3><p className="mt-4 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{step.body}</p></li>)}
+                { title: 'Consultation', body: 'We discuss what you want to change, how you use the space, your priorities and the questions that need answering before a scope can be set.', Icon: Phone, image: falconLivingRoom },
+                { title: 'Site & scope', body: 'Existing conditions, access, services, materials and any structural or permit considerations inform a realistic sequence and project scope.', Icon: Ruler, image: processSitePhoto },
+                { title: 'Construction', body: 'Work proceeds in a coordinated order, with practical communication about progress, decisions and any conditions uncovered along the way.', Icon: Hammer, image: processConstructionPhoto },
+                { title: 'Walkthrough', body: 'We review the completed work together, discuss finishing details and confirm the next steps before closing out the project.', Icon: Check, image: falconKitchen },
+              ].map((step, index) => (
+                <li key={step.title} className="relative isolate min-h-[340px] overflow-hidden bg-[hsl(var(--background))] p-7 text-white">
+                  <img src={step.image} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover" />
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-black/35 via-black/55 to-black/80" />
+                  <div className="flex items-center justify-between text-[hsl(var(--primary))]"><span className="font-mono-brand text-xs">0{index + 1}</span><step.Icon size={28} aria-hidden="true" /></div>
+                  <h3 className="mt-7 font-display text-xl">{step.title}</h3>
+                  <p className="mt-4 text-sm leading-7 text-white/90">{step.body}</p>
+                </li>
+              ))}
             </ol>
           </div>
         </section>
@@ -1157,13 +1177,15 @@ function Home() {
               {primaryServices.map((service) => {
                 const Icon = service.icon;
                 return (
-                  <Link key={service.slug} href={`/services/${service.slug}`} className="group relative bg-[hsl(var(--background))] p-8 transition-colors hover:bg-[hsl(var(--card))]" data-testid={`link-home-service-${service.slug}`}>
-                    <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-sm bg-[hsl(var(--primary)/.1)] text-[hsl(var(--primary))] transition-transform group-hover:scale-110">
+                  <Link key={service.slug} href={`/services/${service.slug}`} className="group relative isolate min-h-[340px] overflow-hidden bg-[hsl(var(--background))] p-8 text-white" data-testid={`link-home-service-${service.slug}`}>
+                    <img src={homeServiceImages[service.slug]} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-black/35 via-black/55 to-black/80" />
+                    <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-sm bg-black/50 text-[hsl(var(--primary))] transition-transform group-hover:scale-110">
                       <Icon size={24} />
                     </div>
-                    <p className="font-mono-brand mb-4 text-[10px] font-bold text-[hsl(var(--muted-foreground))]">{service.number}</p>
+                    <p className="font-mono-brand mb-4 text-[10px] font-bold text-white/80">{service.number}</p>
                     <h3 className="mb-3 font-display text-2xl font-medium">{service.title}</h3>
-                    <p className="mb-8 text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">{service.short}</p>
+                    <p className="mb-8 text-sm leading-relaxed text-white/90">{service.short}</p>
                     <div className="absolute bottom-8 right-8 text-[hsl(var(--primary))] opacity-0 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100">
                       <ArrowUpRight size={20} />
                     </div>
