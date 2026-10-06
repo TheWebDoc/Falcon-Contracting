@@ -11,6 +11,6 @@ Keep Elfsight in a separate static iframe document with validated height message
 
 Keep the live reviews widget while visually covering its free-widget branding with a matching, non-clickable area.
 
-**Why:** The user explicitly requested the cover and normal arrow cursor rather than replacing the review source.
+**Why:** The user explicitly requested the cover and normal arrow cursor rather than replacing the review source, and confirmed the branding was gone after the cover was extended.
 
 **How to apply:** Preserve review cards, links, and navigation controls. Recheck the cover on desktop and mobile if the third-party layout changes.
