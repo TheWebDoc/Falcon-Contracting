@@ -1358,7 +1358,7 @@ function ServicePage({ slug }: { slug: string }) {
                 </div>
                 {!isPrimaryService && <Link href={`/services/${parentService.slug}`} className="border-b border-[hsl(var(--primary))] pb-1 text-xs font-bold uppercase tracking-widest hover:text-[hsl(var(--primary))]">View category overview</Link>}
               </div>
-              <div className="grid gap-px bg-[hsl(var(--border))] sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
                 {parentService.subservices.filter((subservice) => subservice.slug !== slug).map((subservice) => (
                   <Link key={subservice.slug} href={`/services/${subservice.slug}`} className="group flex min-h-40 flex-col justify-between bg-[hsl(var(--background))] p-6 transition-colors hover:bg-[hsl(var(--card))]" data-testid={`link-related-${subservice.slug}`}>
                     <p className="font-mono-brand text-[9px] uppercase tracking-[.12em] text-[hsl(var(--primary))]">{subservice.number}</p>
