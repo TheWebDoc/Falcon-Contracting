@@ -19,6 +19,7 @@ import secondarySuiteKitchenHero from '@assets/falcon-secondary-suite-kitchen-he
 import secondarySuiteBathroom from '@assets/falcon-secondary-suite-bathroom.webp';
 import secondarySuiteShowerBathroom from '@assets/falcon-secondary-suite-shower-bathroom.webp';
 import basementRenovationStairs from '@assets/falcon-basement-renovations-stair-slat-wall.webp';
+import detachedGarageHero from '@assets/falcon-detached-garage-build-hero.webp';
 import bedroomAdjoining from '@assets/falcon-house-bedroom-adjoining-room.webp';
 import mainLiving from '@assets/falcon-house-main-living-room.webp';
 import finishedBedroom from '@assets/falcon-house-finished-bedroom.webp';
@@ -27,6 +28,7 @@ import interiorFraming from '@assets/falcon-house-interior-framing.webp';
 type Photo = { src: string; w: number; h: number; alt: string; caption: string; aspect?: 'square' | 'portrait' };
 
 const P = {
+  detachedGarage: { src: detachedGarageHero, w: 2000, h: 924, alt: 'Detached garage exterior with dark horizontal siding, a window, open side entry, fenced yard and paving-stone patio.', caption: 'Detached garage build · Exterior' },
   basementStairs: { src: basementRenovationStairs, w: 1350, h: 1800, alt: 'Renovated basement with carpeted stairs, a vertical wood-slat feature wall, wood-look flooring and a wet bar.', caption: 'Basement renovations · Stairs and feature wall', aspect: 'portrait' as const },
   secondarySuiteShower: { src: secondarySuiteShowerBathroom, w: 1800, h: 1800, alt: 'Secondary suite bathroom with a frosted-glass corner shower, vertical grey tile, white vanity, large mirror and wood-look flooring.', caption: 'Secondary suites · Shower and vanity', aspect: 'square' as const },
   secondarySuiteKitchen: { src: secondarySuiteKitchenHero, w: 2000, h: 924, alt: 'Secondary suite kitchen with blue-fronted cabinets, white countertops, stainless steel appliances and wood-look flooring.', caption: 'Secondary suites · Kitchen' },
@@ -70,7 +72,7 @@ const map: Record<string, [Photo, Photo]> = {
   'basement-framing': [P.basement, P.framing],
   framing: [P.mainLiving, P.framing],
   garages: [related(P.exterior, 'Related exterior'), related(P.front, 'Related property')],
-  'detached-garage-builds': [related(P.exterior, 'Related garage door and exterior'), related(P.front, 'Related property')],
+  'detached-garage-builds': [P.detachedGarage, related(P.front, 'Related property')],
   'garage-renovations': [related(P.exterior, 'Related garage exterior'), related(P.front, 'Related property')],
   'garage-flooring': [related(P.exterior, 'Related residential exterior'), related(P.pavers, 'Related paving-stone surface')],
   'garage-framing': [related(P.exterior, 'Related garage exterior'), related(P.front, 'Related property')],
