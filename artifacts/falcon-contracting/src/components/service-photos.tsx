@@ -2,6 +2,7 @@ import falconKitchen from '@assets/falcon2_1787964570371.webp';
 import falconLivingRoom from '@assets/Falcon3_1787964656305.webp';
 import falconDeck from '@assets/falcon4_1787964676730.webp';
 import falconExterior from '@assets/falcon6_1787964708171.webp';
+import accessoryBuildingHero from '@assets/falcon-accessory-building-hero.webp';
 import patioPaversAerial from '@assets/PXL_20250609_221959473_1788206953307.webp';
 import patioPaversFinished from '@assets/20250605_200900_1788206982005.webp';
 import patioPaversGarden from '@assets/PXL_20250609_221615345_1788206995349.webp';
@@ -20,6 +21,7 @@ import interiorFraming from '@assets/falcon-house-interior-framing.webp';
 type Photo = { src: string; w: number; h: number; alt: string; caption: string; aspect?: 'square' };
 
 const P = {
+  accessoryBuilding: { src: accessoryBuildingHero, w: 2000, h: 924, alt: 'Detached accessory building with grey horizontal siding, two white garage doors, separate entry doors and a concrete apron.', caption: 'Accessory residential building · Exterior' },
   kitchen: { src: falconKitchen, w: 1360, h: 612, alt: 'Completed Calgary-area kitchen with white cabinetry, countertops and stainless steel appliances.', caption: 'Kitchen · Calgary area' },
   living: { src: falconLivingRoom, w: 768, h: 1020, alt: 'Calgary-area living and dining room with a fireplace and warm wood flooring.', caption: 'Related interior · Calgary area' },
   deck: { src: falconDeck, w: 765, h: 1020, alt: 'Finished Calgary-area residential deck beside the home.', caption: 'Outdoor living · Calgary area' },
@@ -48,7 +50,7 @@ const map: Record<string, [Photo, Photo]> = {
   'kitchens-bathrooms': [P.kitchen, P.vanity],
   'load-bearing-wall-removal': [P.living, related(P.living, 'Related open interior')],
   'home-additions': [P.mainLiving, P.bedroomAdj],
-  'accessory-residential-buildings': [related(P.exterior, 'Related exterior'), related(P.garden, 'Related yard')],
+  'accessory-residential-buildings': [P.accessoryBuilding, related(P.garden, 'Related yard')],
   'basement-development': [P.basement, P.bedroom],
   'basement-finishing': [P.basement, P.bedroomAdj],
   'basement-renovations': [P.basement, P.bedroom],
@@ -80,7 +82,7 @@ export function ServiceHeroPhoto({ slug }: { slug: string }) {
   return (
     <figure className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-black" data-testid={`img-service-hero-${slug}`}>
       <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/60 to-black/80" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/60 to-black/80 opacity-50" aria-hidden="true" />
       <figcaption className="sr-only">{p.caption}</figcaption>
     </figure>
   );

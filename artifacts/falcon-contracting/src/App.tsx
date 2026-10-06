@@ -1063,7 +1063,7 @@ function Home() {
         <section className="relative min-h-[720px] overflow-hidden border-b border-[hsl(var(--border))] py-16 md:min-h-[790px] md:py-20">
           <div className="pointer-events-none absolute inset-0">
             <img src={heroLivingRoom} alt="Calgary home renovation living room with a fireplace and warm wood flooring." width="768" height="1020" loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover object-[center_58%]" data-testid="img-home-hero" />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--background)/.98)_0%,hsl(var(--background)/.91)_34%,hsl(var(--background)/.62)_68%,hsl(var(--background)/.48)_100%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--background)/.98)_0%,hsl(var(--background)/.91)_34%,hsl(var(--background)/.62)_68%,hsl(var(--background)/.48)_100%)] opacity-50" />
             <div className="absolute inset-0 bg-[hsl(var(--background)/.16)]" />
           </div>
           <div className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border border-[hsl(var(--primary)/.16)]" />
