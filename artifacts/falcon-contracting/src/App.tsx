@@ -826,9 +826,9 @@ function Header() {
         <Link href="/" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })} className="flex items-center gap-3 transition-opacity hover:opacity-90" data-testid="link-header-logo" aria-label="Go to Falcon Contracting homepage">
           <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="369" height="480" className="h-20 w-auto shrink-0 object-contain lg:h-24" data-testid="img-header-logo" />
         </Link>
-        <nav className="hidden items-center gap-1 rounded-full bg-[hsl(var(--card))] px-1 py-1 shadow-sm xl:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 bg-[hsl(var(--card))] px-1 py-1 shadow-sm xl:flex" aria-label="Primary navigation">
           <div className="relative">
-            <button type="button" onClick={() => { setServicesOpen(!servicesOpen); setContactOpen(false); }} className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold transition-colors ${servicesOpen ? 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))]'}`} aria-expanded={servicesOpen} aria-haspopup="true" data-testid="button-nav-services">Services <ChevronDown size={14} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
+            <button type="button" onClick={() => { setServicesOpen(!servicesOpen); setContactOpen(false); }} className={`inline-flex items-center gap-1.5 px-5 py-2 text-sm font-semibold transition-colors ${servicesOpen ? 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))]'}`} aria-expanded={servicesOpen} aria-haspopup="true" data-testid="button-nav-services">Services <ChevronDown size={14} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
             {servicesOpen && (
               <div className="absolute left-1/2 top-[calc(100%+1rem)] z-50 flex w-[650px] -translate-x-1/2 overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-2xl" role="menu" data-testid="menu-services-dropdown">
                 <div className="w-[255px] shrink-0 border-r border-[hsl(var(--border))]">
@@ -879,11 +879,11 @@ function Header() {
               </div>
             )}
           </div>
-          <Link href="/gallery" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-gallery">Gallery</Link>
-          <Link href="/service-areas" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]">Service areas</Link>
-           <Link href="/about" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-about">About</Link>
-          <Link href="/blog" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-blog">Blog</Link>
-          <Link href="/contact" className="rounded-full px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-contact">Contact us</Link>
+          <Link href="/gallery" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-gallery">Gallery</Link>
+          <Link href="/service-areas" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]">Service areas</Link>
+           <Link href="/about" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-about">About</Link>
+          <Link href="/blog" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-blog">Blog</Link>
+          <Link href="/contact" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-contact">Contact us</Link>
         </nav>
         <div className="flex items-center gap-4">
           <a href={phoneHref} onClick={() => trackFalconEvent('phone_click', { location: 'header' })} className="hidden items-center gap-2 text-sm font-bold tracking-wider text-[hsl(var(--foreground))] transition-colors hover:text-[hsl(var(--primary))] xl:flex" data-testid="link-header-phone"><Phone size={16} className="text-[hsl(var(--primary))]" /> {phone}</a>
