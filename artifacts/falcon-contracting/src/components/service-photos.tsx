@@ -14,14 +14,18 @@ import greyVanity from '@assets/falcon-bathroom-grey-vanity.webp';
 import backlitVanity from '@assets/falcon-bathroom-backlit-vanity.webp';
 import finishedBasement from '@assets/falcon-house-finished-basement.webp';
 import basementFinishingHero from '@assets/falcon-basement-finishing-bar-hero.webp';
+import secondarySuitesHero from '@assets/falcon-secondary-suites-hero.webp';
+import secondarySuiteBathroom from '@assets/falcon-secondary-suite-bathroom.webp';
 import bedroomAdjoining from '@assets/falcon-house-bedroom-adjoining-room.webp';
 import mainLiving from '@assets/falcon-house-main-living-room.webp';
 import finishedBedroom from '@assets/falcon-house-finished-bedroom.webp';
 import interiorFraming from '@assets/falcon-house-interior-framing.webp';
 
-type Photo = { src: string; w: number; h: number; alt: string; caption: string; aspect?: 'square' };
+type Photo = { src: string; w: number; h: number; alt: string; caption: string; aspect?: 'square' | 'portrait' };
 
 const P = {
+  secondarySuiteBathroom: { src: secondarySuiteBathroom, w: 1352, h: 1800, alt: 'Secondary suite bathroom with a light vanity, white basin, black-framed mirror, two wall lights, white toilet and wood-look flooring.', caption: 'Secondary suites · Bathroom', aspect: 'portrait' as const },
+  secondarySuite: { src: secondarySuitesHero, w: 2000, h: 1502, alt: 'Finished lower-level interior with light grey walls, wood-look flooring, recessed lighting, white doors and a carpeted staircase.', caption: 'Secondary suites · Finished interior' },
   basementFinishing: { src: basementFinishingHero, w: 1350, h: 1800, alt: 'Finished basement with a wood-cabinet wet bar, black countertop and faucet, brick-look backsplash, sliding wood barn doors and wood-look flooring.', caption: 'Basement finishing · Wet bar and barn doors' },
   accessoryBuilding: { src: accessoryBuildingHero, w: 2000, h: 924, alt: 'Detached accessory building with grey horizontal siding, two white garage doors, separate entry doors and a concrete apron.', caption: 'Accessory residential building · Exterior' },
   kitchen: { src: falconKitchen, w: 1360, h: 612, alt: 'Completed Calgary-area kitchen with white cabinetry, countertops and stainless steel appliances.', caption: 'Kitchen · Calgary area' },
@@ -56,7 +60,7 @@ const map: Record<string, [Photo, Photo]> = {
   'basement-development': [P.basement, P.bedroom],
   'basement-finishing': [P.basementFinishing, P.bedroomAdj],
   'basement-renovations': [P.basement, P.bedroom],
-  'secondary-suites': [P.basement, related(P.bedroom, 'Related finished room')],
+  'secondary-suites': [P.secondarySuite, P.secondarySuiteBathroom],
   'basement-framing': [P.basement, P.framing],
   framing: [P.mainLiving, P.framing],
   garages: [related(P.exterior, 'Related exterior'), related(P.front, 'Related property')],
@@ -94,7 +98,7 @@ export function ServiceApproachPhoto({ slug }: { slug: string }) {
   const p = approachPhotoFor(slug);
   return (
     <figure className="mt-10 max-w-lg overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]" data-testid={`img-service-approach-${slug}`}>
-      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" className={`${p.aspect === 'square' ? 'aspect-square' : 'aspect-[4/3]'} w-full object-cover`} />
+      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" className={`${p.aspect === 'portrait' ? 'aspect-[3/4]' : p.aspect === 'square' ? 'aspect-square' : 'aspect-[4/3]'} w-full object-cover`} />
       <figcaption className="sr-only">{p.caption}</figcaption>
     </figure>
   );
