@@ -19,7 +19,7 @@ import secondarySuiteKitchenHero from '@assets/falcon-secondary-suite-kitchen-he
 import secondarySuiteBathroom from '@assets/falcon-secondary-suite-bathroom.webp';
 import secondarySuiteShowerBathroom from '@assets/falcon-secondary-suite-shower-bathroom.webp';
 import basementRenovationStairs from '@assets/falcon-basement-renovations-stair-slat-wall.webp';
-import detachedGarageHero from '@assets/falcon-detached-garage-build-hero.webp';
+import detachedGarageHero from '@assets/falcon-detached-garage-completed-hero.webp';
 import garageRenovationsHero from '@assets/falcon-garage-renovations-hero.webp';
 import garageRenovationsRoof from '@assets/falcon-garage-renovations-roof.webp';
 import detachedGarageSiding from '@assets/falcon-detached-garage-siding-progress.webp';
@@ -34,7 +34,7 @@ const P = {
   garageRoof: { src: garageRenovationsRoof, w: 2000, h: 924, alt: 'Garage roof with grey asphalt shingles, ridge caps and roof vents, viewed from above with neighbouring homes in the background.', caption: 'Garage renovations · Shingle roof', aspect: 'natural' as const },
   garageRenovation: { src: garageRenovationsHero, w: 2000, h: 924, alt: 'Garage interior with a sectional garage door, ceiling opener, drywall, overhead storage shelving, recessed lights and a concrete floor.', caption: 'Garage renovations · Interior' },
   detachedGarageSiding: { src: detachedGarageSiding, w: 832, h: 1800, alt: 'Detached garage under construction with dark horizontal siding, exposed house wrap, an open garage doorway and snow on the ground.', caption: 'Detached garage build · Siding in progress', aspect: 'natural' as const },
-  detachedGarage: { src: detachedGarageHero, w: 2000, h: 924, alt: 'Detached garage exterior with dark horizontal siding, a window, open side entry, fenced yard and paving-stone patio.', caption: 'Detached garage build · Exterior' },
+  detachedGarage: { src: detachedGarageHero, w: 2000, h: 924, alt: 'Completed detached garage with dark horizontal siding, a window, white side door, wood fencing and paving-stone patio.', caption: 'Detached garage build · Exterior' },
   basementStairs: { src: basementRenovationStairs, w: 1350, h: 1800, alt: 'Renovated basement with carpeted stairs, a vertical wood-slat feature wall, wood-look flooring and a wet bar.', caption: 'Basement renovations · Stairs and feature wall', aspect: 'portrait' as const },
   secondarySuiteShower: { src: secondarySuiteShowerBathroom, w: 1800, h: 1800, alt: 'Secondary suite bathroom with a frosted-glass corner shower, vertical grey tile, white vanity, large mirror and wood-look flooring.', caption: 'Secondary suites · Shower and vanity', aspect: 'square' as const },
   secondarySuiteKitchen: { src: secondarySuiteKitchenHero, w: 2000, h: 924, alt: 'Secondary suite kitchen with blue-fronted cabinets, white countertops, stainless steel appliances and wood-look flooring.', caption: 'Secondary suites · Kitchen' },
