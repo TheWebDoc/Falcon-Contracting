@@ -1055,7 +1055,7 @@ function ReviewsSection() {
 
 function Home() {
   return (
-    <div className="bg-noise min-h-screen">
+    <div className="home-page bg-noise min-h-screen">
       <Seo title={pageMeta['/'].title} description={pageMeta['/'].description} canonical={pageMeta['/'].canonical} />
       <Header />
       <main>
