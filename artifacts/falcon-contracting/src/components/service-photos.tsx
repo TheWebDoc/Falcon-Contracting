@@ -20,14 +20,16 @@ import secondarySuiteBathroom from '@assets/falcon-secondary-suite-bathroom.webp
 import secondarySuiteShowerBathroom from '@assets/falcon-secondary-suite-shower-bathroom.webp';
 import basementRenovationStairs from '@assets/falcon-basement-renovations-stair-slat-wall.webp';
 import detachedGarageHero from '@assets/falcon-detached-garage-build-hero.webp';
+import detachedGarageSiding from '@assets/falcon-detached-garage-siding-progress.webp';
 import bedroomAdjoining from '@assets/falcon-house-bedroom-adjoining-room.webp';
 import mainLiving from '@assets/falcon-house-main-living-room.webp';
 import finishedBedroom from '@assets/falcon-house-finished-bedroom.webp';
 import interiorFraming from '@assets/falcon-house-interior-framing.webp';
 
-type Photo = { src: string; w: number; h: number; alt: string; caption: string; aspect?: 'square' | 'portrait' };
+type Photo = { src: string; w: number; h: number; alt: string; caption: string; aspect?: 'square' | 'portrait' | 'natural' };
 
 const P = {
+  detachedGarageSiding: { src: detachedGarageSiding, w: 832, h: 1800, alt: 'Detached garage under construction with dark horizontal siding, exposed house wrap, an open garage doorway and snow on the ground.', caption: 'Detached garage build · Siding in progress', aspect: 'natural' as const },
   detachedGarage: { src: detachedGarageHero, w: 2000, h: 924, alt: 'Detached garage exterior with dark horizontal siding, a window, open side entry, fenced yard and paving-stone patio.', caption: 'Detached garage build · Exterior' },
   basementStairs: { src: basementRenovationStairs, w: 1350, h: 1800, alt: 'Renovated basement with carpeted stairs, a vertical wood-slat feature wall, wood-look flooring and a wet bar.', caption: 'Basement renovations · Stairs and feature wall', aspect: 'portrait' as const },
   secondarySuiteShower: { src: secondarySuiteShowerBathroom, w: 1800, h: 1800, alt: 'Secondary suite bathroom with a frosted-glass corner shower, vertical grey tile, white vanity, large mirror and wood-look flooring.', caption: 'Secondary suites · Shower and vanity', aspect: 'square' as const },
@@ -72,7 +74,7 @@ const map: Record<string, [Photo, Photo]> = {
   'basement-framing': [P.basement, P.framing],
   framing: [P.mainLiving, P.framing],
   garages: [related(P.exterior, 'Related exterior'), related(P.front, 'Related property')],
-  'detached-garage-builds': [P.detachedGarage, related(P.front, 'Related property')],
+  'detached-garage-builds': [P.detachedGarage, P.detachedGarageSiding],
   'garage-renovations': [related(P.exterior, 'Related garage exterior'), related(P.front, 'Related property')],
   'garage-flooring': [related(P.exterior, 'Related residential exterior'), related(P.pavers, 'Related paving-stone surface')],
   'garage-framing': [related(P.exterior, 'Related garage exterior'), related(P.front, 'Related property')],
@@ -106,7 +108,7 @@ export function ServiceApproachPhoto({ slug }: { slug: string }) {
   const p = approachPhotoFor(slug);
   return (
     <figure className="mt-10 max-w-lg overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]" data-testid={`img-service-approach-${slug}`}>
-      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" className={`${p.aspect === 'portrait' ? 'aspect-[3/4]' : p.aspect === 'square' ? 'aspect-square' : 'aspect-[4/3]'} w-full object-cover`} />
+      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" className={`${p.aspect === 'natural' ? 'aspect-auto' : p.aspect === 'portrait' ? 'aspect-[3/4]' : p.aspect === 'square' ? 'aspect-square' : 'aspect-[4/3]'} w-full object-cover`} />
       <figcaption className="sr-only">{p.caption}</figcaption>
     </figure>
   );
