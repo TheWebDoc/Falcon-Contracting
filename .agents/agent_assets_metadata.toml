@@ -224,3 +224,17 @@ mtime_ms = 1791308862689
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/f1b2064e-8e52-4720-ab18-b7d99533abe8/ee2b48f5-9cf8-4e81-8aa7-a806601627b8"
 storage_version_token = "1791308868528123"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "LdGoIA12yhrXUTFEfU2gv"
+uri = "file://attached_assets/falcon-contracting-loadbearing-header-2026-10-06.zip"
+type = "unspecified"
+title = "Falcon Contracting — load-bearing wall header"
+description = "Complete updated website with the supplied living-room photo as the Load-Bearing Wall Removal header background. All previous changes preserved."
+logical_id = "45a0ecdd-8002-4ef4-9929-f14dcbd6b0b0"
+content_hash = "sha256:e3fcd82c312a90a2550cc1b6f53a1fe0dd162948e8acee21b30b65f3314777fa"
+size = 8580886
+mtime_ms = 1791308940657
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/45a0ecdd-8002-4ef4-9929-f14dcbd6b0b0/c7c4f493-418a-4938-bd12-8fb40d03e0c1"
+storage_version_token = "1791308947032291"
+content_type = "application/octet-stream"
