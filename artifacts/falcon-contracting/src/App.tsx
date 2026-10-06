@@ -1247,6 +1247,7 @@ function ServicePage({ slug }: { slug: string }) {
   if (!service) return <NotFound />;
   const content = serviceContent[slug];
   const isHomeRenovations = slug === 'home-renovations';
+  const hasServicePhotos = slug !== 'garage-flooring';
   const displayTitle = ({
     'basement-development': 'Calgary basement development',
     garages: 'Calgary garage construction',
@@ -1280,7 +1281,7 @@ function ServicePage({ slug }: { slug: string }) {
             </div>
           </section>
         ) : <section className="relative isolate flex min-h-[440px] items-center overflow-hidden border-b border-[hsl(var(--border))] py-20 text-white md:min-h-[520px] md:py-28">
-          <ServiceHeroPhoto slug={slug} />
+          {hasServicePhotos && <ServiceHeroPhoto slug={slug} />}
           <div className="container-wide max-w-4xl text-center">
             <p className="eyebrow mx-auto mb-6 text-[hsl(var(--primary))]">{parentService && !isPrimaryService ? `${parentService.title} · ` : ''}{service.number}</p>
             <h1 className="mb-8 font-display text-5xl font-medium tracking-tight md:text-7xl">{displayTitle}.</h1>
@@ -1293,7 +1294,7 @@ function ServicePage({ slug }: { slug: string }) {
               <p className="eyebrow mb-5">The Falcon approach</p>
               <h2 className="font-display text-4xl font-medium leading-tight md:text-5xl">Clear thinking.<br />Careful building.</h2>
               <p className="mt-6 max-w-lg text-lg leading-8 text-[hsl(var(--muted-foreground))]">{content?.intro ?? `Falcon brings a careful, disciplined approach to ${service.title.toLowerCase()}, with clear planning and a practical construction scope.`}</p>
-              <ServiceApproachPhoto slug={slug} />
+              {hasServicePhotos && <ServiceApproachPhoto slug={slug} />}
             </div>
             <div>
               <div className="grid gap-9">
@@ -1339,7 +1340,7 @@ function ServicePage({ slug }: { slug: string }) {
             </div>
           </section>
         )}
-         {content?.gallery?.length ? <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide"><p className="eyebrow mb-5">Related work</p><h2 className="font-display text-3xl font-medium">A look at the details.</h2><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{content.gallery.map((item) => { const dimensions = getImageDimensions(item.image); return <figure key={item.alt} className="overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]"><img src={item.image} alt={item.alt} width={dimensions.width} height={dimensions.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" /><figcaption className="sr-only">{item.label}</figcaption></figure>; })}</div></div></section> : null}
+         {hasServicePhotos && content?.gallery?.length ? <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide"><p className="eyebrow mb-5">Related work</p><h2 className="font-display text-3xl font-medium">A look at the details.</h2><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{content.gallery.map((item) => { const dimensions = getImageDimensions(item.image); return <figure key={item.alt} className="overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]"><img src={item.image} alt={item.alt} width={dimensions.width} height={dimensions.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" /><figcaption className="sr-only">{item.label}</figcaption></figure>; })}</div></div></section> : null}
         {content?.faqs && <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide max-w-4xl"><p className="eyebrow mb-5">Questions Calgary homeowners ask</p><h2 className="font-display text-3xl font-medium md:text-4xl">Frequently asked questions.</h2><div className="mt-8 grid gap-4">{content.faqs.map((faq) => <article key={faq.question} className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><h3 className="font-display text-xl">{faq.question}</h3><p className="mt-3 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{faq.answer}</p></article>)}</div></div></section>}
         <section className="border-t border-[hsl(var(--border))] py-16 md:py-20">
           <div className="container-wide grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-center">
