@@ -8,15 +8,16 @@ import patioPaversGarden from '@assets/PXL_20250609_221615345_1788206995349.webp
 import frontLandscaping from '@assets/20250725_144702_1788207036749.webp';
 import compositeDeck from '@assets/20250928_170229_1788207115440.webp';
 import cedarFence from '@assets/20251003_104810_1788207160724.webp';
-import freestandingTub from '@assets/falcon-bathroom-freestanding-tub.webp';
+import bathroomShowerHero from '@assets/falcon-bathroom-shower-hero.webp';
 import greyVanity from '@assets/falcon-bathroom-grey-vanity.webp';
+import backlitVanity from '@assets/falcon-bathroom-backlit-vanity.webp';
 import finishedBasement from '@assets/falcon-house-finished-basement.webp';
 import bedroomAdjoining from '@assets/falcon-house-bedroom-adjoining-room.webp';
 import mainLiving from '@assets/falcon-house-main-living-room.webp';
 import finishedBedroom from '@assets/falcon-house-finished-bedroom.webp';
 import interiorFraming from '@assets/falcon-house-interior-framing.webp';
 
-type Photo = { src: string; w: number; h: number; alt: string; caption: string };
+type Photo = { src: string; w: number; h: number; alt: string; caption: string; aspect?: 'square' };
 
 const P = {
   kitchen: { src: falconKitchen, w: 1360, h: 612, alt: 'Completed Calgary-area kitchen with white cabinetry, countertops and stainless steel appliances.', caption: 'Kitchen · Calgary area' },
@@ -29,8 +30,9 @@ const P = {
   front: { src: frontLandscaping, w: 2000, h: 900, alt: 'Landscaped residential front yard with planting beds and grade work.', caption: 'Related landscaping · front yard' },
   composite: { src: compositeDeck, w: 2000, h: 900, alt: 'Composite deck with railings attached to a residential home.', caption: 'Composite deck · Calgary area' },
   fence: { src: cedarFence, w: 2000, h: 924, alt: 'Cedar privacy fence along a residential property line.', caption: 'Cedar fence · Calgary area' },
-  tub: { src: freestandingTub, w: 1800, h: 832, alt: 'Bathroom with white freestanding tub, marble-look tile and dark hexagonal floor.', caption: 'Bathroom renovation · Freestanding tub' },
+  bathroomHero: { src: bathroomShowerHero, w: 2000, h: 924, alt: 'Renovated bathroom with glass-enclosed marble-look shower, recessed niche, grab bars, white vanity and oval mirror.', caption: 'Bathroom renovation · Shower and vanity' },
   vanity: { src: greyVanity, w: 1800, h: 1800, alt: 'Light grey bathroom vanity with white basin, round mirror and dark tile floor.', caption: 'Bathroom renovation · Vanity' },
+  backlitVanity: { src: backlitVanity, w: 1800, h: 1800, alt: 'Dark bathroom vanity with white basin, black faucet, backlit rectangular mirror and sculptural wall light beside a white toilet.', caption: 'Bathroom renovation · Vanity and lighting', aspect: 'square' as const },
   basement: { src: finishedBasement, w: 1800, h: 1352, alt: 'Finished basement room with wood-look flooring and grey walls.', caption: 'Basement renovation · Finished room' },
   bedroomAdj: { src: bedroomAdjoining, w: 1800, h: 1352, alt: 'Finished bedroom with an open doorway to an adjoining room.', caption: 'Home renovation · Bedroom' },
   mainLiving: { src: mainLiving, w: 1800, h: 1352, alt: 'Renovated living space with grey walls, white trim and wood-look flooring.', caption: 'Home renovation · Living space' },
@@ -42,7 +44,7 @@ const related = (p: Photo, note: string): Photo => ({ ...p, caption: `${note} ·
 const map: Record<string, [Photo, Photo]> = {
   'home-renovations': [P.living, P.bedroomAdj],
   'kitchen-renovations': [P.kitchen, related(P.living, 'Related interior')],
-  'bathroom-renovations': [P.tub, P.vanity],
+  'bathroom-renovations': [P.bathroomHero, P.backlitVanity],
   'kitchens-bathrooms': [P.kitchen, P.vanity],
   'load-bearing-wall-removal': [P.mainLiving, related(P.living, 'Related open interior')],
   'home-additions': [P.mainLiving, P.bedroomAdj],
@@ -88,8 +90,8 @@ export function ServiceApproachPhoto({ slug }: { slug: string }) {
   const p = approachPhotoFor(slug);
   return (
     <figure className="mt-10 max-w-lg overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]" data-testid={`img-service-approach-${slug}`}>
-      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
-      <figcaption className="px-4 py-3 font-mono-brand text-[10px] uppercase tracking-[.12em] text-[hsl(var(--muted-foreground))]">{p.caption}</figcaption>
+      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" className={`${p.aspect === 'square' ? 'aspect-square' : 'aspect-[4/3]'} w-full object-cover`} />
+      <figcaption className="sr-only">{p.caption}</figcaption>
     </figure>
   );
 }

@@ -182,3 +182,45 @@ mtime_ms = 1791308553662
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/1d760993-6a8f-43cb-99bf-382806093aef/f57cc9c4-1d06-4857-8aa3-5985bd6d61e6"
 storage_version_token = "1791308559971402"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "u6HpMSOa2vHMgZxJRjAvP"
+uri = "file://attached_assets/falcon-contracting-vanity-replacement-2026-10-06.zip"
+type = "unspecified"
+title = "Falcon Contracting — updated vanity photo"
+description = "Complete updated website ZIP with the supplied vanity photo beneath The Falcon approach on the Bathroom Renovations page. All previous updates are preserved."
+logical_id = "2b2dda18-f2c4-413c-97a5-6c2d1b269fe4"
+content_hash = "sha256:1541013d24abc58c1ede03fcab19a8b20eb5e964541b6e31117605461fc70b5a"
+size = 8464971
+mtime_ms = 1791308726493
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/2b2dda18-f2c4-413c-97a5-6c2d1b269fe4/a5a13fdc-41df-438e-a68d-8791bfbe58a4"
+storage_version_token = "1791308734284498"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "aQWIDwaBz9oCF1fgyhimQ"
+uri = "file://attached_assets/falcon-contracting-no-service-photo-captions-2026-10-06.zip"
+type = "unspecified"
+title = "Falcon Contracting — service photos without captions"
+description = "Complete updated website ZIP with visible captions removed from all service-page photos, including Related work. Main gallery captions and all previous updates remain unchanged."
+logical_id = "f608be5d-fb6b-4253-8aad-f9cf3d665d8f"
+content_hash = "sha256:c5e17eb9cbc547dee745fd706b47488d298cc396b974ef6490ef56157a6b501d"
+size = 8464115
+mtime_ms = 1791308797302
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/f608be5d-fb6b-4253-8aad-f9cf3d665d8f/ef294081-3395-40c4-a47e-453a93c01f01"
+storage_version_token = "1791308803668224"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "901pJewWqpoPSGw5Tth_4"
+uri = "file://attached_assets/falcon-contracting-bathroom-header-2026-10-06.zip"
+type = "unspecified"
+title = "Falcon Contracting — new bathroom header"
+description = "Complete updated website ZIP with the supplied shower-and-vanity photo as the Bathroom Renovations hero background. All previous updates preserved."
+logical_id = "f1b2064e-8e52-4720-ab18-b7d99533abe8"
+content_hash = "sha256:166ed400cedc6d1a22ffc809dc5d1145c8eb0cd3974f5035995197064481aaa7"
+size = 8580910
+mtime_ms = 1791308862689
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/f1b2064e-8e52-4720-ab18-b7d99533abe8/ee2b48f5-9cf8-4e81-8aa7-a806601627b8"
+storage_version_token = "1791308868528123"
+content_type = "application/octet-stream"
