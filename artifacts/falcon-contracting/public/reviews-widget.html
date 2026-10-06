@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Falcon Contracting Inc. Google reviews</title>
+    <style>
+      html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="reviews">
+      <div class="elfsight-app-5f9ac1e7-c2a9-42fe-a695-ff025a972c91" data-elfsight-app-lazy></div>
+    </div>
+    <script>
+      const reviews = document.getElementById('reviews');
+      const updateHeight = () => {
+        const height = reviews.getBoundingClientRect().height;
+        if (height > 0) {
+          window.parent.postMessage({ type: 'falcon-reviews-height', height: height + 4 }, window.location.origin);
+        }
+      };
+      new ResizeObserver(updateHeight).observe(reviews);
+      window.addEventListener('load', updateHeight);
+    </script>
+    <script src="https://elfsightcdn.com/platform.js" async></script>
+  </body>
+</html>

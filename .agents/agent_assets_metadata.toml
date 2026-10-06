@@ -98,3 +98,17 @@ mtime_ms = 1790626274356
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/d8726462-9347-426d-a60f-e3727ce24fee/59e2f38e-2b0a-4e79-9904-999514b6ec1f"
 storage_version_token = "1790626284011187"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "lgOBR2SPgrO6LRlevAt_b"
+uri = "file://falcon-contracting-google-reviews-2026-10-06.zip"
+type = "unspecified"
+title = "Falcon Contracting — Updated Netlify Files"
+description = "Complete site upload ZIP with the Google Reviews widget below the homepage hero. Site files are at the archive root."
+logical_id = "0713bed7-c61b-4578-85ff-8f40209ae484"
+content_hash = "sha256:24368bc4893a4032f0d86afaf68988ff17c1fbebf85781c18de919bd789702c1"
+size = 6601587
+mtime_ms = 1791306816367
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/0713bed7-c61b-4578-85ff-8f40209ae484/40f43252-fb51-449e-a93a-5eb9184a6661"
+storage_version_token = "1791306821837904"
+content_type = "application/octet-stream"

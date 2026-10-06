@@ -1,1 +1,2 @@
 - [External mail hostname](external-mail-hostname.md) — Use the hosting server hostname for secure mail clients; the branded mail hostname has a certificate mismatch.
+- [Third-party review embeds](third-party-review-embeds.md) — Isolate Elfsight from the host page rather than disabling runtime error reporting.

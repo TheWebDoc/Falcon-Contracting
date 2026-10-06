@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter, type BaseLocationHook } from 'wouter';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight, Clock3, Hammer, House, Mail, MapPin, Menu, Phone, Ruler, ShieldCheck, Star, X, ExternalLink } from 'lucide-react';
 import { ErrorBoundary } from '@/components/error-boundary';
+import { GoogleReviewsWidget } from '@/components/google-reviews-widget';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
@@ -1015,13 +1016,14 @@ function CtaBand() {
 function ReviewsSection() {
   return (
     <section id="reviews" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card))] py-16 md:py-20">
-      <div className="container-wide grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-        <div>
+      <div className="container-wide">
+        <div className="mb-10">
           <p className="eyebrow mb-4">Customer experiences</p>
           <h2 className="font-display text-4xl font-medium md:text-5xl">Hear directly from our customers.</h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">For current ratings, photos and customer comments, see Falcon Contracting Inc. on Google. Reviews are hosted and updated there.</p>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Read what customers say about working with Falcon Contracting Inc.</p>
         </div>
-        <a href={reviewSearchUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 border border-[hsl(var(--primary))] px-6 py-4 text-sm font-bold text-[hsl(var(--foreground))] hover:bg-[hsl(var(--primary)/.12)]">Read reviews on Google <ExternalLink size={16} /></a>
+        <GoogleReviewsWidget />
+        <a href={reviewSearchUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-2 text-xs font-bold uppercase tracking-[.12em]">View reviews on Google <ExternalLink size={14} /></a>
       </div>
     </section>
   );
