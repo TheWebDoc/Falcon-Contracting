@@ -13,6 +13,7 @@ import bathroomShowerHero from '@assets/falcon-bathroom-shower-hero.webp';
 import greyVanity from '@assets/falcon-bathroom-grey-vanity.webp';
 import backlitVanity from '@assets/falcon-bathroom-backlit-vanity.webp';
 import finishedBasement from '@assets/falcon-house-finished-basement.webp';
+import basementFinishingHero from '@assets/falcon-basement-finishing-bar-hero.webp';
 import bedroomAdjoining from '@assets/falcon-house-bedroom-adjoining-room.webp';
 import mainLiving from '@assets/falcon-house-main-living-room.webp';
 import finishedBedroom from '@assets/falcon-house-finished-bedroom.webp';
@@ -21,6 +22,7 @@ import interiorFraming from '@assets/falcon-house-interior-framing.webp';
 type Photo = { src: string; w: number; h: number; alt: string; caption: string; aspect?: 'square' };
 
 const P = {
+  basementFinishing: { src: basementFinishingHero, w: 1350, h: 1800, alt: 'Finished basement with a wood-cabinet wet bar, black countertop and faucet, brick-look backsplash, sliding wood barn doors and wood-look flooring.', caption: 'Basement finishing · Wet bar and barn doors' },
   accessoryBuilding: { src: accessoryBuildingHero, w: 2000, h: 924, alt: 'Detached accessory building with grey horizontal siding, two white garage doors, separate entry doors and a concrete apron.', caption: 'Accessory residential building · Exterior' },
   kitchen: { src: falconKitchen, w: 1360, h: 612, alt: 'Completed Calgary-area kitchen with white cabinetry, countertops and stainless steel appliances.', caption: 'Kitchen · Calgary area' },
   living: { src: falconLivingRoom, w: 768, h: 1020, alt: 'Calgary-area living and dining room with a fireplace and warm wood flooring.', caption: 'Related interior · Calgary area' },
@@ -52,7 +54,7 @@ const map: Record<string, [Photo, Photo]> = {
   'home-additions': [P.mainLiving, P.bedroomAdj],
   'accessory-residential-buildings': [P.accessoryBuilding, related(P.garden, 'Related yard')],
   'basement-development': [P.basement, P.bedroom],
-  'basement-finishing': [P.basement, P.bedroomAdj],
+  'basement-finishing': [P.basementFinishing, P.bedroomAdj],
   'basement-renovations': [P.basement, P.bedroom],
   'secondary-suites': [P.basement, related(P.bedroom, 'Related finished room')],
   'basement-framing': [P.basement, P.framing],
