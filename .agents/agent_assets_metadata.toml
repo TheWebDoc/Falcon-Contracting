@@ -252,3 +252,17 @@ mtime_ms = 1791395182452
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/a6146406-08cd-4ec5-b754-030d9dc5683c/f805148d-58de-4197-ad47-01aa3fd0e710"
 storage_version_token = "1791395189850617"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "mDhXEQS-u1t1ZgBPTjFlD"
+uri = "file://exports/falcon-contracting-netlify-2026-10-08.zip"
+type = "unspecified"
+title = "Falcon Contracting — Updated Netlify ZIP"
+description = "Latest website build with all three new blog posts and five SEO title changes. Verified archive, 11.0 MB."
+logical_id = "13715ef9-b0d4-48ca-897d-e5d2bc7fbe0e"
+content_hash = "sha256:2be28830f30bca1b33d987b4eece1f76a6a78ec99efbf85110463eecd874ba55"
+size = 11504902
+mtime_ms = 1791446319146
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/13715ef9-b0d4-48ca-897d-e5d2bc7fbe0e/662ad227-bb4c-4cad-a8be-addd7b5265b0"
+storage_version_token = "1791446325810818"
+content_type = "application/octet-stream"
