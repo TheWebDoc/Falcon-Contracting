@@ -11,6 +11,7 @@ import { legacyPages } from '@/data/legacyPages';
 import { legacyPosts } from '@/data/legacyPostMetadata';
 import { featuredArticle, featuredArticleBody } from '@/data/featuredArticle';
 import { calgaryBasementArticle, calgaryBasementArticleBody } from '@/data/calgaryBasementArticle';
+import { bathroomPlanningArticle, bathroomPlanningArticleBody } from '@/data/bathroomPlanningArticle';
 import { renovationProjectPhotos } from '@/data/renovationProjectPhotos';
 import { ServiceHeroPhoto, ServiceApproachPhoto } from '@/components/service-photos';
 import { bathroomProjectPhotos } from '@/data/bathroomProjectPhotos';
@@ -489,11 +490,12 @@ function getImageDimensions(image: string) {
 }
 
 const authoredArticleBodies: Record<string, string> = {
+  [bathroomPlanningArticle.slug]: bathroomPlanningArticleBody,
   [featuredArticle.slug]: featuredArticleBody,
   [calgaryBasementArticle.slug]: calgaryBasementArticleBody,
 };
 
-export const posts = [featuredArticle, calgaryBasementArticle, ...legacyPosts];
+export const posts = [bathroomPlanningArticle, featuredArticle, calgaryBasementArticle, ...legacyPosts];
 
 export const pageMeta: Record<string, { title: string; description: string; canonical?: string }> = {
   '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.', canonical: 'https://falconcontractinginc.com/' },
