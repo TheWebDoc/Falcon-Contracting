@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import App, { businessName, guideContent, pageMeta, posts, serviceSeo, services } from './App';
+import { articleSeoTitles } from './data/articleSeoTitles';
 
 const siteOrigin = 'https://falconcontractinginc.com';
 
@@ -61,5 +62,5 @@ export function seoForPath(url: string) {
             canonical: serviceMeta?.canonical ?? `${siteOrigin}${canonicalPath}`,
           }
         : pageMeta['/']);
-  return { ...result, title: businessName(result.title), description: businessName(result.description) };
+  return { ...result, title: (article && articleSeoTitles[article.slug]) || businessName(result.title), description: businessName(result.description) };
 }

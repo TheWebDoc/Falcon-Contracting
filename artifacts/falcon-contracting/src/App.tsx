@@ -14,6 +14,7 @@ import { calgaryBasementArticle, calgaryBasementArticleBody } from '@/data/calga
 import { bathroomPlanningArticle, bathroomPlanningArticleBody } from '@/data/bathroomPlanningArticle';
 import { kitchenPlanningArticle, kitchenPlanningArticleBody } from '@/data/kitchenPlanningArticle';
 import { basementFinishingArticle, basementFinishingArticleBody } from '@/data/basementFinishingArticle';
+import { articleSeoTitles } from '@/data/articleSeoTitles';
 import { renovationProjectPhotos } from '@/data/renovationProjectPhotos';
 import { ServiceHeroPhoto, ServiceApproachPhoto } from '@/components/service-photos';
 import { bathroomProjectPhotos } from '@/data/bathroomProjectPhotos';
@@ -731,7 +732,7 @@ function Seo({ title, description, canonical: canonicalOverride, article = false
     const imageUrl = `${siteOrigin}/og-image.svg`;
     const currentArticle = article ? posts.find((post) => pathname.endsWith(post.slug)) : undefined;
     const resolvedSchemaType = article ? 'article' : schemaType;
-    const resolvedTitle = businessName(currentArticle?.title || title);
+    const resolvedTitle = (currentArticle && articleSeoTitles[currentArticle.slug]) || businessName(currentArticle?.title || title);
     const resolvedDescription = businessName(currentArticle?.seoDescription || description);
     const resolvedArticleDate = articleDate || currentArticle?.datePublished;
     const resolvedArticleCategory = articleCategory || currentArticle?.category;
@@ -1502,7 +1503,7 @@ function Article({ staticArticleBody }: { staticArticleBody?: string } = {}) {
   
   return (
     <div className="bg-noise min-h-screen">
-      <Seo title={`${post.title} | Falcon Field Notes`} description={post.excerpt} article canonical={`https://falconcontractinginc.com/${post.slug}`} articleDate={post.datePublished} articleCategory={post.category} />
+      <Seo title={articleSeoTitles[post.slug] || `${post.title} | Falcon Field Notes`} description={post.excerpt} article canonical={`https://falconcontractinginc.com/${post.slug}`} articleDate={post.datePublished} articleCategory={post.category} />
       <Header />
       <main>
         <article>
