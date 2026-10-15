@@ -16,6 +16,7 @@ import { kitchenPlanningArticle, kitchenPlanningArticleBody } from '@/data/kitch
 import { basementFinishingArticle, basementFinishingArticleBody } from '@/data/basementFinishingArticle';
 import { articleSeoTitles } from '@/data/articleSeoTitles';
 import { renovationProjectPhotos } from '@/data/renovationProjectPhotos';
+import { garageProjectPhotos } from '@/data/garageProjectPhotos';
 import { ServiceHeroPhoto, ServiceApproachPhoto } from '@/components/service-photos';
 import { bathroomProjectPhotos } from '@/data/bathroomProjectPhotos';
 
@@ -453,7 +454,7 @@ extendService('accessory-residential-buildings', {
   faqs: [{ question: 'Can Falcon assess an accessory building idea?', answer: 'Yes. Request a feasibility conversation to discuss the property, access, utilities, privacy, intended use and approval considerations.' }],
 });
 
-for (const photo of [...renovationProjectPhotos, ...bathroomProjectPhotos]) {
+for (const photo of [...renovationProjectPhotos, ...bathroomProjectPhotos, ...garageProjectPhotos]) {
   for (const slug of photo.serviceSlugs) {
     const content = serviceContent[slug];
     if (!content) continue;
@@ -485,6 +486,7 @@ const galleryItems = [
   { image: cedarFence, width: 2000, height: 924, category: 'Landscaping', label: 'Landscaping · Calgary area', title: 'A better boundary for the backyard.', caption: 'Scope: cedar privacy fence. Design challenge: establish a clean, useful backyard boundary. Material shown: cedar fencing. Location: Calgary area.', alt: 'New cedar privacy fence enclosing a sunny Calgary-area residential backyard.' },
   ...renovationProjectPhotos,
   ...bathroomProjectPhotos,
+  ...garageProjectPhotos,
 ];
 
 function getImageDimensions(image: string) {

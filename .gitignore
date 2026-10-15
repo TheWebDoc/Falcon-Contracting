@@ -47,3 +47,6 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Original photo archives are source material, not deployable website assets.
+/attached_assets/*.zip
