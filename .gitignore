@@ -50,3 +50,6 @@ Thumbs.db
 
 # Original photo archives are source material, not deployable website assets.
 /attached_assets/*.zip
+
+# Downloadable static-site build archives.
+/exports/

@@ -6,3 +6,6 @@
 
 # Only the selected, optimized photos are needed by the website.
 /attached_assets/*.zip
+
+# Downloadable build archives are not application files.
+/exports/
