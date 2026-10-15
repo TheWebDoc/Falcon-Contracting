@@ -2,4 +2,4 @@
 - [Epoxy flooring photos](epoxy-flooring-photos.md) — No photos available yet; keep this service page photo-free until supplied.
 - [External mail hostname](external-mail-hostname.md) — Use the hosting server hostname for secure mail clients; the branded mail hostname has a certificate mismatch.
 - [Third-party review embeds](third-party-review-embeds.md) — Isolate Elfsight from the host page rather than disabling runtime error reporting.
-- [Project photo selection](project-photo-selection.md) — For garage photo uploads, curate the best relevant views, avoid duplicates, and add selected images to service pages and the gallery.
+- [Project photo selection](project-photo-selection.md) — For project photo archives, curate relevant views, avoid duplicates, and add selected images to the matching service pages and gallery.

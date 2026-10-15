@@ -17,6 +17,10 @@ import { basementFinishingArticle, basementFinishingArticleBody } from '@/data/b
 import { articleSeoTitles } from '@/data/articleSeoTitles';
 import { renovationProjectPhotos } from '@/data/renovationProjectPhotos';
 import { garageProjectPhotos } from '@/data/garageProjectPhotos';
+import { wallRemovalProjectPhotos } from '@/data/wallRemovalProjectPhotos';
+import { kitchenProjectPhotos } from '@/data/kitchenProjectPhotos';
+import { homeAdditionProjectPhotos } from '@/data/homeAdditionProjectPhotos';
+import { basementProjectPhotos } from '@/data/basementProjectPhotos';
 import { ServiceHeroPhoto, ServiceApproachPhoto } from '@/components/service-photos';
 import { bathroomProjectPhotos } from '@/data/bathroomProjectPhotos';
 
@@ -373,7 +377,8 @@ extendService('kitchen-renovations', {
   process: ['Discuss cooking, storage and gathering needs', 'Confirm layout, cabinetry and service locations', 'Coordinate demolition and construction sequence', 'Install finishes and complete final details'],
   checklist: ['Work zones and appliance clearances', 'Cabinet storage and island needs', 'Countertop, flooring and lighting selections', 'Plumbing and electrical changes', 'A plan for living at home during construction'],
   faqs: [{ question: 'How long does a kitchen renovation take?', answer: 'Duration depends on the existing room, scope, selections, services and coordination required. We review the sequence for your specific kitchen before construction begins.' }, { question: 'Can we live at home during a kitchen renovation?', answer: 'Often homeowners remain at home, but the practical setup depends on the project. We can discuss access, temporary meal arrangements and how work areas will be managed.' }],
-  gallery: [{ image: falconKitchen, label: 'Interior · Kitchen', alt: 'Bright kitchen with white cabinets, counters and stainless steel appliances.' }],
+  // The finished overview is already the hero; selected project details are added below.
+  gallery: [],
 });
 extendService('load-bearing-wall-removal', {
   sections: [{ title: 'Structural opening planning', body: 'A load-bearing wall removal begins with assessment of the existing structure and coordination with the required engineering and permit process. Temporary support, beam and post installation, framing repairs and finishes are planned as connected work—not separate tasks.' }, { title: 'Open-concept transitions', body: 'Openings can improve the relationship between kitchens, dining areas and living spaces. Ceiling, flooring and adjacent-wall transitions are considered so the completed space reads as one room.' }, { title: 'Common layout-change possibilities', body: 'Depending on the structure, homeowners may explore a kitchen-to-dining opening, a clearer connection to the living room, or improved main-floor circulation between adjoining spaces. These are planning examples, not claims about specific completed projects; every opening requires its own assessment.' }],
@@ -454,7 +459,7 @@ extendService('accessory-residential-buildings', {
   faqs: [{ question: 'Can Falcon assess an accessory building idea?', answer: 'Yes. Request a feasibility conversation to discuss the property, access, utilities, privacy, intended use and approval considerations.' }],
 });
 
-for (const photo of [...renovationProjectPhotos, ...bathroomProjectPhotos, ...garageProjectPhotos]) {
+for (const photo of [...renovationProjectPhotos, ...bathroomProjectPhotos, ...garageProjectPhotos, ...wallRemovalProjectPhotos, ...kitchenProjectPhotos, ...homeAdditionProjectPhotos, ...basementProjectPhotos]) {
   for (const slug of photo.serviceSlugs) {
     const content = serviceContent[slug];
     if (!content) continue;
@@ -487,6 +492,10 @@ const galleryItems = [
   ...renovationProjectPhotos,
   ...bathroomProjectPhotos,
   ...garageProjectPhotos,
+  ...wallRemovalProjectPhotos,
+  ...kitchenProjectPhotos,
+  ...homeAdditionProjectPhotos,
+  ...basementProjectPhotos,
 ];
 
 function getImageDimensions(image: string) {

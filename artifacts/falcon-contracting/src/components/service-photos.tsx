@@ -26,10 +26,18 @@ import bedroomAdjoining from '@assets/falcon-house-bedroom-adjoining-room.webp';
 import mainLiving from '@assets/falcon-house-main-living-room.webp';
 import finishedBedroom from '@assets/falcon-house-finished-bedroom.webp';
 import interiorFraming from '@assets/falcon-house-interior-framing.webp';
+import wallRemovalBeam from '@assets/falcon-vista-wall-removal-beam.webp';
+import kitchenSinkBacksplash from '@assets/falcon-kavan-kitchen-sink-backsplash.webp';
+import additionExterior from '@assets/falcon-addition-finished-exterior.webp';
+import additionInterior from '@assets/falcon-addition-finished-interior.webp';
 
-type Photo = { src: string; w: number; h: number; alt: string; caption: string; aspect?: 'square' | 'portrait' | 'natural' };
+type Photo = { src: string; w: number; h: number; alt: string; caption: string; aspect?: 'square' | 'portrait' | 'natural'; objectPosition?: string };
 
 const P = {
+  additionExterior: { src: additionExterior, w: 1600, h: 1600, alt: 'Finished rear house addition with light stucco, white trim, corner windows and a roof connection to the existing home beside a wood deck.', caption: 'House addition · Finished exterior', objectPosition: 'center 28%' },
+  additionInterior: { src: additionInterior, w: 1600, h: 1600, alt: 'House addition interior with windows awaiting final trim, neutral walls, light wood-look flooring, white baseboards and a ceiling fan.', caption: 'House addition · Interior finishes', aspect: 'natural' as const },
+  kitchenSinkBacksplash: { src: kitchenSinkBacksplash, w: 1800, h: 810, alt: 'Renovated Kavan kitchen with grey lower cabinets, white upper cabinets, a light countertop, hexagonal-tile backsplash and black sink and faucet.', caption: 'Kitchen renovation · Sink and backsplash', aspect: 'natural' as const },
+  wallRemovalBeam: { src: wallRemovalBeam, w: 1800, h: 810, alt: 'Exposed wood beam and framing over a wide interior opening during the Vista load-bearing wall removal project.', caption: 'Load-bearing wall removal · Exposed beam and opening', aspect: 'natural' as const },
   garageRoof: { src: garageRenovationsRoof, w: 2000, h: 924, alt: 'Garage roof with grey asphalt shingles, ridge caps and roof vents, viewed from above with neighbouring homes in the background.', caption: 'Garage renovations · Shingle roof', aspect: 'natural' as const },
   garageRenovation: { src: garageRenovationsHero, w: 2000, h: 924, alt: 'Garage interior with a sectional garage door, ceiling opener, drywall, overhead storage shelving, recessed lights and a concrete floor.', caption: 'Garage renovations · Interior' },
   detachedGarageSiding: { src: detachedGarageSiding, w: 832, h: 1800, alt: 'Detached garage under construction with dark horizontal siding, exposed house wrap, an open garage doorway and snow on the ground.', caption: 'Detached garage build · Siding in progress', aspect: 'natural' as const },
@@ -64,11 +72,11 @@ const related = (p: Photo, note: string): Photo => ({ ...p, caption: `${note} ·
 
 const map: Record<string, [Photo, Photo]> = {
   'home-renovations': [P.living, P.bedroomAdj],
-  'kitchen-renovations': [P.kitchen, related(P.living, 'Related interior')],
+  'kitchen-renovations': [P.kitchen, P.kitchenSinkBacksplash],
   'bathroom-renovations': [P.bathroomHero, P.backlitVanity],
   'kitchens-bathrooms': [P.kitchen, P.vanity],
-  'load-bearing-wall-removal': [P.living, related(P.living, 'Related open interior')],
-  'home-additions': [P.mainLiving, P.bedroomAdj],
+  'load-bearing-wall-removal': [P.living, P.wallRemovalBeam],
+  'home-additions': [P.additionExterior, P.additionInterior],
   'accessory-residential-buildings': [P.accessoryBuilding, related(P.garden, 'Related yard')],
   'basement-development': [P.basement, P.bedroom],
   'basement-finishing': [P.secondarySuite, P.secondarySuiteBathroom],
@@ -100,7 +108,7 @@ export function ServiceHeroPhoto({ slug }: { slug: string }) {
   const p = getServicePhotos(slug)[0];
   return (
     <figure className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-black" data-testid={`img-service-hero-${slug}`}>
-      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" style={p.objectPosition ? { objectPosition: p.objectPosition } : undefined} />
       <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/60 to-black/80 opacity-50" aria-hidden="true" />
       <figcaption className="sr-only">{p.caption}</figcaption>
     </figure>
