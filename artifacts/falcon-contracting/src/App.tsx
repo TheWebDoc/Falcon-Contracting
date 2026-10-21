@@ -21,7 +21,8 @@ import { wallRemovalProjectPhotos } from '@/data/wallRemovalProjectPhotos';
 import { kitchenProjectPhotos } from '@/data/kitchenProjectPhotos';
 import { homeAdditionProjectPhotos } from '@/data/homeAdditionProjectPhotos';
 import { basementProjectPhotos } from '@/data/basementProjectPhotos';
-import { ServiceHeroPhoto, ServiceApproachPhoto } from '@/components/service-photos';
+import { ServiceHeroPhoto, ServiceApproachPhoto, getServicePhotos } from '@/components/service-photos';
+import { ServiceProjectCarousel, type ProjectSlide } from '@/components/service-project-carousel';
 import { bathroomProjectPhotos } from '@/data/bathroomProjectPhotos';
 
 // Asset Imports
@@ -501,6 +502,42 @@ const galleryItems = [
 function getImageDimensions(image: string) {
   const item = galleryItems.find((galleryItem) => galleryItem.image === image);
   return item ? { width: item.width, height: item.height } : { width: 1200, height: 900 };
+}
+
+function getServiceProjectSlides(slug: string): ProjectSlide[] {
+  if (slug === 'garage-flooring') return [];
+  const extras: Record<string, ProjectSlide[]> = {
+    'home-renovations': [...renovationProjectPhotos, ...kitchenProjectPhotos, ...bathroomProjectPhotos],
+    'kitchen-renovations': kitchenProjectPhotos,
+    'bathroom-renovations': bathroomProjectPhotos,
+    'kitchens-bathrooms': [...kitchenProjectPhotos, ...bathroomProjectPhotos],
+    'load-bearing-wall-removal': wallRemovalProjectPhotos,
+    'home-additions': homeAdditionProjectPhotos,
+    'basement-development': basementProjectPhotos,
+    'basement-finishing': basementProjectPhotos,
+    'basement-renovations': basementProjectPhotos,
+    'basement-framing': basementProjectPhotos.filter((photo) => /framing/i.test(photo.label)),
+    garages: garageProjectPhotos,
+    'detached-garage-builds': garageProjectPhotos,
+    'garage-framing': garageProjectPhotos.filter((photo) => /framing|sheathing/i.test(photo.label)),
+    'accessory-residential-buildings': garageProjectPhotos.filter((photo) => /completed exterior|finished exterior/i.test(photo.label)),
+    framing: [...renovationProjectPhotos, ...garageProjectPhotos, ...wallRemovalProjectPhotos, ...basementProjectPhotos, ...homeAdditionProjectPhotos].filter((photo) => /framing|sheathing|exposed beam/i.test(photo.label)),
+    roofing: garageProjectPhotos.filter((photo) => /roofing/i.test(photo.label)),
+    landscaping: galleryItems.filter((photo) => photo.category === 'Landscaping'),
+    'paving-stones': galleryItems.filter((photo) => [patioPaversAerial, patioPaversFinished, patioPaversGarden].includes(photo.image)),
+    'fence-installations': galleryItems.filter((photo) => [cedarFence, patioPaversGarden].includes(photo.image)),
+  };
+  const baseSlug = slug === 'garages' || slug === 'garage-framing' ? 'detached-garage-builds' : slug === 'roofing' ? 'garage-renovations' : slug;
+  const base = getServicePhotos(baseSlug)
+    .filter((photo) => slug === 'roofing' ? /roof/i.test(photo.caption) : slug === 'framing' || slug === 'garage-framing' ? /framing/i.test(photo.caption) : slug === 'fence-installations' ? /fence/i.test(photo.caption) : true)
+    .map((photo) => ({ image: photo.src, alt: photo.alt, label: photo.caption, width: photo.w, height: photo.h }));
+  const existing = (serviceContent[slug]?.gallery ?? []).map((photo) => ({ ...photo, ...getImageDimensions(photo.image) }));
+  const seen = new Set<string>();
+  return [...base, ...existing, ...(extras[slug] ?? [])].filter((photo) => {
+    if (seen.has(photo.image)) return false;
+    seen.add(photo.image);
+    return true;
+  });
 }
 
 const authoredArticleBodies: Record<string, string> = {
@@ -1379,7 +1416,7 @@ function ServicePage({ slug }: { slug: string }) {
             </div>
           </section>
         )}
-         {hasServicePhotos && content?.gallery?.length ? <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide"><p className="eyebrow mb-5">Related work</p><h2 className="font-display text-3xl font-medium">A look at the details.</h2><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{content.gallery.map((item) => { const dimensions = getImageDimensions(item.image); return <figure key={item.alt} className="overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))]"><img src={item.image} alt={item.alt} width={dimensions.width} height={dimensions.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" /><figcaption className="sr-only">{item.label}</figcaption></figure>; })}</div></div></section> : null}
+        {hasServicePhotos && <ServiceProjectCarousel key={slug} photos={getServiceProjectSlides(slug)} serviceName={service.title} />}
         {content?.faqs && <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide max-w-4xl"><p className="eyebrow mb-5">Questions Calgary homeowners ask</p><h2 className="font-display text-3xl font-medium md:text-4xl">Frequently asked questions.</h2><div className="mt-8 grid gap-4">{content.faqs.map((faq) => <article key={faq.question} className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><h3 className="font-display text-xl">{faq.question}</h3><p className="mt-3 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{faq.answer}</p></article>)}</div></div></section>}
         <section className="border-t border-[hsl(var(--border))] py-16 md:py-20">
           <div className="container-wide grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-center">
