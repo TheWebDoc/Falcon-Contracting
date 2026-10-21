@@ -280,3 +280,17 @@ mtime_ms = 1792084858641
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/b32ea2a6-3b5c-48b2-8feb-4908767606ec/91fbd741-8c97-4120-afef-505b3137125b"
 storage_version_token = "1792084870600638"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "4MPQxd4XME0VnIXJVKi2S"
+uri = "file://exports/falcon-contracting-netlify-2026-10-21-carousels.zip"
+type = "unspecified"
+title = "Falcon Contracting — Netlify ZIP with Photo Sliders"
+description = "Latest verified static-site build, including the service-page photo carousels. Approximately 15.4 MB. Extract and upload the folder containing index.html to Netlify."
+logical_id = "4e2eaffc-8497-4e00-8867-d2b4a3b581c1"
+content_hash = "sha256:4ad010d511e3a757b9ea66318fba584cc2b494ddecb2086874b590a4481ef734"
+size = 16100935
+mtime_ms = 1792611246593
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/4e2eaffc-8497-4e00-8867-d2b4a3b581c1/ba223078-5657-455a-bb5e-9849be4e091d"
+storage_version_token = "1792611251926010"
+content_type = "application/octet-stream"
