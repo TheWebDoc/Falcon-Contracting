@@ -294,3 +294,17 @@ mtime_ms = 1792611246593
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/4e2eaffc-8497-4e00-8867-d2b4a3b581c1/ba223078-5657-455a-bb5e-9849be4e091d"
 storage_version_token = "1792611251926010"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "onr7PprOv1K6DKgvdopWx"
+uri = "file://exports/falcon-contracting-updated-website-2026-11-12.zip"
+type = "unspecified"
+title = "Updated Falcon Contracting Website"
+description = "Upload-ready website ZIP including all five SEO title fixes and the new home additions blog article."
+logical_id = "f8631d16-4c68-40ec-ada9-da86b4a25878"
+content_hash = "sha256:04c126fb6bf418b43efcec6cb403bf5d7daafcb306447646a199b7ae50cc37e5"
+size = 16134108
+mtime_ms = 1794448443225
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/f8631d16-4c68-40ec-ada9-da86b4a25878/3e8dc747-9b68-4f7c-bd0d-0d2d78aebb7a"
+storage_version_token = "1794448450333549"
+content_type = "application/octet-stream"
