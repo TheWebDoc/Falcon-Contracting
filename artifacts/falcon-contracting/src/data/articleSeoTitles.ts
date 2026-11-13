@@ -1,5 +1,6 @@
 // Exact search titles are independent of visible article headings and brand normalization.
 export const articleSeoTitles: Record<string, string> = {
+  'accessible-basement-renovations-calgary-planning-guide': 'Accessible Basement Renovations Calgary | Falcon Contracting',
   'home-additions-calgary-planning-guide': 'Home Additions Calgary: Planning Guide | Falcon Contracting',
   'garage-construction-cost-calgary': 'Calgary Garage Construction Costs | Falcon Contracting',
   'benefits-of-detached-garages-in-calgary': 'Detached Garage Benefits in Calgary | Falcon Contracting',

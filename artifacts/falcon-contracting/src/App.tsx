@@ -16,6 +16,7 @@ import { kitchenPlanningArticle, kitchenPlanningArticleBody } from '@/data/kitch
 import { basementFinishingArticle, basementFinishingArticleBody } from '@/data/basementFinishingArticle';
 import { articleSeoTitles } from '@/data/articleSeoTitles';
 import { homeAdditionPlanningArticle, homeAdditionPlanningArticleBody } from '@/data/homeAdditionPlanningArticle';
+import { accessibleBasementArticle, accessibleBasementArticleBody } from '@/data/accessibleBasementArticle';
 import { renovationProjectPhotos } from '@/data/renovationProjectPhotos';
 import { garageProjectPhotos } from '@/data/garageProjectPhotos';
 import { wallRemovalProjectPhotos } from '@/data/wallRemovalProjectPhotos';
@@ -542,6 +543,7 @@ function getServiceProjectSlides(slug: string): ProjectSlide[] {
 }
 
 const authoredArticleBodies: Record<string, string> = {
+  [accessibleBasementArticle.slug]: accessibleBasementArticleBody,
   [basementFinishingArticle.slug]: basementFinishingArticleBody,
   [kitchenPlanningArticle.slug]: kitchenPlanningArticleBody,
   [homeAdditionPlanningArticle.slug]: homeAdditionPlanningArticleBody,
@@ -550,7 +552,7 @@ const authoredArticleBodies: Record<string, string> = {
   [calgaryBasementArticle.slug]: calgaryBasementArticleBody,
 };
 
-export const posts = [homeAdditionPlanningArticle, basementFinishingArticle, kitchenPlanningArticle, bathroomPlanningArticle, featuredArticle, calgaryBasementArticle, ...legacyPosts];
+export const posts = [accessibleBasementArticle, homeAdditionPlanningArticle, basementFinishingArticle, kitchenPlanningArticle, bathroomPlanningArticle, featuredArticle, calgaryBasementArticle, ...legacyPosts];
 
 export const pageMeta: Record<string, { title: string; description: string; canonical?: string }> = {
   '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.', canonical: 'https://falconcontractinginc.com/' },
