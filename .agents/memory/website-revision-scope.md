@@ -1,0 +1,16 @@
+---
+name: Website revision scope
+description: Client intent and distinction between reorganization and proposed visual lightening.
+---
+
+The user clarified that the client mainly requested reorganization across the website and did not want its vibe to change.
+
+**Why:** The user explicitly clarified the meeting's intent after reviewing its automated notes.
+
+**How to apply:** Preserve the site's existing visual character when discussing or scoping revisions; do not interpret the meeting notes as permission for a wholesale redesign.
+
+The user thinks the website is a little too dark and mentioned lightening it during the meeting. This is the user's suggested refinement, not an established client request or approval.
+
+**Why:** Keep the client's stated requirements distinct from the user's design recommendation.
+
+**How to apply:** Discuss restrained lightening separately from the confirmed reorganization scope; do not implement a new visual direction without instruction.
