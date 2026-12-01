@@ -45,7 +45,7 @@ import frontLandscaping from '@assets/20250725_144702_1788207036749.webp';
 import compositeDeck from '@assets/20250928_170229_1788207115440.webp';
 import cedarFence from '@assets/20251003_104810_1788207160724.webp';
 import homeCardBasements from '@assets/falcon-home-card-basements.webp';
-import homeCardGarages from '@assets/falcon-home-card-garages.webp';
+import homeCardGarages from '@assets/falcon-home-garage-front.webp';
 import homeCardLandscaping from '@assets/falcon-home-card-landscaping.webp';
 // Generic architectural plans from Pexels: https://www.pexels.com/photo/4458196/
 import processSitePhoto from '@assets/falcon-process-blueprints.jpg';
