@@ -995,7 +995,7 @@ function ProjectInquiryLink({ location }: { location: string }) {
   return <div className="grid gap-5">
     <p className="eyebrow">One place to start</p>
     <h2 className="font-display text-3xl">Tell us about your project.</h2>
-    <p className="text-sm leading-7 text-[hsl(var(--muted-foreground))]">Use our project inquiry form to share your plans, property location and optional photos. No need to fill out several different forms.</p>
+    <p className="text-sm leading-7 text-[hsl(var(--muted-foreground))]">Use our simple quote form to share your contact details and tell us what you have in mind. Falcon will follow up to discuss the next step.</p>
     <Link href="/contact" onClick={() => trackFalconEvent('quote_cta_click', { location })} className="inline-flex items-center justify-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]" data-testid={`link-${location}-project-inquiry`}>Request a quote <ArrowUpRight size={15} /></Link>
   </div>;
 }
@@ -1650,7 +1650,7 @@ function ServiceAreas() {
         </section>
         <section className="py-16 md:py-24">
           <div className="container-wide grid gap-10 md:grid-cols-2">
-            <div><MapPin size={32} className="text-[hsl(var(--primary))]" aria-hidden="true" /><h2 className="mt-6 font-display text-3xl">Tell us where you are.</h2><p className="mt-4 leading-8 text-[hsl(var(--muted-foreground))]">Share your community or property location in the project form. We’ll confirm availability and discuss access, local requirements and the right next step. We don’t publish an office or mailing address as a customer visit location.</p></div>
+            <div><MapPin size={32} className="text-[hsl(var(--primary))]" aria-hidden="true" /><h2 className="mt-6 font-display text-3xl">Tell us where you are.</h2><p className="mt-4 leading-8 text-[hsl(var(--muted-foreground))]">You can mention your community or property location in the project description. We’ll confirm availability and discuss access, local requirements and the right next step. We don’t publish an office or mailing address as a customer visit location.</p></div>
             <div><House size={32} className="text-[hsl(var(--primary))]" aria-hidden="true" /><h2 className="mt-6 font-display text-3xl">Tell us what you’re planning.</h2><p className="mt-4 leading-8 text-[hsl(var(--muted-foreground))]">We discuss renovations, kitchens and bathrooms, basement development, detached garages and landscaping construction. Explore the services or send us a note about your project.</p><Link href="/contact" className="mt-7 inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-2 text-sm font-bold">Discuss a project <ArrowUpRight size={16} /></Link></div>
           </div>
         </section>
@@ -1716,7 +1716,7 @@ function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [deliveryError, setDeliveryError] = useState('');
   const inquiry = useForm({
-    defaultValues: { name: '', email: '', phone: '', projectType: '', propertyLocation: '', budgetRange: '', targetTimeline: '', message: '' },
+    defaultValues: { firstName: '', lastName: '', phone: '', email: '', message: '' },
   });
   const errors = Object.keys(inquiry.formState.errors);
 
@@ -1724,24 +1724,19 @@ function Contact() {
     setDeliveryError('');
     const formElement = event?.target as HTMLFormElement;
     const form = new FormData(formElement);
-    const files = form.getAll('photoUpload').filter((file): file is File => file instanceof File && file.size > 0);
-    if (files.reduce((total, file) => total + file.size, 0) > 5 * 1024 * 1024) {
-      setDeliveryError('Please keep the combined attachment size under 5 MB. Your details have not been sent.');
-      return;
-    }
-    if (files.some((file) => !['image/jpeg', 'image/png', 'image/webp', 'application/pdf'].includes(file.type))) {
-      setDeliveryError('Please attach JPG, PNG, WebP or PDF files only. Your details have not been sent.');
-      return;
-    }
+    // Preserve the existing notification's full-name field without asking twice.
+    form.set('name', `${values.firstName.trim()} ${values.lastName.trim()}`.trim());
+    const body = new URLSearchParams();
+    form.forEach((value, key) => body.append(key, String(value)));
     // Netlify handles this existing form in production; Vite does not collect leads.
     if (import.meta.env.DEV) {
       setDeliveryError('This preview cannot deliver inquiries. Your details have not been sent. Please use the live website, call or email Falcon.');
       return;
     }
     try {
-      const response = await fetch(import.meta.env.BASE_URL, { method: 'POST', body: form, signal: AbortSignal.timeout(30000) });
+      const response = await fetch(import.meta.env.BASE_URL, { method: 'POST', body, signal: AbortSignal.timeout(30000) });
       if (!response.ok) throw new Error('Inquiry was not accepted');
-      trackFalconEvent('project_inquiry_submit', { projectType: values.projectType, propertyLocation: values.propertyLocation });
+      trackFalconEvent('project_inquiry_submit', { location: 'contact' });
       setSubmitted(true);
     } catch {
       setDeliveryError('We could not confirm that your inquiry was received. Your details are still here. Please try again, or call or email Falcon before resending if you are unsure.');
@@ -1788,71 +1783,35 @@ function Contact() {
                 </div>
               ) : (
                 <Form {...inquiry}>
-                <form name="project-inquiry" method="POST" action={import.meta.env.BASE_URL} encType="multipart/form-data" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit} className="grid min-w-0 gap-6 [&_input]:min-w-0 [&_input]:w-full [&_select]:min-w-0 [&_select]:w-full [&_textarea]:min-w-0" noValidate aria-busy={inquiry.formState.isSubmitting}>
-                  <h2 className="font-display text-2xl">Request a project quote</h2>
-                  <p className="text-sm text-[hsl(var(--muted-foreground))]">Fields marked * are required.</p>
+                <form name="project-inquiry" method="POST" action={import.meta.env.BASE_URL} data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit} className="grid min-w-0 gap-6 [&_input]:min-w-0 [&_input]:w-full [&_textarea]:min-w-0" noValidate aria-busy={inquiry.formState.isSubmitting}>
+                  <div>
+                    <h2 className="font-display text-3xl font-medium">Request a Quote</h2>
+                    <p className="mt-3 text-sm leading-7 text-[hsl(var(--muted-foreground))]">Fill out the form below and Falcon Contracting Inc. will get back to you with a free, no-obligation estimate.</p>
+                  </div>
                   <input type="hidden" name="form-name" value="project-inquiry" />
                   <input type="hidden" name="bot-field" />
+                  <input type="hidden" name="name" value={`${inquiry.watch('firstName')} ${inquiry.watch('lastName')}`.trim()} />
                   <div className="grid gap-6 sm:grid-cols-2">
-                    <Field name="name" label="Full name" placeholder="First Last" required errors={errors} />
-                    <Field name="phone" label="Phone number" placeholder="587-000-0000" type="tel" required errors={errors} />
+                    <Field name="firstName" label="First Name" placeholder="" autoComplete="given-name" required errors={errors} />
+                    <Field name="lastName" label="Last Name" placeholder="" autoComplete="family-name" errors={errors} />
                   </div>
-                  <Field name="email" label="Email address" placeholder="name@example.com" type="email" required errors={errors} />
-                  <Field name="propertyLocation" label="Property location" placeholder="Calgary community or postal code" required errors={errors} />
-                  
-                  <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
-                    Project type <span className="text-[hsl(var(--primary))]">*</span>
-                    <select {...inquiry.register('projectType', { required: true })} required aria-invalid={errors.includes('projectType')} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('projectType') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-project-type">
-                      <option value="" disabled>Select a service</option>
-                      <option value="Secondary suites">Secondary suites</option>
-                      {primaryServices.map((service) => <optgroup key={service.slug} label={service.title}><option value={service.title}>{service.title} — overview</option>{service.subservices.filter((item) => item.slug !== 'secondary-suites').map((item) => <option key={item.slug} value={item.title}>{item.title}</option>)}</optgroup>)}
-                      {legacyServices.map((service) => <option key={service.slug} value={service.title}>{service.title}</option>)}
-                      <option value="Other / not sure">Other / not sure</option>
-                    </select>
-                  </label>
                   <div className="grid gap-6 sm:grid-cols-2">
-                    <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
-                      Budget range <span className="text-[hsl(var(--primary))]">*</span>
-                      <select {...inquiry.register('budgetRange', { required: true })} required aria-invalid={errors.includes('budgetRange')} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('budgetRange') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-budget-range">
-                        <option value="" disabled>Select a range</option>
-                        <option value="under-25000">Under $25,000</option>
-                        <option value="25000-50000">$25,000–$50,000</option>
-                        <option value="50000-100000">$50,000–$100,000</option>
-                        <option value="100000-200000">$100,000–$200,000</option>
-                        <option value="over-200000">Over $200,000</option>
-                        <option value="unsure">Not sure yet</option>
-                      </select>
-                    </label>
-                    <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
-                      Target timeline <span className="text-[hsl(var(--primary))]">*</span>
-                      <select {...inquiry.register('targetTimeline', { required: true })} required aria-invalid={errors.includes('targetTimeline')} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('targetTimeline') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-target-timeline">
-                        <option value="" disabled>Select a timeline</option>
-                        <option value="as-soon-as-possible">As soon as possible</option>
-                        <option value="within-3-months">Within 3 months</option>
-                        <option value="3-6-months">3–6 months</option>
-                        <option value="6-12-months">6–12 months</option>
-                        <option value="planning-only">Planning only</option>
-                      </select>
-                    </label>
+                    <Field name="phone" label="Phone Number" placeholder="" autoComplete="tel" type="tel" required errors={errors} />
+                    <Field name="email" label="Email Address" placeholder="" autoComplete="email" type="email" required errors={errors} />
                   </div>
                   
                   <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
-                    Tell us about the project <span className="text-[hsl(var(--primary))]">*</span>
-                    <textarea {...inquiry.register('message', { required: true, validate: (value) => Boolean(value.trim()) })} rows={5} required aria-invalid={errors.includes('message')} placeholder="What are you hoping to change?" className={`resize-y border bg-[hsl(var(--background))] px-4 py-3 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('message') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="textarea-project-message" />
-                  </label>
-                  <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
-                    Project photos <span className="font-normal normal-case tracking-normal text-[hsl(var(--muted-foreground))]">(optional)</span>
-                    <input name="photoUpload" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf" className="border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-4 py-3 text-sm file:mr-4 file:border-0 file:bg-[hsl(var(--primary))] file:px-3 file:py-2 file:text-[10px] file:font-bold file:uppercase file:text-[hsl(var(--primary-foreground))]" data-testid="input-project-photos" />
-                    <span className="text-[10px] font-normal normal-case tracking-normal text-[hsl(var(--muted-foreground))]">JPG, PNG, WebP or PDF. Maximum combined size: 5 MB.</span>
+                    Project Description
+                    <textarea {...inquiry.register('message')} rows={5} className="w-full resize-y border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-4 py-3 text-sm outline-none focus:border-[hsl(var(--primary))]" data-testid="textarea-project-message" />
                   </label>
                   
                   {errors.length > 0 && <p role="alert" className="text-sm text-[hsl(var(--destructive))]" data-testid="status-form-error">Please complete the highlighted fields with valid details, including a valid email address.</p>}
                   {deliveryError && <p role="alert" className="text-sm leading-6 text-[hsl(var(--destructive))]" data-testid="status-form-delivery-error">{deliveryError}</p>}
                   
-                  <button type="submit" disabled={inquiry.formState.isSubmitting} className="group mt-2 inline-flex w-full items-center justify-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-0.5 disabled:opacity-60 sm:w-auto sm:justify-start" data-testid="button-submit-quote">
-                    {inquiry.formState.isSubmitting ? 'Sending…' : 'Send project note'} <ArrowUpRight size={15} />
+                  <button type="submit" disabled={inquiry.formState.isSubmitting} className="group mt-2 inline-flex w-full items-center justify-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-0.5 disabled:opacity-60" data-testid="button-submit-quote">
+                    {inquiry.formState.isSubmitting ? 'Sending…' : 'Request Free Quote'} <ArrowUpRight size={15} />
                   </button>
-                  <p className="text-[10px] text-[hsl(var(--muted-foreground))]">Your message and optional photos will be sent securely to Falcon Contracting Inc. We aim to respond within two business days.</p>
+                  <p className="text-[10px] text-[hsl(var(--muted-foreground))]">Fields marked * are required. Falcon aims to respond within two business days.</p>
                 </form>
                 </Form>
               )}
@@ -1865,12 +1824,12 @@ function Contact() {
   );
 }
 
-function Field({ name, label, placeholder, type = 'text', required = false, errors }: { name: string; label: string; placeholder: string; type?: string; required?: boolean; errors: string[] }) {
+function Field({ name, label, placeholder, type = 'text', autoComplete, required = false, errors }: { name: string; label: string; placeholder: string; type?: string; autoComplete?: string; required?: boolean; errors: string[] }) {
   const { register } = useFormContext();
   return (
     <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
-      {label}{required && <span className="text-[hsl(var(--primary))]">*</span>}
-      <input {...register(name, { required, validate: (value: string) => !required || Boolean(value.trim()), ...(type === 'email' ? { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ } : {}), ...(type === 'tel' ? { validate: (value: string) => value.replace(/\D/g, '').length >= 10 } : {}) })} type={type} placeholder={placeholder} required={required} aria-invalid={errors.includes(name)} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.5)] focus:border-[hsl(var(--primary))] ${errors.includes(name) ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid={`input-${name}`} />
+      <span>{label}{required && <span className="ml-1 text-[hsl(var(--primary))]">*</span>}</span>
+      <input {...register(name, { required, validate: (value: string) => !required || Boolean(value.trim()), ...(type === 'email' ? { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ } : {}), ...(type === 'tel' ? { validate: (value: string) => value.replace(/\D/g, '').length >= 10 } : {}) })} type={type} autoComplete={autoComplete} placeholder={placeholder} required={required} aria-invalid={errors.includes(name)} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.5)] focus:border-[hsl(var(--primary))] ${errors.includes(name) ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid={`input-${name}`} />
     </label>
   );
 }
