@@ -47,7 +47,8 @@ import cedarFence from '@assets/20251003_104810_1788207160724.webp';
 import homeCardBasements from '@assets/falcon-home-card-basements.webp';
 import homeCardGarages from '@assets/falcon-home-card-garages.webp';
 import homeCardLandscaping from '@assets/falcon-home-card-landscaping.webp';
-import processSitePhoto from '@assets/falcon-detached-garage-siding-progress.webp';
+// Generic architectural plans from Pexels: https://www.pexels.com/photo/4458196/
+import processSitePhoto from '@assets/falcon-process-blueprints.jpg';
 import processConstructionPhoto from '@assets/falcon-house-interior-framing.webp';
 import processWalkthroughPhoto from '@assets/falcon-bathroom-backlit-vanity.webp';
 
@@ -1123,7 +1124,7 @@ function Home() {
                 { title: 'Walkthrough', body: 'We review the completed work together, discuss finishing details and confirm the next steps before closing out the project.', Icon: Check, image: processWalkthroughPhoto },
               ].map((step, index) => (
                 <li key={step.title} className="relative isolate min-h-[340px] overflow-hidden bg-[hsl(var(--background))] p-7 text-white">
-                  <img src={step.image} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover" />
+                  <img src={step.image} alt="" loading="lazy" decoding="async" style={step.image === processSitePhoto ? { filter: 'grayscale(1)' } : undefined} className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover" />
                   <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-black/35 via-black/55 to-black/80" />
                   <div className="flex items-center justify-between text-[hsl(var(--primary))]"><span className="font-mono-brand text-xs">0{index + 1}</span><step.Icon size={28} aria-hidden="true" /></div>
                   <h3 className="mt-7 font-display text-xl">{step.title}</h3>
