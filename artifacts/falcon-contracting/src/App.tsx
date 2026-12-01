@@ -883,10 +883,10 @@ function Header() {
           <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="369" height="480" className="h-20 w-auto shrink-0 object-contain lg:h-24" data-testid="img-header-logo" />
         </Link>
         <nav className="hidden items-center gap-1 bg-[hsl(var(--card))] px-1 py-1 shadow-sm xl:flex [&>a]:px-3" aria-label="Primary navigation">
-          <Link href="/services/secondary-suites" className="px-3 py-2 text-sm font-semibold hover:bg-[hsl(var(--muted))]" data-testid="link-nav-secondary-suites">Secondary suites</Link>
-          <Link href="/services/basement-development" className="px-3 py-2 text-sm font-semibold hover:bg-[hsl(var(--muted))]" data-testid="link-nav-basements">Basements</Link>
+          <Link href="/" className="px-3 py-2 text-sm font-semibold hover:bg-[hsl(var(--muted))]" data-testid="link-nav-home">Home</Link>
+          <Link href="/about" className="px-3 py-2 text-sm font-semibold hover:bg-[hsl(var(--muted))]" data-testid="link-nav-about">About us</Link>
           <div className="relative">
-            <button type="button" onClick={() => setServicesOpen(!servicesOpen)} className={`inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold transition-colors ${servicesOpen ? 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))]'}`} aria-expanded={servicesOpen} aria-haspopup="true" data-testid="button-nav-services">All services <ChevronDown size={14} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
+            <button type="button" onClick={() => setServicesOpen(!servicesOpen)} className={`inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold transition-colors ${servicesOpen ? 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))]'}`} aria-expanded={servicesOpen} aria-haspopup="true" data-testid="button-nav-services">Services <ChevronDown size={14} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
             {servicesOpen && (
               <div className="absolute left-1/2 top-[calc(100%+1rem)] z-50 flex w-[650px] -translate-x-1/2 overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-2xl" role="menu" data-testid="menu-services-dropdown">
                 <div className="w-[255px] shrink-0 border-r border-[hsl(var(--border))]">
@@ -912,7 +912,7 @@ function Header() {
                       </button>
                     ))}
                     <div className="mt-2 grid gap-1 border-t border-[hsl(var(--border))] pt-3">
-                      {legacyServices.filter((service) => service.slug !== 'kitchens-bathrooms').map((service) => <Link key={service.slug} href={`/services/${service.slug}`} className="px-4 py-2 text-sm hover:text-[hsl(var(--primary))]" data-testid={`link-dropdown-${service.slug}`}>{service.title}</Link>)}
+                      {legacyServices.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} className="px-4 py-2 text-sm hover:text-[hsl(var(--primary))]" data-testid={`link-dropdown-${service.slug}`}>{service.title}</Link>)}
                       <Link href="/service-areas" className="px-4 py-2 text-sm hover:text-[hsl(var(--primary))]" data-testid="link-dropdown-service-areas">Service areas</Link>
                     </div>
                   </div>
@@ -942,7 +942,6 @@ function Header() {
             )}
           </div>
           <Link href="/gallery" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-gallery">Gallery</Link>
-           <Link href="/about" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-about">About</Link>
           <Link href="/blog" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-blog">Blog</Link>
           <Link href="/contact" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-contact">Contact us</Link>
         </nav>
@@ -955,8 +954,8 @@ function Header() {
       {open && (
         <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-[hsl(var(--border))] bg-[hsl(var(--background))] px-5 py-6 xl:hidden">
           <nav className="container-wide grid gap-2" aria-label="Mobile navigation">
-            <Link href="/services/secondary-suites" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl" data-testid="link-mobile-secondary-suites">Secondary suites</Link>
-            <Link href="/services/basement-development" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl" data-testid="link-mobile-basements">Basements</Link>
+            <Link href="/" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl" data-testid="link-mobile-home">Home</Link>
+            <Link href="/about" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl" data-testid="link-mobile-about">About us</Link>
             <button type="button" onClick={() => setServicesOpen(!servicesOpen)} className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-4 pt-2 text-left font-display text-2xl font-medium" aria-expanded={servicesOpen} data-testid="button-mobile-services">Services <ChevronDown size={22} className={`transition-transform text-[hsl(var(--primary))] ${servicesOpen ? 'rotate-180' : ''}`} /></button>
             {servicesOpen && (
               <div className="grid border-b border-[hsl(var(--border))] pb-3 pt-2" data-testid="menu-mobile-services">
@@ -976,12 +975,11 @@ function Header() {
                     )}
                   </div>
                 ))}
-                {legacyServices.filter((service) => service.slug !== 'kitchens-bathrooms').map((service) => <Link key={service.slug} href={`/services/${service.slug}`} className="py-3 font-semibold" data-testid={`link-mobile-service-${service.slug}`}>{service.title}</Link>)}
+                {legacyServices.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} className="py-3 font-semibold" data-testid={`link-mobile-service-${service.slug}`}>{service.title}</Link>)}
+                <Link href="/service-areas" className="py-3 font-semibold" data-testid="link-mobile-service-areas">Service areas</Link>
               </div>
             )}
-            <Link href="/service-areas" className="border-b border-[hsl(var(--border))] py-3 font-display text-2xl">Service areas</Link>
             <Link href="/gallery" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-gallery">Gallery</Link>
-             <Link href="/about" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-about">About</Link>
             <Link href="/blog" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-blog">Blog</Link>
             <Link href="/contact" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-contact">Contact us</Link>
             <Link href="/contact" className="mt-6 flex items-center justify-center bg-[hsl(var(--primary))] py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))]" data-testid="button-mobile-quote">Request a quote <ArrowUpRight size={15} className="ml-2" /></Link>
@@ -1111,29 +1109,6 @@ function Home() {
           </div>
         </section>
         <ReviewsSection />
-
-        <section id="service-area" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.45)] py-16 md:py-20">
-          <div className="container-wide grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
-            <div>
-              <p className="eyebrow mb-5">Calgary service area</p>
-              <h2 className="font-display text-4xl font-medium leading-tight md:text-5xl">Residential projects planned around Calgary homes.</h2>
-            </div>
-            <div className="grid gap-6 sm:grid-cols-3">
-              <div className="border-l border-[hsl(var(--primary)/.55)] pl-5">
-                <h3 className="font-display text-xl">Calgary homeowners</h3>
-                <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Renovations, basements, suites and exterior work shaped around the existing property.</p>
-              </div>
-              <div className="border-l border-[hsl(var(--primary)/.55)] pl-5">
-                <h3 className="font-display text-xl">Across Calgary</h3>
-                <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Tell us your community and your project needs so we can discuss the right next step.</p>
-              </div>
-              <div className="border-l border-[hsl(var(--primary)/.55)] pl-5">
-                <h3 className="font-display text-xl">Surrounding communities</h3>
-                <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Ask about your property location, access conditions and the right next step for the scope.</p>
-              </div>
-            </div>
-          </div>
-        </section>
 
         <section id="our-process" className="scroll-mt-24 border-t border-[hsl(var(--border))] pt-20 pb-8 md:pt-24 md:pb-10 lg:scroll-mt-28">
           <div className="container-wide">

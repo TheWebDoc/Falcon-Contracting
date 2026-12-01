@@ -20,3 +20,9 @@ Reorganization comes first; changing the look is a later stage.
 **Why:** The user explicitly requested the previously discussed website changes and reporting work before starting appearance changes, and excluded advertising.
 
 **How to apply:** Keep advertising and visual lightening out of the structural revision stage.
+
+Keep individual services under the Services menu, not as separate top-level navigation items.
+
+**Why:** The user corrected the interpretation of prioritizing basements and suites, asking for the normal menu rather than promoting those services into the main navigation.
+
+**How to apply:** Interpret service prioritization within the Services menu; do not use the automated meeting notes to override this explicit correction.
