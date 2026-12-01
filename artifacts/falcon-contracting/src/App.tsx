@@ -911,10 +911,6 @@ function Header() {
                         <ChevronRight size={16} />
                       </button>
                     ))}
-                    <div className="mt-2 grid gap-1 border-t border-[hsl(var(--border))] pt-3">
-                      {legacyServices.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} className="px-4 py-2 text-sm hover:text-[hsl(var(--primary))]" data-testid={`link-dropdown-${service.slug}`}>{service.title}</Link>)}
-                      <Link href="/service-areas" className="px-4 py-2 text-sm hover:text-[hsl(var(--primary))]" data-testid="link-dropdown-service-areas">Service areas</Link>
-                    </div>
                   </div>
                 </div>
                 <div className="min-h-[320px] flex-1 p-3">
@@ -941,6 +937,7 @@ function Header() {
               </div>
             )}
           </div>
+          <Link href="/service-areas" className="px-3 py-2 text-sm font-semibold hover:bg-[hsl(var(--muted))]" data-testid="link-nav-service-areas">Service areas</Link>
           <Link href="/gallery" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-gallery">Gallery</Link>
           <Link href="/blog" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-blog">Blog</Link>
           <Link href="/contact" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-contact">Contact us</Link>
@@ -975,10 +972,9 @@ function Header() {
                     )}
                   </div>
                 ))}
-                {legacyServices.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} className="py-3 font-semibold" data-testid={`link-mobile-service-${service.slug}`}>{service.title}</Link>)}
-                <Link href="/service-areas" className="py-3 font-semibold" data-testid="link-mobile-service-areas">Service areas</Link>
               </div>
             )}
+            <Link href="/service-areas" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-service-areas">Service areas</Link>
             <Link href="/gallery" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-gallery">Gallery</Link>
             <Link href="/blog" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-blog">Blog</Link>
             <Link href="/contact" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-contact">Contact us</Link>
