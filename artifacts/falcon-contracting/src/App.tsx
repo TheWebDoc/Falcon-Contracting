@@ -1,6 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { useForm, useFormContext } from 'react-hook-form';
-import { Form } from '@/components/ui/form';
+import { ProjectInquiryForm } from '@/components/project-inquiry-form';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter, type BaseLocationHook } from 'wouter';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight, Clock3, Hammer, House, Mail, MapPin, Menu, Phone, Ruler, ShieldCheck, Star, X, ExternalLink } from 'lucide-react';
@@ -991,15 +990,6 @@ function Header() {
   );
 }
 
-function ProjectInquiryLink({ location }: { location: string }) {
-  return <div className="grid gap-5">
-    <p className="eyebrow">One place to start</p>
-    <h2 className="font-display text-3xl">Tell us about your project.</h2>
-    <p className="text-sm leading-7 text-[hsl(var(--muted-foreground))]">Use our simple quote form to share your contact details and tell us what you have in mind. Falcon will follow up to discuss the next step.</p>
-    <Link href="/contact" onClick={() => trackFalconEvent('quote_cta_click', { location })} className="inline-flex items-center justify-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]" data-testid={`link-${location}-project-inquiry`}>Request a quote <ArrowUpRight size={15} /></Link>
-  </div>;
-}
-
 function Footer() {
   return (
     <footer className="border-t border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))]">
@@ -1087,7 +1077,7 @@ function Home() {
           </div>
           <div className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border border-[hsl(var(--primary)/.16)]" />
           <div className="pointer-events-none absolute -right-8 -top-10 h-72 w-72 rounded-full border border-[hsl(var(--primary)/.08)]" />
-          <div className="container-wide relative z-10 grid items-center gap-12 lg:grid-cols-[1.05fr_.75fr]">
+          <div className="container-wide relative z-10 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.75fr)]">
             <div className="reveal">
               <p className="eyebrow mb-6">Calgary, Alberta</p>
               <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl lg:text-[5.5rem]">
@@ -1099,13 +1089,8 @@ function Home() {
                 <a href="#services" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.14em] text-[hsl(var(--foreground))]" data-testid="link-hero-services">See what we build <ArrowDownRight size={15} className="text-[hsl(var(--primary))]" /></a>
               </div>
             </div>
-            <div className="relative border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 shadow-2xl md:p-8 reveal reveal-d2">
-              <p className="eyebrow mb-5">Explore our main services</p>
-              <h2 className="font-display text-3xl">Start with your space.</h2>
-              <div className="mt-6 grid gap-3">
-                {[['Secondary suites', 'secondary-suites'], ['Basement development', 'basement-development'], ['Home renovations', 'home-renovations']].map(([title, slug]) => <Link key={slug} href={`/services/${slug}`} className="flex items-center justify-between border-b border-[hsl(var(--border))] py-4 font-semibold hover:text-[hsl(var(--primary))]" data-testid={`link-hero-${slug}`}>{title}<ArrowUpRight size={17} /></Link>)}
-              </div>
-              <div className="mt-6 flex justify-end"><div className="flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--primary))] text-center text-[9px] font-extrabold uppercase leading-3 tracking-[.1em] text-[hsl(var(--primary-foreground))]">Calgary<br />built</div></div>
+            <div className="relative min-w-0 border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 shadow-2xl md:p-8 reveal reveal-d2">
+              <ProjectInquiryForm onAccepted={() => trackFalconEvent('project_inquiry_submit', { location: 'home_hero' })} />
             </div>
           </div>
         </section>
@@ -1366,7 +1351,7 @@ function ServicePage({ slug }: { slug: string }) {
         <section className="border-t border-[hsl(var(--border))] py-16 md:py-20">
           <div className="container-wide grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-center">
             <div><p className="eyebrow mb-5">Request a quote</p><h2 className="font-display text-4xl font-medium">Tell us about your Calgary project.</h2><p className="mt-5 max-w-xl leading-7 text-[hsl(var(--muted-foreground))]">Share your budget direction, design goals and project basics. Falcon can help identify a practical next step.</p></div>
-            <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><ProjectInquiryLink location={`${slug}-service`} /></div>
+            <div className="min-w-0 border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><ProjectInquiryForm key={slug} onAccepted={() => trackFalconEvent('project_inquiry_submit', { location: `${slug}-service` })} /></div>
           </div>
         </section>
         {parentService && (
@@ -1713,36 +1698,6 @@ function Gallery() {
 }
 
 function Contact() {
-  const [submitted, setSubmitted] = useState(false);
-  const [deliveryError, setDeliveryError] = useState('');
-  const inquiry = useForm({
-    defaultValues: { firstName: '', lastName: '', phone: '', email: '', message: '' },
-  });
-  const errors = Object.keys(inquiry.formState.errors);
-
-  const submit = inquiry.handleSubmit(async (values, event) => {
-    setDeliveryError('');
-    const formElement = event?.target as HTMLFormElement;
-    const form = new FormData(formElement);
-    // Preserve the existing notification's full-name field without asking twice.
-    form.set('name', `${values.firstName.trim()} ${values.lastName.trim()}`.trim());
-    const body = new URLSearchParams();
-    form.forEach((value, key) => body.append(key, String(value)));
-    // Netlify handles this existing form in production; Vite does not collect leads.
-    if (import.meta.env.DEV) {
-      setDeliveryError('This preview cannot deliver inquiries. Your details have not been sent. Please use the live website, call or email Falcon.');
-      return;
-    }
-    try {
-      const response = await fetch(import.meta.env.BASE_URL, { method: 'POST', body, signal: AbortSignal.timeout(30000) });
-      if (!response.ok) throw new Error('Inquiry was not accepted');
-      trackFalconEvent('project_inquiry_submit', { location: 'contact' });
-      setSubmitted(true);
-    } catch {
-      setDeliveryError('We could not confirm that your inquiry was received. Your details are still here. Please try again, or call or email Falcon before resending if you are unsure.');
-    }
-  });
-
   return (
     <div className="bg-noise min-h-screen">
       <Seo title={pageMeta['/contact'].title} description={pageMeta['/contact'].description} canonical={pageMeta['/contact'].canonical} />
@@ -1772,65 +1727,13 @@ function Contact() {
             </div>
             
             <div id="project-inquiry" className="min-w-0 scroll-mt-32 bg-[hsl(var(--card))] p-6 sm:p-8 md:p-12 border border-[hsl(var(--border))]">
-              {submitted ? (
-                <div className="flex h-full flex-col justify-center text-center py-10" data-testid="status-form-success">
-                  <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--primary)/.1)] text-[hsl(var(--primary))]">
-                    <Check size={32} />
-                  </div>
-                  <h2 className="mb-4 font-display text-3xl font-medium" tabIndex={-1} ref={(element) => element?.focus()}>Inquiry submitted.</h2>
-                  <p role="status" className="mx-auto max-w-sm text-base leading-relaxed text-[hsl(var(--muted-foreground))]">Thanks for reaching out. Your inquiry was accepted by our website. Falcon will review the details and follow up.</p>
-                  <button type="button" onClick={() => { inquiry.reset(); setDeliveryError(''); setSubmitted(false); }} className="mt-8 text-xs font-bold uppercase tracking-widest text-[hsl(var(--primary))] underline underline-offset-4" data-testid="button-send-another-inquiry">Send another note</button>
-                </div>
-              ) : (
-                <Form {...inquiry}>
-                <form name="project-inquiry" method="POST" action={import.meta.env.BASE_URL} data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit} className="grid min-w-0 gap-6 [&_input]:min-w-0 [&_input]:w-full [&_textarea]:min-w-0" noValidate aria-busy={inquiry.formState.isSubmitting}>
-                  <div>
-                    <h2 className="font-display text-3xl font-medium">Request a Quote</h2>
-                    <p className="mt-3 text-sm leading-7 text-[hsl(var(--muted-foreground))]">Fill out the form below and Falcon Contracting Inc. will get back to you with a free, no-obligation estimate.</p>
-                  </div>
-                  <input type="hidden" name="form-name" value="project-inquiry" />
-                  <input type="hidden" name="bot-field" />
-                  <input type="hidden" name="name" value={`${inquiry.watch('firstName')} ${inquiry.watch('lastName')}`.trim()} />
-                  <div className="grid gap-6 sm:grid-cols-2">
-                    <Field name="firstName" label="First Name" placeholder="" autoComplete="given-name" required errors={errors} />
-                    <Field name="lastName" label="Last Name" placeholder="" autoComplete="family-name" errors={errors} />
-                  </div>
-                  <div className="grid gap-6 sm:grid-cols-2">
-                    <Field name="phone" label="Phone Number" placeholder="" autoComplete="tel" type="tel" required errors={errors} />
-                    <Field name="email" label="Email Address" placeholder="" autoComplete="email" type="email" required errors={errors} />
-                  </div>
-                  
-                  <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
-                    Project Description
-                    <textarea {...inquiry.register('message')} rows={5} className="w-full resize-y border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-4 py-3 text-sm outline-none focus:border-[hsl(var(--primary))]" data-testid="textarea-project-message" />
-                  </label>
-                  
-                  {errors.length > 0 && <p role="alert" className="text-sm text-[hsl(var(--destructive))]" data-testid="status-form-error">Please complete the highlighted fields with valid details, including a valid email address.</p>}
-                  {deliveryError && <p role="alert" className="text-sm leading-6 text-[hsl(var(--destructive))]" data-testid="status-form-delivery-error">{deliveryError}</p>}
-                  
-                  <button type="submit" disabled={inquiry.formState.isSubmitting} className="group mt-2 inline-flex w-full items-center justify-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-0.5 disabled:opacity-60" data-testid="button-submit-quote">
-                    {inquiry.formState.isSubmitting ? 'Sending…' : 'Request Free Quote'} <ArrowUpRight size={15} />
-                  </button>
-                  <p className="text-[10px] text-[hsl(var(--muted-foreground))]">Fields marked * are required. Falcon aims to respond within two business days.</p>
-                </form>
-                </Form>
-              )}
+              <ProjectInquiryForm onAccepted={() => trackFalconEvent('project_inquiry_submit', { location: 'contact' })} />
             </div>
           </div>
         </section>
       </main>
       <Footer />
     </div>
-  );
-}
-
-function Field({ name, label, placeholder, type = 'text', autoComplete, required = false, errors }: { name: string; label: string; placeholder: string; type?: string; autoComplete?: string; required?: boolean; errors: string[] }) {
-  const { register } = useFormContext();
-  return (
-    <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
-      <span>{label}{required && <span className="ml-1 text-[hsl(var(--primary))]">*</span>}</span>
-      <input {...register(name, { required, validate: (value: string) => !required || Boolean(value.trim()), ...(type === 'email' ? { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ } : {}), ...(type === 'tel' ? { validate: (value: string) => value.replace(/\D/g, '').length >= 10 } : {}) })} type={type} autoComplete={autoComplete} placeholder={placeholder} required={required} aria-invalid={errors.includes(name)} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.5)] focus:border-[hsl(var(--primary))] ${errors.includes(name) ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid={`input-${name}`} />
-    </label>
   );
 }
 

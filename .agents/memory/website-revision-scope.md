@@ -26,3 +26,9 @@ Keep individual services under the Services menu, not as separate top-level navi
 **Why:** The user corrected the interpretation of prioritizing basements and suites, asking for the normal menu rather than promoting those services into the main navigation.
 
 **How to apply:** Interpret service prioritization within the Services menu; do not use the automated meeting notes to override this explicit correction.
+
+Use the new simple quote form as the only form design everywhere on the site, including the homepage hero.
+
+**Why:** The user explicitly requested this as the sole website form, reused wherever forms appear, rather than a single contact-page-only location.
+
+**How to apply:** Reuse the same form instead of introducing separate quick-quote or long-form versions. “Only form” means one consistent form type, not only one placement.
