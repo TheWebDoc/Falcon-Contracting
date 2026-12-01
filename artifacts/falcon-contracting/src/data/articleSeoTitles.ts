@@ -1,5 +1,10 @@
 // Exact search titles are independent of visible article headings and brand normalization.
 export const articleSeoTitles: Record<string, string> = {
+  'basement-contractor-in-calgary': 'Basement Contractor in Calgary | Falcon Contracting',
+  'kitchen-renovation-cost-in-calgary': 'Kitchen Renovation Cost Calgary | Falcon Contracting',
+  'the-best-kitchen-renovator-in-calgary': 'Best Kitchen Renovator Calgary | Falcon Contracting',
+  'home-renovation-planning-checklist': 'Home Renovation Planning Checklist | Falcon Contracting',
+  'home-renovation-mistakes': 'Home Renovation Mistakes to Avoid | Falcon Contracting',
   'accessible-basement-renovations-calgary-planning-guide': 'Accessible Basement Renovations Calgary | Falcon Contracting',
   'home-additions-calgary-planning-guide': 'Home Additions Calgary: Planning Guide | Falcon Contracting',
   'garage-construction-cost-calgary': 'Calgary Garage Construction Costs | Falcon Contracting',
