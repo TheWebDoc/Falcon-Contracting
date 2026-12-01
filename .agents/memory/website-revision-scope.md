@@ -14,3 +14,9 @@ The user thinks the website is a little too dark and mentioned lightening it dur
 **Why:** Keep the client's stated requirements distinct from the user's design recommendation.
 
 **How to apply:** Discuss restrained lightening separately from the confirmed reorganization scope; do not implement a new visual direction without instruction.
+
+Reorganization comes first; changing the look is a later stage.
+
+**Why:** The user explicitly requested the previously discussed website changes and reporting work before starting appearance changes, and excluded advertising.
+
+**How to apply:** Keep advertising and visual lightening out of the structural revision stage.

@@ -308,3 +308,17 @@ mtime_ms = 1794448443225
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/f8631d16-4c68-40ec-ada9-da86b4a25878/3e8dc747-9b68-4f7c-bd0d-0d2d78aebb7a"
 storage_version_token = "1794448450333549"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "Rl1sx3jJW6A4HqVtr4RqS"
+uri = "file://documents/falcon-website-work-and-maintenance-review.html"
+type = "html"
+title = "Website work summary and maintenance review"
+description = "Verified November work, the current structural changes, a proposed maintenance checklist, and the client materials still needed. Draft for review—not emailed or represented as the signed agreement."
+logical_id = "f2f9d210-9970-41b0-b2a7-709085d8ad0d"
+content_hash = "sha256:cd6f178e882bb49116440c18a0a35ad9281722320c2da15cf5188832f085ee33"
+size = 9228
+mtime_ms = 1796083266868
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/f2f9d210-9970-41b0-b2a7-709085d8ad0d/aa7b5073-cdc2-42cb-8002-b2b4b7798b81"
+storage_version_token = "1796083297803886"
+content_type = "text/html"

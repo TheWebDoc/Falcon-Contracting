@@ -1,4 +1,6 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { useForm, useFormContext } from 'react-hook-form';
+import { Form } from '@/components/ui/form';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter, type BaseLocationHook } from 'wouter';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight, Clock3, Hammer, House, Mail, MapPin, Menu, Phone, Ruler, ShieldCheck, Star, X, ExternalLink } from 'lucide-react';
@@ -25,6 +27,7 @@ import { homeAdditionProjectPhotos } from '@/data/homeAdditionProjectPhotos';
 import { basementProjectPhotos } from '@/data/basementProjectPhotos';
 import { ServiceHeroPhoto, ServiceApproachPhoto, getServicePhotos } from '@/components/service-photos';
 import { ServiceProjectCarousel, type ProjectSlide } from '@/components/service-project-carousel';
+import { GalleryLightbox } from '@/components/gallery-lightbox';
 import { bathroomProjectPhotos } from '@/data/bathroomProjectPhotos';
 
 // Asset Imports
@@ -86,8 +89,8 @@ const primaryServices = [
   {
     slug: 'basement-development', title: 'Basements', short: 'Turn the lower level into the room your household is missing.', number: '02', icon: House,
     subservices: [
-      { slug: 'basement-finishing', title: 'Basement finishing', short: 'Complete unfinished square footage with a coordinated construction plan.', number: '02.1' },
       { slug: 'secondary-suites', title: 'Secondary suites', short: 'Practical, code-conscious spaces designed for family or tenants.', number: '02.2' },
+      { slug: 'basement-finishing', title: 'Basement finishing', short: 'Complete unfinished square footage with a coordinated construction plan.', number: '02.1' },
       { slug: 'basement-renovations', title: 'Basement renovations', short: 'Rework an existing basement for better function, comfort, and flow.', number: '02.3' },
     ],
   },
@@ -108,7 +111,14 @@ const primaryServices = [
       { slug: 'deck-building', title: 'Deck building', short: 'Outdoor living spaces built for gathering, access, and long-term use.', number: '04.4' },
     ],
   },
-];
+].sort((a, b) => {
+  const order = ['basement-development', 'home-renovations', 'garages', 'landscaping'];
+  return order.indexOf(a.slug) - order.indexOf(b.slug);
+}).map((service, index) => ({
+  ...service,
+  number: String(index + 1).padStart(2, '0'),
+  subservices: service.subservices.map((subservice, subIndex) => ({ ...subservice, number: `${String(index + 1).padStart(2, '0')}.${subIndex + 1}` })),
+}));
 
 const legacyServices = [
   { slug: 'kitchens-bathrooms', title: 'Kitchens & bathrooms', short: 'Hard-working rooms, resolved down to the last finish.', number: '05', icon: Ruler },
@@ -869,14 +879,12 @@ function Header() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [activeService, setActiveService] = useState(primaryServices[0].slug);
   const [mobileService, setMobileService] = useState<string | null>(null);
-  const [contactOpen, setContactOpen] = useState(false);
   const [location] = useLocation();
   
   useEffect(() => {
     setOpen(false);
     setServicesOpen(false);
     setMobileService(null);
-    setContactOpen(false);
   }, [location]);
   
   return (
@@ -885,9 +893,11 @@ function Header() {
         <Link href="/" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })} className="flex items-center gap-3 transition-opacity hover:opacity-90" data-testid="link-header-logo" aria-label="Go to Falcon Contracting homepage">
           <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="369" height="480" className="h-20 w-auto shrink-0 object-contain lg:h-24" data-testid="img-header-logo" />
         </Link>
-        <nav className="hidden items-center gap-1 bg-[hsl(var(--card))] px-1 py-1 shadow-sm xl:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 bg-[hsl(var(--card))] px-1 py-1 shadow-sm xl:flex [&>a]:px-3" aria-label="Primary navigation">
+          <Link href="/services/secondary-suites" className="px-3 py-2 text-sm font-semibold hover:bg-[hsl(var(--muted))]" data-testid="link-nav-secondary-suites">Secondary suites</Link>
+          <Link href="/services/basement-development" className="px-3 py-2 text-sm font-semibold hover:bg-[hsl(var(--muted))]" data-testid="link-nav-basements">Basements</Link>
           <div className="relative">
-            <button type="button" onClick={() => { setServicesOpen(!servicesOpen); setContactOpen(false); }} className={`inline-flex items-center gap-1.5 px-5 py-2 text-sm font-semibold transition-colors ${servicesOpen ? 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))]'}`} aria-expanded={servicesOpen} aria-haspopup="true" data-testid="button-nav-services">Services <ChevronDown size={14} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
+            <button type="button" onClick={() => setServicesOpen(!servicesOpen)} className={`inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold transition-colors ${servicesOpen ? 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))]'}`} aria-expanded={servicesOpen} aria-haspopup="true" data-testid="button-nav-services">All services <ChevronDown size={14} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} /></button>
             {servicesOpen && (
               <div className="absolute left-1/2 top-[calc(100%+1rem)] z-50 flex w-[650px] -translate-x-1/2 overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-2xl" role="menu" data-testid="menu-services-dropdown">
                 <div className="w-[255px] shrink-0 border-r border-[hsl(var(--border))]">
@@ -912,6 +922,10 @@ function Header() {
                         <ChevronRight size={16} />
                       </button>
                     ))}
+                    <div className="mt-2 grid gap-1 border-t border-[hsl(var(--border))] pt-3">
+                      {legacyServices.filter((service) => service.slug !== 'kitchens-bathrooms').map((service) => <Link key={service.slug} href={`/services/${service.slug}`} className="px-4 py-2 text-sm hover:text-[hsl(var(--primary))]" data-testid={`link-dropdown-${service.slug}`}>{service.title}</Link>)}
+                      <Link href="/service-areas" className="px-4 py-2 text-sm hover:text-[hsl(var(--primary))]" data-testid="link-dropdown-service-areas">Service areas</Link>
+                    </div>
                   </div>
                 </div>
                 <div className="min-h-[320px] flex-1 p-3">
@@ -939,21 +953,21 @@ function Header() {
             )}
           </div>
           <Link href="/gallery" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-gallery">Gallery</Link>
-          <Link href="/service-areas" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]">Service areas</Link>
            <Link href="/about" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-about">About</Link>
           <Link href="/blog" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-blog">Blog</Link>
           <Link href="/contact" className="px-5 py-2 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors hover:bg-[hsl(var(--muted))]" data-testid="link-nav-contact">Contact us</Link>
         </nav>
         <div className="flex items-center gap-4">
-          <a href={phoneHref} onClick={() => trackFalconEvent('phone_click', { location: 'header' })} className="hidden items-center gap-2 text-sm font-bold tracking-wider text-[hsl(var(--foreground))] transition-colors hover:text-[hsl(var(--primary))] xl:flex" data-testid="link-header-phone"><Phone size={16} className="text-[hsl(var(--primary))]" /> {phone}</a>
-          <button type="button" onClick={() => { setContactOpen(!contactOpen); setServicesOpen(false); }} className={`hidden items-center gap-2 px-6 py-3 text-[11px] font-extrabold uppercase tracking-[.15em] transition-transform hover:-translate-y-0.5 md:flex ${contactOpen ? 'bg-[hsl(var(--card))] text-[hsl(var(--foreground))]' : 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]'}`} aria-expanded={contactOpen} aria-haspopup="dialog" data-testid="button-header-quote">{contactOpen ? 'Close form' : 'Quick Quote'} <ArrowUpRight size={14} /></button>
-          <button type="button" onClick={() => setOpen(!open)} className="p-2 xl:hidden text-[hsl(var(--primary))]" aria-label={open ? 'Close menu' : 'Open menu'} data-testid="button-mobile-menu">{open ? <X size={24} /> : <Menu size={24} />}</button>
+          <a href={phoneHref} onClick={() => trackFalconEvent('phone_click', { location: 'header' })} className="hidden items-center gap-2 text-sm font-bold tracking-wider text-[hsl(var(--foreground))] transition-colors hover:text-[hsl(var(--primary))] 2xl:flex" data-testid="link-header-phone"><Phone size={16} className="text-[hsl(var(--primary))]" /> {phone}</a>
+          <Link href="/contact" onClick={() => trackFalconEvent('quote_cta_click', { location: 'header' })} className="hidden items-center gap-2 bg-[hsl(var(--primary))] px-6 py-3 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] md:flex" data-testid="button-header-quote">Request a quote <ArrowUpRight size={14} /></Link>
+          <button type="button" onClick={() => setOpen(!open)} className="p-2 xl:hidden text-[hsl(var(--primary))]" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} data-testid="button-mobile-menu">{open ? <X size={24} /> : <Menu size={24} />}</button>
         </div>
-        {contactOpen && <div className="absolute right-0 top-[calc(100%+.75rem)] z-50 hidden w-[min(410px,calc(100vw-2rem))] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 shadow-2xl md:block" role="dialog" aria-label="Quick quote form" data-testid="header-contact-panel"><QuickQuoteForm idPrefix="header" /></div>}
       </div>
       {open && (
-        <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--background))] px-5 py-6 xl:hidden">
+        <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-[hsl(var(--border))] bg-[hsl(var(--background))] px-5 py-6 xl:hidden">
           <nav className="container-wide grid gap-2" aria-label="Mobile navigation">
+            <Link href="/services/secondary-suites" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl" data-testid="link-mobile-secondary-suites">Secondary suites</Link>
+            <Link href="/services/basement-development" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl" data-testid="link-mobile-basements">Basements</Link>
             <button type="button" onClick={() => setServicesOpen(!servicesOpen)} className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-4 pt-2 text-left font-display text-2xl font-medium" aria-expanded={servicesOpen} data-testid="button-mobile-services">Services <ChevronDown size={22} className={`transition-transform text-[hsl(var(--primary))] ${servicesOpen ? 'rotate-180' : ''}`} /></button>
             {servicesOpen && (
               <div className="grid border-b border-[hsl(var(--border))] pb-3 pt-2" data-testid="menu-mobile-services">
@@ -973,6 +987,7 @@ function Header() {
                     )}
                   </div>
                 ))}
+                {legacyServices.filter((service) => service.slug !== 'kitchens-bathrooms').map((service) => <Link key={service.slug} href={`/services/${service.slug}`} className="py-3 font-semibold" data-testid={`link-mobile-service-${service.slug}`}>{service.title}</Link>)}
               </div>
             )}
             <Link href="/service-areas" className="border-b border-[hsl(var(--border))] py-3 font-display text-2xl">Service areas</Link>
@@ -980,8 +995,7 @@ function Header() {
              <Link href="/about" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-about">About</Link>
             <Link href="/blog" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-blog">Blog</Link>
             <Link href="/contact" className="border-b border-[hsl(var(--border))] py-4 font-display text-2xl font-medium" data-testid="link-mobile-contact">Contact us</Link>
-            <button type="button" onClick={() => setContactOpen(!contactOpen)} className="mt-6 flex items-center justify-center bg-[hsl(var(--primary))] py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))]" aria-expanded={contactOpen} data-testid="button-mobile-quote">Request a Quote <ArrowUpRight size={15} className="ml-2" /></button>
-            {contactOpen && <div className="mt-4 border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5" data-testid="mobile-contact-panel"><QuickQuoteForm idPrefix="mobile" /></div>}
+            <Link href="/contact" className="mt-6 flex items-center justify-center bg-[hsl(var(--primary))] py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))]" data-testid="button-mobile-quote">Request a quote <ArrowUpRight size={15} className="ml-2" /></Link>
           </nav>
         </div>
       )}
@@ -989,38 +1003,13 @@ function Header() {
   );
 }
 
-function QuickQuoteForm({ idPrefix }: { idPrefix: string }) {
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState(false);
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    const form = new FormData(event.currentTarget);
-    const missing = ['name', 'phone', 'email', 'projectType'].some((field) => !String(form.get(field) ?? '').trim());
-    if (missing) {
-      event.preventDefault();
-      setError(true);
-      setSubmitted(false);
-      return;
-    }
-    setError(false);
-    trackFalconEvent('quick_quote_submit', { location: idPrefix, projectType: String(form.get('projectType') ?? '') });
-  };
-
-  if (submitted) {
-    return <div className="py-3" data-testid={`status-${idPrefix}-quick-quote-success`}><Check size={28} className="text-[hsl(var(--primary))]" /><h3 className="mt-5 font-display text-2xl">Thanks — we have the basics.</h3><p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Falcon can take the conversation from here. For anything urgent, call <a href={phoneHref} className="font-semibold text-[hsl(var(--primary))] underline">{phone}</a>.</p><button type="button" onClick={() => setSubmitted(false)} className="mt-6 text-[10px] font-bold uppercase tracking-[.14em] text-[hsl(var(--primary))] underline underline-offset-4" data-testid={`button-${idPrefix}-send-another-quote`}>Send another note</button></div>;
-  }
-
-  return <form name="quick-quote" method="POST" action="/" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit} className="grid gap-3" noValidate>
-    <input type="hidden" name="form-name" value="quick-quote" />
-    <input type="hidden" name="bot-field" />
-    <div className="mb-2"><p className="eyebrow">Start a project conversation</p><p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">Tell us the basics and we’ll help you find the next useful step.</p></div>
-    <input name="name" placeholder="Your name" required aria-label="Your name" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))]" data-testid={`input-${idPrefix}-quick-quote-name`} />
-    <input name="phone" type="tel" placeholder="Phone number" required aria-label="Phone number" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))]" data-testid={`input-${idPrefix}-quick-quote-phone`} />
-    <input name="email" type="email" placeholder="Email address" required aria-label="Email address" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.7)] focus:border-[hsl(var(--primary))]" data-testid={`input-${idPrefix}-quick-quote-email`} />
-    <select name="projectType" defaultValue="" required aria-label="Project type" className="h-11 border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-3 text-sm outline-none focus:border-[hsl(var(--primary))]" data-testid={`select-${idPrefix}-quick-quote-project`}><option value="" disabled>What are you planning?</option>{primaryServices.map((service) => <option key={service.slug} value={service.title}>{service.title}</option>)}</select>
-    {error && <p className="text-xs text-[hsl(var(--destructive))]" data-testid={`status-${idPrefix}-quick-quote-error`}>Please add your name, phone number, email and project type.</p>}
-    <button type="submit" className="mt-1 inline-flex items-center justify-center gap-2 bg-[hsl(var(--primary))] px-4 py-3 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]" data-testid={`button-${idPrefix}-submit-quick-quote`}>Send project note <ArrowUpRight size={14} /></button>
-    <Link href="/contact" className="text-center text-[10px] font-semibold uppercase tracking-[.1em] text-[hsl(var(--muted-foreground))] underline underline-offset-4" data-testid={`link-${idPrefix}-full-project-form`}>Open the full project form</Link>
-  </form>;
+function ProjectInquiryLink({ location }: { location: string }) {
+  return <div className="grid gap-5">
+    <p className="eyebrow">One place to start</p>
+    <h2 className="font-display text-3xl">Tell us about your project.</h2>
+    <p className="text-sm leading-7 text-[hsl(var(--muted-foreground))]">Use our project inquiry form to share your plans, property location and optional photos. No need to fill out several different forms.</p>
+    <Link href="/contact" onClick={() => trackFalconEvent('quote_cta_click', { location })} className="inline-flex items-center justify-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]" data-testid={`link-${location}-project-inquiry`}>Request a quote <ArrowUpRight size={15} /></Link>
+  </div>;
 }
 
 function Footer() {
@@ -1062,34 +1051,6 @@ function Footer() {
         </div>
       </div>
     </footer>
-  );
-}
-
-function PhotoLightbox({ photo, onClose }: { photo: typeof galleryItems[number]; onClose: () => void }) {
-  useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', closeOnEscape);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', closeOnEscape);
-    };
-  }, [onClose]);
-  
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 md:p-10" role="dialog" aria-modal="true" aria-label={`Enlarged photo: ${photo.title}`} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <button type="button" onClick={onClose} className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:right-8 md:top-8" aria-label="Close photo" data-testid="button-lightbox-close"><X size={24} /></button>
-      <div className="relative flex max-h-full max-w-full flex-col">
-          <img src={photo.image} alt={photo.alt} width={photo.width} height={photo.height} decoding="async" className="max-h-[85vh] w-auto max-w-full object-contain" />
-        <div className="mt-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <p className="font-display text-xl text-white md:text-2xl">{photo.title}</p>
-          <p className="font-mono-brand text-[10px] uppercase tracking-[.15em] text-white/60">{photo.label}</p>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -1151,28 +1112,16 @@ function Home() {
               </div>
             </div>
             <div className="relative border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6 shadow-2xl md:p-8 reveal reveal-d2">
-              <QuickQuoteForm idPrefix="hero" />
+              <p className="eyebrow mb-5">Explore our main services</p>
+              <h2 className="font-display text-3xl">Start with your space.</h2>
+              <div className="mt-6 grid gap-3">
+                {[['Secondary suites', 'secondary-suites'], ['Basement development', 'basement-development'], ['Home renovations', 'home-renovations']].map(([title, slug]) => <Link key={slug} href={`/services/${slug}`} className="flex items-center justify-between border-b border-[hsl(var(--border))] py-4 font-semibold hover:text-[hsl(var(--primary))]" data-testid={`link-hero-${slug}`}>{title}<ArrowUpRight size={17} /></Link>)}
+              </div>
               <div className="mt-6 flex justify-end"><div className="flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--primary))] text-center text-[9px] font-extrabold uppercase leading-3 tracking-[.1em] text-[hsl(var(--primary-foreground))]">Calgary<br />built</div></div>
             </div>
           </div>
         </section>
         <ReviewsSection />
-
-        <section className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.45)] py-20 md:py-24">
-          <div className="container-wide grid gap-12 lg:grid-cols-[1fr_1fr]">
-            <div>
-              <p className="eyebrow mb-5">Calgary renovation services</p>
-              <h2 className="font-display text-4xl font-medium md:text-5xl">Plan the rooms—and structural changes—that make home work better.</h2>
-              <p className="mt-6 max-w-xl text-base leading-7 text-[hsl(var(--muted-foreground))]">From a focused kitchen or bathroom to a basement, addition, suite or open-concept change, Falcon helps Calgary-area homeowners connect the existing home, intended use and construction scope.</p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {[
-                ['Home renovations', 'home-renovations'], ['Kitchen renovations', 'kitchen-renovations'], ['Bathroom renovations', 'bathroom-renovations'], ['Basement development', 'basement-development'],
-                ['Home additions', 'home-additions'], ['Secondary suites', 'secondary-suites'], ['Load-bearing wall removal', 'load-bearing-wall-removal'],
-              ].map(([label, slug]) => <Link key={slug} href={`/services/${slug}`} className="group flex items-center justify-between border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-5 py-4 text-sm font-semibold transition-colors hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]">{label}<ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></Link>)}
-            </div>
-          </div>
-        </section>
 
         <section id="service-area" className="border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/.45)] py-16 md:py-20">
           <div className="container-wide grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
@@ -1222,7 +1171,7 @@ function Home() {
         </section>
 
         {/* SERVICES */}
-        <section className="pt-8 pb-24 md:pt-10 md:pb-32">
+        <section id="services" className="scroll-mt-28 pt-8 pb-24 md:pt-10 md:pb-32">
           <div className="container-wide">
             <div className="mb-16 md:flex md:items-end md:justify-between">
               <div>
@@ -1326,6 +1275,18 @@ function ServicePage({ slug }: { slug: string }) {
   const service = services.find((s) => s.slug === slug);
   if (!service) return <NotFound />;
   const content = serviceContent[slug];
+  const articleTopics: Record<string, string[]> = {
+    'basement-development': ['Basement renovations', 'Basement finishing'],
+    'basement-renovations': ['Basement renovations', 'Basement finishing'],
+    'basement-finishing': ['Basement finishing', 'Basement renovations'],
+    'secondary-suites': ['Basement renovations', 'Basement finishing'],
+    'home-renovations': ['Home renovations', 'Kitchen renovations', 'Bathroom renovations'],
+    'home-additions': ['Home renovations'],
+    'kitchen-renovations': ['Kitchen renovations'],
+    'bathroom-renovations': ['Bathroom renovations'],
+    'kitchens-bathrooms': ['Kitchen renovations', 'Bathroom renovations'],
+  };
+  const relatedArticles = posts.filter((post) => (articleTopics[slug] ?? [service.title]).includes(post.category)).slice(0, 3);
   const isHomeRenovations = slug === 'home-renovations';
   const hasServicePhotos = slug !== 'garage-flooring';
   const displayTitle = ({
@@ -1421,11 +1382,26 @@ function ServicePage({ slug }: { slug: string }) {
           </section>
         )}
         {hasServicePhotos && <ServiceProjectCarousel key={slug} photos={getServiceProjectSlides(slug)} serviceName={service.title} />}
+        {relatedArticles.length > 0 && <section className="border-t border-[hsl(var(--border))] py-16 md:py-20">
+          <div className="container-wide">
+            <p className="eyebrow mb-4">Planning resources</p>
+            <h2 className="font-display text-3xl font-medium md:text-4xl">Read before you renovate.</h2>
+            <p className="mt-4 text-sm leading-7 text-[hsl(var(--muted-foreground))]">Explore practical articles related to {service.title.toLowerCase()}.</p>
+            <div className="mt-8 grid gap-5 md:grid-cols-3">
+              {relatedArticles.map((post) => <article key={post.slug} className="flex flex-col border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6">
+                <p className="eyebrow">{post.category}</p>
+                <h3 className="mt-4 font-display text-2xl">{post.title}</h3>
+                <p className="mt-4 flex-1 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{post.excerpt}</p>
+                <Link href={`/blog/${post.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[hsl(var(--primary))]" data-testid={`link-service-article-${post.slug}`}>Read the article <ArrowUpRight size={15} /></Link>
+              </article>)}
+            </div>
+          </div>
+        </section>}
         {content?.faqs && <section className="border-t border-[hsl(var(--border))] py-16 md:py-20"><div className="container-wide max-w-4xl"><p className="eyebrow mb-5">Questions Calgary homeowners ask</p><h2 className="font-display text-3xl font-medium md:text-4xl">Frequently asked questions.</h2><div className="mt-8 grid gap-4">{content.faqs.map((faq) => <article key={faq.question} className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><h3 className="font-display text-xl">{faq.question}</h3><p className="mt-3 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{faq.answer}</p></article>)}</div></div></section>}
         <section className="border-t border-[hsl(var(--border))] py-16 md:py-20">
           <div className="container-wide grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-center">
             <div><p className="eyebrow mb-5">Request a quote</p><h2 className="font-display text-4xl font-medium">Tell us about your Calgary project.</h2><p className="mt-5 max-w-xl leading-7 text-[hsl(var(--muted-foreground))]">Share your budget direction, design goals and project basics. Falcon can help identify a practical next step.</p></div>
-            <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><QuickQuoteForm idPrefix={`${slug}-service`} /></div>
+            <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-6"><ProjectInquiryLink location={`${slug}-service`} /></div>
           </div>
         </section>
         {parentService && (
@@ -1455,7 +1431,7 @@ function ServicePage({ slug }: { slug: string }) {
             </div>
           </section>
         )}
-        <CtaBand />
+        <section className="border-t border-[hsl(var(--border))] py-10"><div className="container-wide"><Link href="/gallery" className="inline-flex items-center gap-2 font-semibold text-[hsl(var(--primary))]" data-testid="link-service-full-gallery">Explore the full project gallery <ArrowRight size={16} /></Link></div></section>
       </main>
       <Footer />
     </div>
@@ -1723,7 +1699,7 @@ function ServiceAreas() {
 function Gallery() {
   const [selectedPhoto, setSelectedPhoto] = useState<typeof galleryItems[number] | null>(null);
   const closeLightbox = () => setSelectedPhoto(null);
-  const categories = ['All', 'Kitchens', 'Bathrooms', 'Basements', 'Secondary suites', 'Roofing', 'Framing & renovations', 'Landscaping', 'Garages & exteriors'];
+  const categories = ['All', 'Secondary suites', 'Basements', 'Kitchens', 'Bathrooms', 'Roofing', 'Framing & renovations', 'Landscaping', 'Garages & exteriors'].filter((category) => category === 'All' || galleryItems.some((item) => item.category === category));
   const [activeCategory, setActiveCategory] = useState('All');
   const visibleItems = activeCategory === 'All' ? galleryItems : galleryItems.filter((item) => item.category === activeCategory);
 
@@ -1738,16 +1714,16 @@ function Gallery() {
               <p className="eyebrow mb-4 text-[hsl(var(--primary))]">The Falcon gallery</p>
               <h1 className="max-w-4xl font-display text-5xl font-medium tracking-tight md:text-7xl">Calgary renovation project gallery.</h1>
             </div>
-            <p className="max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Explore labelled kitchens, bathrooms, basements, suites, roofing, framing and exterior work. Captions identify the supplied scope, design challenge, materials and Calgary-area context without overstating what each photograph proves.</p>
+            <p className="max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Browse our renovation and construction photography by service. Open any photo, then use the arrows or swipe to explore the selected category, from construction details to finished spaces.</p>
           </div>
         </section>
         <section className="py-20 md:py-28">
           <div className="container-wide">
             <div className="mb-10 flex flex-wrap gap-2" aria-label="Project categories">
-              {categories.map((category) => <button key={category} type="button" onClick={() => setActiveCategory(category)} className={`border px-4 py-2 text-[10px] font-bold uppercase tracking-[.12em] transition-colors ${activeCategory === category ? 'border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]'}`}>{category}</button>)}
+              {categories.map((category) => <button key={category} type="button" onClick={() => { setSelectedPhoto(null); setActiveCategory(category); }} aria-pressed={activeCategory === category} data-testid={`button-gallery-category-${category.toLowerCase().replace(/[^a-z]+/g, '-')}`} className={`border px-4 py-2 text-[10px] font-bold uppercase tracking-[.12em] transition-colors ${activeCategory === category ? 'border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]'}`}>{category}</button>)}
             </div>
             <div className="mb-10 border-l border-[hsl(var(--primary)/.55)] pl-5 text-sm leading-7 text-[hsl(var(--muted-foreground))]">
-              <p><strong className="text-[hsl(var(--foreground))]">{activeCategory === 'All' ? 'All available project photography' : activeCategory}</strong> · Categories without a matching supplied photograph are kept available for future verified project additions rather than being filled with unrelated images.</p>
+              <p data-testid="text-gallery-category-count"><strong className="text-[hsl(var(--foreground))]">{activeCategory === 'All' ? 'All project photography' : activeCategory}</strong> · {visibleItems.length} photos. Open a photo to browse the collection with previous and next controls.</p>
             </div>
             {visibleItems.length > 0 ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {visibleItems.map((item, index) => (
@@ -1776,28 +1752,46 @@ function Gallery() {
         <CtaBand />
       </main>
       <Footer />
-      {selectedPhoto && <PhotoLightbox photo={selectedPhoto} onClose={closeLightbox} />}
+      {selectedPhoto && <GalleryLightbox photos={visibleItems} initialIndex={visibleItems.indexOf(selectedPhoto)} onClose={closeLightbox} />}
     </div>
   );
 }
 
 function Contact() {
   const [submitted, setSubmitted] = useState(false);
-  const [errors, setErrors] = useState<string[]>([]);
-  
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    const form = new FormData(event.currentTarget);
-    const required = ['name', 'email', 'phone', 'projectType', 'propertyLocation', 'budgetRange', 'targetTimeline', 'message'];
-    const missing = required.filter((field) => !String(form.get(field) ?? '').trim());
-    if (missing.length > 0) {
-      event.preventDefault();
-      setErrors(missing);
-      setSubmitted(false);
+  const [deliveryError, setDeliveryError] = useState('');
+  const inquiry = useForm({
+    defaultValues: { name: '', email: '', phone: '', projectType: '', propertyLocation: '', budgetRange: '', targetTimeline: '', message: '' },
+  });
+  const errors = Object.keys(inquiry.formState.errors);
+
+  const submit = inquiry.handleSubmit(async (values, event) => {
+    setDeliveryError('');
+    const formElement = event?.target as HTMLFormElement;
+    const form = new FormData(formElement);
+    const files = form.getAll('photoUpload').filter((file): file is File => file instanceof File && file.size > 0);
+    if (files.reduce((total, file) => total + file.size, 0) > 5 * 1024 * 1024) {
+      setDeliveryError('Please keep the combined attachment size under 5 MB. Your details have not been sent.');
       return;
     }
-    setErrors([]);
-    trackFalconEvent('project_inquiry_submit', { projectType: String(form.get('projectType') ?? ''), propertyLocation: String(form.get('propertyLocation') ?? '') });
-  };
+    if (files.some((file) => !['image/jpeg', 'image/png', 'image/webp', 'application/pdf'].includes(file.type))) {
+      setDeliveryError('Please attach JPG, PNG, WebP or PDF files only. Your details have not been sent.');
+      return;
+    }
+    // Netlify handles this existing form in production; Vite does not collect leads.
+    if (import.meta.env.DEV) {
+      setDeliveryError('This preview cannot deliver inquiries. Your details have not been sent. Please use the live website, call or email Falcon.');
+      return;
+    }
+    try {
+      const response = await fetch(import.meta.env.BASE_URL, { method: 'POST', body: form, signal: AbortSignal.timeout(30000) });
+      if (!response.ok) throw new Error('Inquiry was not accepted');
+      trackFalconEvent('project_inquiry_submit', { projectType: values.projectType, propertyLocation: values.propertyLocation });
+      setSubmitted(true);
+    } catch {
+      setDeliveryError('We could not confirm that your inquiry was received. Your details are still here. Please try again, or call or email Falcon before resending if you are unsure.');
+    }
+  });
 
   return (
     <div className="bg-noise min-h-screen">
@@ -1805,8 +1799,8 @@ function Contact() {
       <Header />
       <main>
         <section className="py-20 md:py-32">
-          <div className="container-wide grid gap-16 lg:grid-cols-[.8fr_1fr]">
-            <div>
+          <div className="container-wide grid grid-cols-[minmax(0,1fr)] gap-16 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1fr)]">
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="eyebrow mb-4">Contact Falcon</p>
               <h1 className="mb-6 font-display text-5xl font-medium tracking-tight md:text-6xl">Start a project conversation.</h1>
               <p className="mb-12 max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Tell us the shape of your project and we’ll outline the logical next step. Good construction starts with a clear plan.</p>
@@ -1824,21 +1818,24 @@ function Contact() {
                   <p className="max-w-full text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">Calgary and surrounding communities. Preferred contact: phone or email. Falcon aims to respond to project inquiries within two business days.</p>
                 </div>
               </div>
-              <Link href="/contact" className="mt-10 inline-flex items-center gap-2 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]">Book a renovation consultation <ArrowUpRight size={15} /></Link>
+              <p className="mt-10 max-w-md text-sm leading-7 text-[hsl(var(--muted-foreground))]">One inquiry form for every service. Share the project details once, and Falcon can follow up with the right next step.</p>
             </div>
             
-            <div className="bg-[hsl(var(--card))] p-8 md:p-12 border border-[hsl(var(--border))]">
+            <div id="project-inquiry" className="min-w-0 scroll-mt-32 bg-[hsl(var(--card))] p-6 sm:p-8 md:p-12 border border-[hsl(var(--border))]">
               {submitted ? (
                 <div className="flex h-full flex-col justify-center text-center py-10" data-testid="status-form-success">
                   <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--primary)/.1)] text-[hsl(var(--primary))]">
                     <Check size={32} />
                   </div>
-                  <h2 className="mb-4 font-display text-3xl font-medium">Message received.</h2>
-                  <p className="mx-auto max-w-sm text-base leading-relaxed text-[hsl(var(--muted-foreground))]">Thanks for reaching out. We will review the details and respond shortly to discuss the next step.</p>
-                  <button type="button" onClick={() => setSubmitted(false)} className="mt-8 text-xs font-bold uppercase tracking-widest text-[hsl(var(--primary))] underline underline-offset-4">Send another note</button>
+                  <h2 className="mb-4 font-display text-3xl font-medium" tabIndex={-1} ref={(element) => element?.focus()}>Inquiry submitted.</h2>
+                  <p role="status" className="mx-auto max-w-sm text-base leading-relaxed text-[hsl(var(--muted-foreground))]">Thanks for reaching out. Your inquiry was accepted by our website. Falcon will review the details and follow up.</p>
+                  <button type="button" onClick={() => { inquiry.reset(); setDeliveryError(''); setSubmitted(false); }} className="mt-8 text-xs font-bold uppercase tracking-widest text-[hsl(var(--primary))] underline underline-offset-4" data-testid="button-send-another-inquiry">Send another note</button>
                 </div>
               ) : (
-                <form name="project-inquiry" method="POST" action="/" encType="multipart/form-data" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit} className="grid gap-6" noValidate>
+                <Form {...inquiry}>
+                <form name="project-inquiry" method="POST" action={import.meta.env.BASE_URL} encType="multipart/form-data" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit} className="grid min-w-0 gap-6 [&_input]:min-w-0 [&_input]:w-full [&_select]:min-w-0 [&_select]:w-full [&_textarea]:min-w-0" noValidate aria-busy={inquiry.formState.isSubmitting}>
+                  <h2 className="font-display text-2xl">Request a project quote</h2>
+                  <p className="text-sm text-[hsl(var(--muted-foreground))]">Fields marked * are required.</p>
                   <input type="hidden" name="form-name" value="project-inquiry" />
                   <input type="hidden" name="bot-field" />
                   <div className="grid gap-6 sm:grid-cols-2">
@@ -1850,15 +1847,18 @@ function Contact() {
                   
                   <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
                     Project type <span className="text-[hsl(var(--primary))]">*</span>
-                    <select name="projectType" defaultValue="" required className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('projectType') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-project-type">
+                    <select {...inquiry.register('projectType', { required: true })} required aria-invalid={errors.includes('projectType')} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('projectType') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-project-type">
                       <option value="" disabled>Select a service</option>
-                      {primaryServices.map((service) => <option key={service.slug} value={service.title}>{service.title}</option>)}
+                      <option value="Secondary suites">Secondary suites</option>
+                      {primaryServices.map((service) => <optgroup key={service.slug} label={service.title}><option value={service.title}>{service.title} — overview</option>{service.subservices.filter((item) => item.slug !== 'secondary-suites').map((item) => <option key={item.slug} value={item.title}>{item.title}</option>)}</optgroup>)}
+                      {legacyServices.map((service) => <option key={service.slug} value={service.title}>{service.title}</option>)}
+                      <option value="Other / not sure">Other / not sure</option>
                     </select>
                   </label>
                   <div className="grid gap-6 sm:grid-cols-2">
                     <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
                       Budget range <span className="text-[hsl(var(--primary))]">*</span>
-                      <select name="budgetRange" defaultValue="" required className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('budgetRange') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-budget-range">
+                      <select {...inquiry.register('budgetRange', { required: true })} required aria-invalid={errors.includes('budgetRange')} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('budgetRange') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-budget-range">
                         <option value="" disabled>Select a range</option>
                         <option value="under-25000">Under $25,000</option>
                         <option value="25000-50000">$25,000–$50,000</option>
@@ -1870,7 +1870,7 @@ function Contact() {
                     </label>
                     <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
                       Target timeline <span className="text-[hsl(var(--primary))]">*</span>
-                      <select name="targetTimeline" defaultValue="" required className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('targetTimeline') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-target-timeline">
+                      <select {...inquiry.register('targetTimeline', { required: true })} required aria-invalid={errors.includes('targetTimeline')} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('targetTimeline') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="select-target-timeline">
                         <option value="" disabled>Select a timeline</option>
                         <option value="as-soon-as-possible">As soon as possible</option>
                         <option value="within-3-months">Within 3 months</option>
@@ -1883,21 +1883,23 @@ function Contact() {
                   
                   <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
                     Tell us about the project <span className="text-[hsl(var(--primary))]">*</span>
-                    <textarea name="message" rows={5} required placeholder="What are you hoping to change?" className={`resize-y border bg-[hsl(var(--background))] px-4 py-3 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('message') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="textarea-project-message" />
+                    <textarea {...inquiry.register('message', { required: true, validate: (value) => Boolean(value.trim()) })} rows={5} required aria-invalid={errors.includes('message')} placeholder="What are you hoping to change?" className={`resize-y border bg-[hsl(var(--background))] px-4 py-3 text-sm outline-none focus:border-[hsl(var(--primary))] ${errors.includes('message') ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid="textarea-project-message" />
                   </label>
                   <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
                     Project photos <span className="font-normal normal-case tracking-normal text-[hsl(var(--muted-foreground))]">(optional)</span>
                     <input name="photoUpload" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf" className="border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-4 py-3 text-sm file:mr-4 file:border-0 file:bg-[hsl(var(--primary))] file:px-3 file:py-2 file:text-[10px] file:font-bold file:uppercase file:text-[hsl(var(--primary-foreground))]" data-testid="input-project-photos" />
-                    <span className="text-[10px] font-normal normal-case tracking-normal text-[hsl(var(--muted-foreground))]">Upload reference photos, sketches or documents that help explain the project.</span>
+                    <span className="text-[10px] font-normal normal-case tracking-normal text-[hsl(var(--muted-foreground))]">JPG, PNG, WebP or PDF. Maximum combined size: 5 MB.</span>
                   </label>
                   
-                  {errors.length > 0 && <p className="text-sm text-[hsl(var(--destructive))]" data-testid="status-form-error">Please fill in all required fields before sending.</p>}
+                  {errors.length > 0 && <p role="alert" className="text-sm text-[hsl(var(--destructive))]" data-testid="status-form-error">Please complete the highlighted fields with valid details, including a valid email address.</p>}
+                  {deliveryError && <p role="alert" className="text-sm leading-6 text-[hsl(var(--destructive))]" data-testid="status-form-delivery-error">{deliveryError}</p>}
                   
-                  <button type="submit" className="group mt-2 inline-flex w-full items-center justify-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-0.5 sm:w-auto sm:justify-start" data-testid="button-submit-quote">
-                    Send project note <ArrowUpRight size={15} />
+                  <button type="submit" disabled={inquiry.formState.isSubmitting} className="group mt-2 inline-flex w-full items-center justify-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.15em] text-[hsl(var(--primary-foreground))] transition-transform hover:-translate-y-0.5 disabled:opacity-60 sm:w-auto sm:justify-start" data-testid="button-submit-quote">
+                    {inquiry.formState.isSubmitting ? 'Sending…' : 'Send project note'} <ArrowUpRight size={15} />
                   </button>
                   <p className="text-[10px] text-[hsl(var(--muted-foreground))]">Your message and optional photos will be sent securely to Falcon Contracting Inc. We aim to respond within two business days.</p>
                 </form>
+                </Form>
               )}
             </div>
           </div>
@@ -1909,10 +1911,11 @@ function Contact() {
 }
 
 function Field({ name, label, placeholder, type = 'text', required = false, errors }: { name: string; label: string; placeholder: string; type?: string; required?: boolean; errors: string[] }) {
+  const { register } = useFormContext();
   return (
     <label className="grid gap-2 text-[10px] font-bold uppercase tracking-widest text-[hsl(var(--foreground))]">
       {label}{required && <span className="text-[hsl(var(--primary))]">*</span>}
-      <input name={name} type={type} placeholder={placeholder} required={required} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.5)] focus:border-[hsl(var(--primary))] ${errors.includes(name) ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid={`input-${name}`} />
+      <input {...register(name, { required, validate: (value: string) => !required || Boolean(value.trim()), ...(type === 'email' ? { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ } : {}), ...(type === 'tel' ? { validate: (value: string) => value.replace(/\D/g, '').length >= 10 } : {}) })} type={type} placeholder={placeholder} required={required} aria-invalid={errors.includes(name)} className={`h-12 border bg-[hsl(var(--background))] px-4 text-sm outline-none placeholder:text-[hsl(var(--muted-foreground)/.5)] focus:border-[hsl(var(--primary))] ${errors.includes(name) ? 'border-[hsl(var(--destructive))]' : 'border-[hsl(var(--input))]'}`} data-testid={`input-${name}`} />
     </label>
   );
 }
