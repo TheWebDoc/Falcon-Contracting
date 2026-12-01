@@ -1,5 +1,6 @@
 // Exact search titles are independent of visible article headings and brand normalization.
 export const articleSeoTitles: Record<string, string> = {
+  'average-basement-development-cost-calgary': 'Average Basement Development Cost Calgary (2026) | Falcon Contracting',
   'basement-contractor-in-calgary': 'Basement Contractor in Calgary | Falcon Contracting',
   'kitchen-renovation-cost-in-calgary': 'Kitchen Renovation Cost Calgary | Falcon Contracting',
   'the-best-kitchen-renovator-in-calgary': 'Best Kitchen Renovator Calgary | Falcon Contracting',
