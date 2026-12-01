@@ -480,17 +480,6 @@ for (const photo of [...renovationProjectPhotos, ...bathroomProjectPhotos, ...ga
   }
 }
 
-const galleryServicePaths: Record<string, string> = {
-  Kitchens: '/services/kitchen-renovations',
-  Bathrooms: '/services/bathroom-renovations',
-  Basements: '/services/basement-development',
-  'Secondary suites': '/services/secondary-suites',
-  Roofing: '/services/roofing',
-  'Framing & renovations': '/services/home-renovations',
-  Landscaping: '/services/landscaping',
-  'Garages & exteriors': '/services/garages',
-};
-
 const galleryItems = [
   { image: falconKitchen, width: 1360, height: 612, category: 'Kitchens', label: 'Kitchens · Calgary area', title: 'A kitchen made for the everyday.', caption: 'Scope: kitchen renovation. Design challenge: coordinate an inviting work zone with storage and durable finishes. Materials shown: white cabinetry, light counters and stainless appliances. Location: Calgary area.', alt: 'Completed Calgary-area kitchen renovation with white cabinets, counters and stainless steel appliances.' },
   { image: falconLivingRoom, width: 768, height: 1020, category: 'Framing & renovations', label: 'Framing & renovations · Calgary area', title: 'Room to gather, room to live.', caption: 'Scope: main living-space renovation. Design challenge: connect living and dining areas while keeping the room comfortable for daily use. Finishes shown: fireplace surround, warm flooring and neutral surfaces. Location: Calgary area.', alt: 'Open-concept living and dining room renovation with a fireplace, seating and warm wood floors.' },
@@ -1730,20 +1719,10 @@ function Gallery() {
                  <div key={`${item.label}-${index}`} className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}>
                   <button type="button" onClick={() => setSelectedPhoto(item)} className={`group relative block w-full overflow-hidden bg-[hsl(var(--card))] text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[hsl(var(--primary))] ${index === 0 ? 'min-h-[400px]' : 'min-h-[300px]'}`} aria-label={`View ${item.title} larger`} data-testid={`button-gallery-photo-${index}`}>
                     <img src={item.image} alt={item.alt} width={item.width} height={item.height} loading={index === 0 ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-                    <p className="absolute bottom-5 left-6 font-mono-brand text-[10px] font-bold uppercase tracking-[.15em] text-white/80">{item.label}</p>
                     <div className="absolute right-6 top-6 rounded-full bg-black/40 p-2 text-white/80 backdrop-blur-md transition-transform group-hover:scale-110">
                       <ArrowUpRight size={18} />
                     </div>
                   </button>
-                  <div className="border-x border-b border-[hsl(var(--border))] bg-[hsl(var(--background))] px-6 py-5">
-                    <p className="font-display text-xl">{item.title}</p>
-                    <p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">{item.caption}</p>
-                    <div className="mt-4 flex flex-wrap gap-3 text-[10px] font-bold uppercase tracking-[.12em]">
-                       <Link href={galleryServicePaths[item.category] ?? '/services/home-renovations'} className="text-[hsl(var(--primary))] hover:underline">Related service <ArrowUpRight size={13} className="ml-1 inline" /></Link>
-                      <Link href="/contact" className="text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))]">Discuss a project <ArrowUpRight size={13} className="ml-1 inline" /></Link>
-                    </div>
-                  </div>
                 </div>
               ))}
             </div> : <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-8"><h2 className="font-display text-2xl">Verified {activeCategory.toLowerCase()} photography is coming next.</h2><p className="mt-3 max-w-xl text-sm leading-7 text-[hsl(var(--muted-foreground))]">No matching source photograph was supplied for this category yet. Contact Falcon to discuss the service or add approved project images to the gallery.</p><Link href="/contact" className="mt-6 inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-1 text-xs font-bold uppercase tracking-[.12em] text-[hsl(var(--primary))]">Request a consultation <ArrowUpRight size={14} /></Link></div>}

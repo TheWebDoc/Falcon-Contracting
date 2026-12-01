@@ -55,9 +55,6 @@ export function GalleryLightbox({ photos, initialIndex, onClose }: { photos: Gal
           <p aria-live="polite" aria-atomic="true" className="text-sm" data-testid="text-lightbox-count">Photo {index + 1} of {photos.length}</p>
           <button type="button" disabled={photos.length < 2} onClick={() => move(1)} className="flex h-12 w-12 shrink-0 items-center justify-center border border-white/30 disabled:opacity-40" aria-label="Next gallery photo" data-testid="button-lightbox-next"><ChevronRight /></button>
         </div>
-        <h2 className="mt-5 font-display text-xl text-white md:text-2xl" data-testid="text-lightbox-title">{photo.title}</h2>
-        <p className="mt-2 text-sm leading-6 text-white/70">{photo.caption}</p>
-        <p className="mt-3 text-xs text-white/60">{photo.label} · Use the arrows, keyboard or swipe to browse.</p>
       </div>
     </div>
   );
