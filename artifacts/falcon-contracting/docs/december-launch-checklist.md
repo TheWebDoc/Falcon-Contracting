@@ -1,0 +1,79 @@
+# December website revision: launch requirements
+
+These revisions are staged in Replit for review, not published to Netlify. The three client briefs are the source of approved copy and layout requirements. Individual division/service page redesigns remain out of scope.
+
+## Estimate collection
+
+- Keep Netlify form detection enabled and retain the existing **project-inquiry** form. Do not delete/recreate it or remove historical submissions.
+- The central estimate form is on the homepage at `/#estimate`. Other pages direct visitors there and can carry category/service selections.
+- The form includes all requested required and optional fields. Photo/plan attachments are restricted in the browser to one JPG, PNG, WebP or PDF, maximum 7 MB, leaving space below Netlify's documented 8 MB entire-request limit. Browser checks are not a substitute for backend security controls.
+- Netlify documents a 30-second upload timeout. The form retains input and explains uncertainty when acceptance cannot be confirmed. Preview submissions are intentionally blocked rather than pretending to deliver leads.
+- Ordinary Netlify upload links appear in submission records, notifications and exports. Do not use this for sensitive personal files without additional security configuration. Confirm the file handling/privacy policy before launch. Netlify recommends additional protection for uploads containing personal information.
+- In Netlify **Forms → Submission notifications**, verify that **info@falconcontractinginc.com** receives notifications for **project-inquiry**. The recipient might need to accept Netlify's confirmation email.
+- Test a submission and attachment on a Netlify deploy preview before replacing production. Check stored fields, attachment link, notification delivery, success redirect, and a failure case.
+
+## Automatic customer confirmation email: not activated
+
+Static website files cannot send authenticated email. Netlify's standard notification settings send to configured recipients; they are not a dynamic customer autoresponder.
+
+An approved email provider or existing automation is needed, triggered by a verified Netlify form submission (for example, a form-triggered function, webhook automation, Zapier or n8n). Configure secrets only in the relevant provider's secret settings, never in frontend source. Deduplicate using the Netlify submission ID, validate webhook authenticity and prevent arbitrary public email sending. No provider has been purchased or connected by this revision.
+
+Approved email:
+
+**Subject:** We received your estimate request | Falcon Contracting Inc.
+
+Thank you for contacting Falcon Contracting. We have received your project inquiry and will be in touch within one business day to discuss your requirements and next steps. If you have any questions in the meantime, please call 587-435-7321. We look forward to discussing your project.
+
+Falcon Contracting Inc.
+
+## Analytics and consent: account configuration required
+
+- Website engagement events are separate from the single `falcon_estimate_success` event emitted only after a successful form POST. Refreshing or directly visiting the thank-you page does not emit another lead.
+- Configure consent-aware GA4, Google Ads and Meta tags against that success event in the owner's tag manager. Supply actual destination IDs and Google Ads conversion labels through the owner's analytics setup; no invented IDs or automatic paid account changes.
+- Map the submission ID to the appropriate deduplication/event/transaction identifier for each platform. Do not mark generic clicks, the old generic conversion event, or thank-you page views as leads.
+- Verify event delivery once in the real platform debuggers with approved consent before launch. Email, phone, names, description and file names are not included in the website's analytics success payload.
+- Originating page and campaign parameters accompany the submitted lead. They are retained in session storage through internal form navigation. Confirm the site's privacy and cookie/consent requirements with the owner.
+
+## Reviews, legal links and photographs
+
+- Retain the existing isolated Elfsight review integration. Verify plan support for the requested homepage carousel and compact About layout in the owner's Elfsight account; do not invent a star rating, review count or customer quote.
+- Confirm the real Google Business Profile/review-writing destinations and Instagram/Facebook URLs before adding any unverified links.
+- Privacy Policy and Terms of Use require owner-approved content and real destinations. Do not publish invented legal policies.
+- Use actual Falcon project photos. A Calgary skyline photograph needs usage rights; a project-photo substitution must be disclosed if used.
+- The About Us community section currently uses an actual Falcon front-landscaping photo instead of an unlicensed skyline photo.
+- Three approved service labels currently use the closest existing destinations, pending owner approval: Full Home Renovations → `/services/home-renovations`; Garage Finishing → `/services/garage-renovations`; Complete Landscaping → `/services/landscaping`. No new service-detail pages were created.
+- The About Us review section currently retains the full real Elfsight widget; a true compact 2–3-review layout remains an external configuration requirement. The existing Google review search link is retained, not presented as a verified direct review-writing link.
+- During the December 4 preview browser check, Elfsight reported `APP_VIEWS_LIMIT_REACHED`. Check the existing account's usage/plan before launch; no upgrade was purchased and the integration was not disabled.
+
+## Factual claims and approval
+
+- All licensing, insurance, warranty and documentation-availability statements in the supplied copy require the client's verification before publication.
+- Do not imply that a prepaid contracting licence is currently held.
+- Confirm the one-business-day response commitment and the warranty's applicable terms.
+- Obtain approval of the homepage, About Us, Services Overview and any disclosed deviations before production deployment.
+- Preserve the existing production deployment as a rollback option.
+
+## Potential recurring costs
+
+No paid service or plan upgrade is authorized by this work.
+
+Netlify's current documentation says Forms are free and unlimited on credit-based plans; legacy plans meter verified submissions and file storage and can incur additional usage charges. The actual site's plan and usage must be checked in its dashboard. Customer email automation and different Elfsight layouts may have separate provider costs; these cannot be quoted accurately without the selected provider/plan and owner account access.
+
+## Official references checked
+
+- https://docs.netlify.com/manage/forms/setup/
+- https://docs.netlify.com/manage/forms/notifications/
+- https://docs.netlify.com/manage/forms/submissions/
+- https://docs.netlify.com/manage/forms/usage-and-billing/
+
+## Preview verification completed
+
+- TypeScript check and full static Netlify build passed.
+- All 90 previously built pages remained present with their existing title, meta description and canonical values unchanged.
+- Static checks passed for the new pages' internal links and images, four division anchors, fifteen service links, ten homepage FAQs, ten Services Overview FAQs and their matching structured data.
+- The homepage contains the central estimate form after the FAQs. About Us and Services Overview do not contain duplicate visible forms.
+- The thank-you page is excluded from the XML sitemap and marked noindex; simply visiting or refreshing it does not fire a lead event.
+- Desktop screenshots of Home and About and a mobile Services screenshot rendered successfully.
+- The mobile browser journey verified required-field validation, category-dependent choices, retained input after a preview-blocked submission, originating-page/campaign attribution and zero success-lead events on the blocked submission.
+- A focused browser recheck confirmed that direct links and kitchen-page CTAs preselect both category and specific service, and the mobile menu estimate CTA closes the menu without clearing existing selections.
+- Actual Netlify submission receipt, attachment handling, company notification emails, automatic customer confirmations and platform conversion delivery were NOT verified from this Replit preview. These remain launch requirements.

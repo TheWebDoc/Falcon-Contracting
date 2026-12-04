@@ -3,23 +3,17 @@ name: Website revision scope
 description: Client intent and distinction between reorganization and proposed visual lightening.
 ---
 
-The user clarified that the client mainly requested reorganization across the website and did not want its vibe to change.
+The user supplied the client's approved Homepage, About Us and Services Overview implementation briefs on December 4, 2026 and asked for their implementation in that order.
 
-**Why:** The user explicitly clarified the meeting's intent after reviewing its automated notes.
+**Why:** These page-by-page written requirements supersede the earlier reorganization-only scope. They explicitly request alternating dark and light sections while preserving Falcon's black/gold/white branding.
 
-**How to apply:** Preserve the site's existing visual character when discussing or scoping revisions; do not interpret the meeting notes as permission for a wholesale redesign.
+**How to apply:** Follow the supplied approved copy, page sequences and responsive requirements. Visual mockups are references rather than exact templates. Preserve existing URLs, SEO metadata and functionality, and do not extend the work to the forthcoming individual division/service redesign briefs.
 
-The user thinks the website is a little too dark and mentioned lightening it during the meeting. This is the user's suggested refinement, not an established client request or approval.
+All changes must be reviewed on a staging/preview link before live publication. Do not purchase paid upgrades without authorization.
 
-**Why:** Keep the client's stated requirements distinct from the user's design recommendation.
+**Why:** The client explicitly required preview approval and notice of technical limitations and additional costs.
 
-**How to apply:** Discuss restrained lightening separately from the confirmed reorganization scope; do not implement a new visual direction without instruction.
-
-Reorganization comes first; changing the look is a later stage.
-
-**Why:** The user explicitly requested the previously discussed website changes and reporting work before starting appearance changes, and excluded advertising.
-
-**How to apply:** Keep advertising and visual lightening out of the structural revision stage.
+**How to apply:** Keep launch separate from preview implementation; report unverified licensing, insurance, warranty, legal content and external integration requirements rather than inventing confirmations.
 
 Keep individual services under the Services menu, not as separate top-level navigation items.
 
@@ -27,14 +21,14 @@ Keep individual services under the Services menu, not as separate top-level navi
 
 **How to apply:** Interpret service prioritization within the Services menu; do not use the automated meeting notes to override this explicit correction.
 
-Keep the main service groups and their nested submenus, without the standalone Kitchens & bathrooms, Framing or Roofing entries below them. Service areas belongs in its own top-level navigation tab.
+The approved main navigation is Services, Our Projects, About Us, Resources, Contact Us. The logo replaces Home; Service Areas is retained in the footer rather than the main navigation.
 
-**Why:** The user disliked the extra entries below the grouped services and requested the grouped dropdown structure remain, with Service areas separate.
+**Why:** The December 2026 homepage brief explicitly supersedes the earlier top-level Service Areas instruction.
 
-**How to apply:** Do not reintroduce those older entries into the menu merely because their pages still exist.
+**How to apply:** Use the four approved service divisions and their fifteen individual service links in the menu, while keeping all existing service pages and their URLs accessible.
 
-Use the new simple quote form as the only form design everywhere on the site, including the homepage hero.
+Use the central expanded estimate form after the homepage FAQs. About Us and Services Overview link to it rather than repeating the form.
 
-**Why:** The user explicitly requested this as the sole website form, reused wherever forms appear, rather than a single contact-page-only location.
+**Why:** The December 2026 briefs replace the earlier simple shared-form requirement with required last name, location, category and description, optional project details/upload, and a single central estimate destination.
 
-**How to apply:** Reuse the same form instead of introducing separate quick-quote or long-form versions. “Only form” means one consistent form type, not only one placement.
+**How to apply:** Preserve Netlify's `project-inquiry` identity and submission history; pass division/service selections and campaign attribution into the central form. Do not count engagement clicks as verified leads.

@@ -30,16 +30,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="application/ld+json">
+    <script id="falcon-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "GeneralContractor",
+        "@id": "https://falconcontractinginc.com/#business",
         "name": "Falcon Contracting Inc.",
         "description": "General contractor serving Calgary and surrounding communities.",
         "url": "https://falconcontractinginc.com/",
         "telephone": "+1-587-435-7321",
         "email": "info@falconcontractinginc.com",
-        "foundingDate": "2021",
         "logo": "https://falconcontractinginc.com/favicon.svg",
         "image": "https://falconcontractinginc.com/og-image.svg",
         "areaServed": ["Calgary", "surrounding communities"],
@@ -57,7 +57,7 @@
     <div id="root"></div>
     <noscript>
       <main>
-        <h1>Calgary General Contractor for Home Renovations | Falcon Contracting Inc.</h1>
+        <p><strong>Calgary General Contractor for Home Renovations | Falcon Contracting Inc.</strong></p>
         <p>Residential basement development, secondary suites, home renovations, kitchens, bathrooms, garages and landscaping in Calgary and surrounding communities.</p>
         <nav aria-label="Site pages">
           <a href="/">Home</a>
@@ -73,7 +73,7 @@
       </main>
     </noscript>
     <!-- Netlify scans these static definitions during deploy. The visible React forms use the same names and fields. -->
-    <form name="project-inquiry" netlify netlify-honeypot="bot-field" hidden>
+    <form name="project-inquiry" method="POST" action="/thank-you" enctype="multipart/form-data" netlify netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="project-inquiry" />
       <input name="bot-field" />
       <input name="name" />
@@ -81,7 +81,27 @@
       <input name="lastName" />
       <input name="email" />
       <input name="phone" />
+      <input name="projectLocation" />
+      <input name="category" />
+      <input name="service" />
       <textarea name="message"></textarea>
+      <input name="budget" />
+      <input name="startDate" />
+      <input type="file" name="attachment" />
+      <input name="submissionId" />
+      <input name="landingPage" />
+      <input name="originatingPage" />
+      <input name="referrer" />
+      <input name="leadSource" />
+      <input name="utm_source" />
+      <input name="utm_medium" />
+      <input name="utm_campaign" />
+      <input name="utm_term" />
+      <input name="utm_content" />
+      <input name="gclid" />
+      <input name="gbraid" />
+      <input name="wbraid" />
+      <input name="fbclid" />
     </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>

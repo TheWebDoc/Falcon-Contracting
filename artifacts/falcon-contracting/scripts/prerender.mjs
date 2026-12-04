@@ -18,12 +18,13 @@ const vite = await createServer({
 try {
   const { render, seoForPath, publicRoutes } = await vite.ssrLoadModule('/src/ssr.tsx');
   const { legacyArticleBodies } = await vite.ssrLoadModule('/src/data/legacyArticleBodies.ts');
+  const { homeFaqs, servicesFaqs } = await vite.ssrLoadModule('/src/data/pageFaqs.ts');
 
   for (const route of publicRoutes) {
     const seo = seoForPath(route);
     const pageUrl = seo.canonical || `${siteOrigin}${route}`;
     const markup = render(route, legacyArticleBodies[route.slice(1)]);
-    const page = template
+    let page = template
       .replace(/<title>[^<]*<\/title>/, `<title>${seo.title}</title>`)
       .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${seo.description}" />`)
       .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${pageUrl}" />`)
@@ -39,6 +40,24 @@ try {
         return builtFile ? `/assets/${builtFile}` : sourceFile;
       });
 
+    if (route === '/thank-you') {
+      page = page.replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />');
+    }
+    const faqs = route === '/' ? homeFaqs : route === '/services' ? servicesFaqs : [];
+    if (faqs.length) {
+      page = page.replace(/(<script id="falcon-jsonld" type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_match, opening, json, closing) => {
+        const business = JSON.parse(json);
+        delete business['@context'];
+        const structuredData = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            business,
+            { '@type': 'FAQPage', '@id': `${pageUrl}#faq`, mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+          ],
+        };
+        return `${opening}${JSON.stringify(structuredData).replace(/</g, '\\u003c')}${closing}`;
+      });
+    }
     if (route === '/') {
       await writeFile(path.join(outputRoot, 'index.html'), page);
     } else {
@@ -49,9 +68,9 @@ try {
   }
 
   const sitemapPath = path.join(outputRoot, 'sitemap.xml');
-  const additions = publicRoutes.map((route) => {
+  const additions = publicRoutes.filter((route) => route !== '/thank-you').map((route) => {
     const isService = route.startsWith('/services/');
-    const isArticle = route !== '/' && !isService && !['/about', '/gallery', '/contact', '/blog', '/service-areas'].includes(route);
+    const isArticle = route !== '/' && !isService && !['/about', '/services', '/sitemap', '/gallery', '/contact', '/blog', '/service-areas'].includes(route);
     const lastmod = new Date().toISOString().slice(0, 10);
     return `  <url><loc>${siteOrigin}${route}</loc><lastmod>${lastmod}</lastmod><changefreq>${isArticle ? 'yearly' : 'monthly'}</changefreq><priority>${route === '/' ? '1.0' : isService ? '0.8' : '0.6'}</priority></url>`;
   }).join('\n');

@@ -28,6 +28,9 @@ const legacyRouteAliases: Record<string, string> = {
 export const publicRoutes = Array.from(new Set([
   '/',
   '/about',
+  '/services',
+  '/sitemap',
+  '/thank-you',
   '/gallery',
   '/contact',
   '/blog',
@@ -51,7 +54,9 @@ export function seoForPath(url: string) {
   const serviceSlug = canonicalPath.startsWith('/services/') ? canonicalPath.slice('/services/'.length) : '';
   const service = services.find((item) => item.slug === serviceSlug);
   const serviceMeta = serviceSeo[serviceSlug];
-  const result = guide
+  const result = canonicalPath === '/thank-you'
+    ? { title: 'Thank You | Falcon Contracting Inc.', description: 'Contact Falcon Contracting about your home improvement project.', canonical: `${siteOrigin}/thank-you` }
+    : guide
     ? { title: guide.title, description: guide.description, canonical: guide.canonical }
     : article
       ? { title: `${article.title} | Falcon Field Notes`, description: article.seoDescription, canonical: `${siteOrigin}/${article.slug}` }
