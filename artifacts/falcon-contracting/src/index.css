@@ -185,3 +185,6 @@
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   [data-reveal-ready] .f-reveal { opacity: 1; transform: none; }
 }
+
+/* Template B FAQ: contrast-safe gold questions on pale panels (approx. 5.6:1 on paper-grey) */
+.f-faq-gold [aria-expanded] > span:first-child { color: hsl(40 75% 27%); }

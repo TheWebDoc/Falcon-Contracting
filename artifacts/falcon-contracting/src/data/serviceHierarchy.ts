@@ -26,7 +26,7 @@ export const divisions: Division[] = [
     services: [
       { label: 'Kitchen Renovations', href: '/services/kitchen-renovations', slug: 'kitchen-renovations' },
       { label: 'Bathroom Renovations', href: '/services/bathroom-renovations', slug: 'bathroom-renovations' },
-      { label: 'Full Home Renovations', href: '/services/home-renovations', slug: 'home-renovations', note: 'No dedicated page; uses Home Renovations division page (covers whole-home and main-floor renovations).' },
+      { label: 'Full Home Renovations', href: '/services/full-home-renovations', slug: 'full-home-renovations' },
       { label: 'Load-Bearing Wall Removal', href: '/services/load-bearing-wall-removal', slug: 'load-bearing-wall-removal' },
       { label: 'Home Additions', href: '/services/home-additions', slug: 'home-additions' },
     ],

@@ -10,10 +10,10 @@ import { homeFaqs } from '@/data/pageFaqs';
 import { reviewSearchUrl, trackFalconEvent } from '@/lib/falcon';
 
 // Actual Falcon project photographs only.
-import heroRenovation from '@assets/falcon-house-main-living-room.webp';
-import heroBasement from '@assets/falcon-house-finished-basement.webp';
-import heroGarage from '@assets/falcon-detached-garage-completed-hero.webp';
-import heroLandscape from '@assets/PXL_20250609_221959473_1788206953307.webp';
+import heroRenovation from '@assets/falcon-kitchen-island-grey-cabinets.webp';
+import heroBasement from '@assets/falcon-peyman-basement-living-area.webp';
+import heroGarage from '@assets/falcon-home-garage-front.webp';
+import heroLandscape from '@assets/falcon-home-card-landscaping.webp';
 import cardRenovation from '@assets/Falcon3_1787964656305.webp';
 import cardBasement from '@assets/falcon-home-card-basements.webp';
 import cardGarage from '@assets/falcon-home-garage-front.webp';
@@ -51,10 +51,10 @@ const steps = [
 ];
 
 const heroTiles = [
-  { image: heroRenovation, label: 'Home Renovations', alt: 'Falcon living room renovation with fireplace and warm wood flooring.', cls: 'row-span-2' },
-  { image: heroBasement, label: 'Basement Development', alt: 'Finished basement completed by Falcon Contracting.', cls: '' },
-  { image: heroGarage, label: 'Detached Garages', alt: 'Completed detached garage built by Falcon Contracting.', cls: '' },
-  { image: heroLandscape, label: 'Landscaping & Outdoor Living', alt: 'Aerial view of a Falcon paving stone patio.', cls: 'col-span-2' },
+  { image: heroRenovation, label: 'Home Renovations', alt: 'Falcon kitchen renovation with a white island, grey cabinetry and pendant lighting.', cls: 'row-span-2', position: '55% center' },
+  { image: heroBasement, label: 'Basement Development', alt: 'Furnished Falcon basement with a stone feature wall and recessed lighting.', cls: '', position: 'center 58%' },
+  { image: heroGarage, label: 'Detached Garages', alt: 'Front of a completed Falcon detached garage with a dark overhead door.', cls: '', position: 'center 55%' },
+  { image: heroLandscape, label: 'Landscaping & Outdoor Living', alt: 'Completed Falcon backyard with green lawn, raised planting beds and paving stones.', cls: 'col-span-2', position: 'center 60%' },
 ];
 
 export default function HomePage() {
@@ -83,7 +83,7 @@ export default function HomePage() {
             <div className="reveal reveal-d2 grid h-[420px] grid-cols-2 grid-rows-[1fr_1fr_.8fr] gap-2.5 sm:h-[520px]">
               {heroTiles.map((t, i) => (
                 <figure key={t.label} className={`group relative overflow-hidden bg-[hsl(var(--charcoal-2))] ${t.cls}`}>
-                  <img src={t.image} alt={t.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
+                  <img src={t.image} alt={t.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" style={{ objectPosition: t.position }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
                   <figcaption className="absolute bottom-0 left-0 bg-[hsl(0_0%_5%/.85)] px-3 py-1.5 font-mono-brand text-[9.5px] uppercase tracking-[.14em] text-[hsl(var(--primary))]">{t.label}</figcaption>
                 </figure>
               ))}

@@ -7,7 +7,7 @@ The user supplied the client's approved Homepage, About Us and Services Overview
 
 **Why:** These page-by-page written requirements supersede the earlier reorganization-only scope. They explicitly request alternating dark and light sections while preserving Falcon's black/gold/white branding.
 
-**How to apply:** Follow the supplied approved copy, page sequences and responsive requirements. Visual mockups are references rather than exact templates. Preserve existing URLs, SEO metadata and functionality, and do not extend the work to the forthcoming individual division/service redesign briefs.
+**How to apply:** Follow the supplied approved copy, page sequences and responsive requirements. Visual mockups are references rather than exact templates. Preserve existing URLs, SEO metadata and functionality unless a supplied brief explicitly changes them. Apply subsequent division/service briefs only as they arrive.
 
 All changes must be reviewed on a staging/preview link before live publication. Do not purchase paid upgrades without authorization.
 
@@ -32,3 +32,9 @@ Use the central expanded estimate form after the homepage FAQs. About Us and Ser
 **Why:** The December 2026 briefs replace the earlier simple shared-form requirement with required last name, location, category and description, optional project details/upload, and a single central estimate destination.
 
 **How to apply:** Preserve Netlify's `project-inquiry` identity and submission history; pass division/service selections and campaign attribution into the central form. Do not count engagement clicks as verified leads.
+
+The Home Renovations Overview brief is the standard design template for all four service division pages. The client will supply the other three division briefs separately.
+
+**Why:** The user relayed the client's December 4 instruction with the Home Renovations implementation brief.
+
+**How to apply:** Reuse its hybrid hero, internal service navigation and responsive division-page foundation when subsequent briefs arrive, without proactively redesigning the remaining divisions. Sections 4–6 of this brief require owner approval.

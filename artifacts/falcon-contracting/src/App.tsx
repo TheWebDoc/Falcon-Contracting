@@ -36,6 +36,8 @@ import { homeFaqs, servicesFaqs } from '@/data/pageFaqs';
 import HomePage from '@/pages/home';
 import AboutPage from '@/pages/about';
 import ServicesPage from '@/pages/services';
+import HomeRenovationsPage from '@/pages/home-renovations';
+import { homeRenovationFaqs } from '@/data/homeRenovations';
 import SitemapPage, { type SitemapGroup } from '@/pages/sitemap';
 import { ThankYou } from '@/components/thank-you';
 
@@ -91,6 +93,7 @@ const primaryServices = [
     subservices: [
       { slug: 'kitchen-renovations', title: 'Kitchen renovations', short: 'Functional kitchen transformations planned around daily life.', number: '01.1' },
       { slug: 'bathroom-renovations', title: 'Bathroom renovations', short: 'Durable, carefully finished bathrooms built for everyday use.', number: '01.2' },
+      { slug: 'full-home-renovations', title: 'Full home renovations', short: 'Coordinated whole-home and main-floor renovations, from layout and structural planning to the final finishes.', number: '01.3' },
       { slug: 'load-bearing-wall-removal', title: 'Load-bearing wall removal', short: 'Structural openings coordinated from planning through finishing.', number: '01.3' },
       { slug: 'home-additions', title: 'Home additions', short: 'Thoughtful additions that expand the way your home works.', number: '01.4' },
       { slug: 'accessory-residential-buildings', title: 'Accessory residential buildings', short: 'Backyard, garden and garage suites considered alongside the home and property.', number: '01.5' },
@@ -352,7 +355,8 @@ const serviceContent: Record<string, {
 };
 
 export const serviceSeo: Record<string, { title: string; canonical: string; description?: string }> = {
-  'home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/home-renovations', description: 'Plan whole-home, main-floor and focused renovations in Calgary with Falcon Contracting Inc. Explore the process, project scope and related services.' },
+  'home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/home-renovations', description: 'Professional home renovations in Calgary, including kitchens, bathrooms, full home renovations, structural modifications and additions. Get your free estimate.' },
+  'full-home-renovations': { title: 'Full Home Renovations Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/full-home-renovations', description: 'Plan coordinated whole-home and main-floor renovations in Calgary, including layout changes, structural work, interior finishes and trade coordination.' },
   'kitchen-renovations': { title: 'Kitchen Renovation Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchen-renovations' },
   'load-bearing-wall-removal': { title: 'Load-Bearing Wall Removal Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/load-bearing-wall-removal' },
   'bathroom-renovations': { title: 'Bathroom Renovation Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/bathroom-renovations' },
@@ -490,6 +494,12 @@ for (const photo of [...renovationProjectPhotos, ...bathroomProjectPhotos, ...ga
   }
 }
 
+// Preserve the existing detailed renovation content behind the overview's service CTA.
+serviceContent['full-home-renovations'] = {
+  ...serviceContent['home-renovations'],
+  seo: serviceSeo['full-home-renovations'],
+};
+
 const galleryItems = [
   { image: falconKitchen, width: 1360, height: 612, category: 'Kitchens', label: 'Kitchens · Calgary area', title: 'A kitchen made for the everyday.', caption: 'Scope: kitchen renovation. Design challenge: coordinate an inviting work zone with storage and durable finishes. Materials shown: white cabinetry, light counters and stainless appliances. Location: Calgary area.', alt: 'Completed Calgary-area kitchen renovation with white cabinets, counters and stainless steel appliances.' },
   { image: falconLivingRoom, width: 768, height: 1020, category: 'Framing & renovations', label: 'Framing & renovations · Calgary area', title: 'Room to gather, room to live.', caption: 'Scope: main living-space renovation. Design challenge: connect living and dining areas while keeping the room comfortable for daily use. Finishes shown: fireplace surround, warm flooring and neutral surfaces. Location: Calgary area.', alt: 'Open-concept living and dining room renovation with a fireplace, seating and warm wood floors.' },
@@ -516,6 +526,7 @@ function getImageDimensions(image: string) {
 }
 
 function getServiceProjectSlides(slug: string): ProjectSlide[] {
+  if (slug === 'full-home-renovations') slug = 'home-renovations';
   if (slug === 'garage-flooring') return [];
   const extras: Record<string, ProjectSlide[]> = {
     'home-renovations': [...renovationProjectPhotos, ...kitchenProjectPhotos, ...bathroomProjectPhotos],
@@ -568,7 +579,7 @@ export const pageMeta: Record<string, { title: string; description: string; cano
   '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.', canonical: 'https://falconcontractinginc.com/' },
   '/services/basement-development': { title: 'Basement Development Services Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.', canonical: 'https://falconcontractinginc.com/services/basement-development' },
   '/services/secondary-suites': { title: 'Secondary Suites Calgary | Falcon Contracting', description: 'Build a thoughtful secondary suite in Calgary with practical layouts, durable finishes and a clear residential construction process.', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
-  '/services/home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting Inc.', description: 'Plan whole-home, main-floor and focused renovations in Calgary with Falcon Contracting Inc. Explore the process, project scope and related services.', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
+  '/services/home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting Inc.', description: 'Professional home renovations in Calgary, including kitchens, bathrooms, full home renovations, structural modifications and additions. Get your free estimate.', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
   '/services/kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', description: 'Plan Calgary kitchen and bathroom renovations around layouts, cabinetry, countertops, tile, fixtures, lighting and practical storage upgrades.', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
   '/services/garages': { title: 'Garage Construction in Calgary | Falcon Contracting', description: 'Add useful, durable garage space to your Calgary property with a construction approach shaped around storage, access and everyday use.', canonical: 'https://falconcontractinginc.com/services/garages' },
   '/services/landscaping': { title: 'Landscaping Construction in Calgary | Falcon Contracting', description: 'Complete your Calgary property with practical landscaping construction, outdoor spaces, hard-working surfaces and details built for local seasons.', canonical: 'https://falconcontractinginc.com/services/landscaping' },
@@ -833,7 +844,7 @@ function Seo({ title, description, canonical: canonicalOverride, article = false
     const breadcrumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` }];
     
     if (pathname.startsWith('/services/')) {
-      breadcrumbs.push({ '@type': 'ListItem', position: 2, name: 'Services', item: `${siteOrigin}/#services` });
+      breadcrumbs.push({ '@type': 'ListItem', position: 2, name: 'Services', item: `${siteOrigin}/services` });
       breadcrumbs.push({ '@type': 'ListItem', position: 3, name: serviceName || resolvedTitle.split('|')[0].trim(), item: pageUrl });
     } else if (resolvedSchemaType === 'article') {
       breadcrumbs.push({ '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteOrigin}/blog` });
@@ -928,6 +939,15 @@ function Services() {
   );
 }
 
+function HomeRenovations() {
+  return (
+    <>
+      <Seo {...pageMeta['/services/home-renovations']} schemaType="service" serviceName="Home Renovations" faqs={homeRenovationFaqs} />
+      <HomeRenovationsPage />
+    </>
+  );
+}
+
 function HtmlSitemap() {
   const routeSet = new Set<string>();
   const uniq = (links: { href: string; label: string }[]) => links.filter((l) => (routeSet.has(l.href) ? false : (routeSet.add(l.href), true)));
@@ -957,13 +977,14 @@ function ServicePage({ slug }: { slug: string }) {
     'basement-finishing': ['Basement finishing', 'Basement renovations'],
     'secondary-suites': ['Basement renovations', 'Basement finishing'],
     'home-renovations': ['Home renovations', 'Kitchen renovations', 'Bathroom renovations'],
+    'full-home-renovations': ['Home renovations', 'Kitchen renovations', 'Bathroom renovations'],
     'home-additions': ['Home renovations'],
     'kitchen-renovations': ['Kitchen renovations'],
     'bathroom-renovations': ['Bathroom renovations'],
     'kitchens-bathrooms': ['Kitchen renovations', 'Bathroom renovations'],
   };
   const relatedArticles = posts.filter((post) => (articleTopics[slug] ?? [service.title]).includes(post.category)).slice(0, 3);
-  const isHomeRenovations = slug === 'home-renovations';
+  const isHomeRenovations = slug === 'home-renovations' || slug === 'full-home-renovations';
   const hasServicePhotos = slug !== 'garage-flooring';
   const displayTitle = ({
     'basement-development': 'Calgary basement development',
@@ -987,7 +1008,7 @@ function ServicePage({ slug }: { slug: string }) {
             <div className="container-wide">
               <div>
                 <p className="eyebrow mb-6 text-[hsl(var(--primary))]">Home renovations · Calgary, AB</p>
-                <h1 className="max-w-3xl font-display text-5xl font-medium leading-[1.08] tracking-tight md:text-6xl xl:text-7xl">Calgary home renovations, planned around you.</h1>
+                <h1 className="max-w-3xl font-display text-5xl font-medium leading-[1.08] tracking-tight md:text-6xl xl:text-7xl">Full home renovations in Calgary, planned around you.</h1>
                 <p className="mt-7 max-w-2xl text-lg leading-8 text-white/85">From one connected room to a whole-home transformation, Falcon Contracting Inc. helps Calgary homeowners make thoughtful changes with a clear plan for the existing space, the construction work and the finished result.</p>
                 <div className="mt-9 flex flex-wrap items-center gap-6">
                   <Link href="/contact" onClick={() => trackFalconEvent('quote_cta_click', { location: 'home_renovations_hero' })} className="inline-flex items-center gap-3 bg-[hsl(var(--primary))] px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.14em] text-[hsl(var(--primary-foreground))]">Plan your renovation <ArrowUpRight size={16} /></Link>
@@ -1068,7 +1089,7 @@ function ServicePage({ slug }: { slug: string }) {
                 <p className="eyebrow">{post.category}</p>
                 <h3 className="mt-4 font-display text-2xl">{post.title}</h3>
                 <p className="mt-4 flex-1 text-sm leading-7 text-[hsl(var(--muted-foreground))]">{post.excerpt}</p>
-                <Link href={`/blog/${post.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[hsl(var(--primary))]" data-testid={`link-service-article-${post.slug}`}>Read the article <ArrowUpRight size={15} /></Link>
+                <Link href={`/${post.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[hsl(var(--primary))]" data-testid={`link-service-article-${post.slug}`}>Read the article <ArrowUpRight size={15} /></Link>
               </article>)}
             </div>
           </div>
@@ -1451,7 +1472,8 @@ function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
         <Route path="/sitemap" component={HtmlSitemap} />
         <Route path="/services/basement-development"><ServicePage slug="basement-development" /></Route>
         <Route path="/services/secondary-suites"><ServicePage slug="secondary-suites" /></Route>
-        <Route path="/services/home-renovations"><ServicePage slug="home-renovations" /></Route>
+        <Route path="/services/home-renovations" component={HomeRenovations} />
+        <Route path="/services/full-home-renovations"><ServicePage slug="full-home-renovations" /></Route>
         <Route path="/services/kitchens-bathrooms"><ServicePage slug="kitchens-bathrooms" /></Route>
         <Route path="/services/garages"><ServicePage slug="garages" /></Route>
         <Route path="/services/landscaping"><ServicePage slug="landscaping" /></Route>
@@ -1474,7 +1496,7 @@ function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
         <Route path="/small-basement-renovation-in-calgary"><GuidePage slug="small-basement-renovation-in-calgary" /></Route>
         <Route path="/basement-renovation-design-ideas-calgary"><GuidePage slug="basement-renovation-design-ideas-calgary" /></Route>
         <Route path="/basement-development-cost-in-calgary"><GuidePage slug="basement-development-cost-in-calgary" /></Route>
-        <Route path="/renovation"><ServicePage slug="home-renovations" /></Route>
+        <Route path="/renovation" component={HomeRenovations} />
         <Route path="/landscaping-service"><ServicePage slug="landscaping" /></Route>
         <Route path="/detached-garage-calgary"><ServicePage slug="garages" /></Route>
         <Route path="/contact-us" component={Contact} />

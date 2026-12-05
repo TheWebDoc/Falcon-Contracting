@@ -101,7 +101,7 @@ const map: Record<string, [Photo, Photo]> = {
 const fallback: [Photo, Photo] = [P.mainLiving, related(P.exterior, 'Related exterior')];
 
 export const servicePhotoSlugs = Object.keys(map);
-export const getServicePhotos = (slug: string) => map[slug] ?? fallback;
+export const getServicePhotos = (slug: string) => map[slug === 'full-home-renovations' ? 'home-renovations' : slug] ?? fallback;
 export const approachPhotoFor = (slug: string): Photo => getServicePhotos(slug)[1];
 
 export function ServiceHeroPhoto({ slug }: { slug: string }) {
