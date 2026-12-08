@@ -16,8 +16,8 @@ import heroGarage from '@assets/falcon-home-garage-front.webp';
 import heroLandscape from '@assets/falcon-home-card-landscaping.webp';
 import cardRenovation from '@assets/Falcon3_1787964656305.webp';
 import cardBasement from '@assets/falcon-home-card-basements.webp';
-import cardGarage from '@assets/falcon-home-garage-front.webp';
-import cardLandscape from '@assets/falcon-home-card-landscaping.webp';
+import cardGarage from '@assets/falcon-detached-garage-completed-hero.webp';
+import cardLandscape from '@assets/PXL_20250609_221959473_1788206953307.webp';
 
 const trust = [
   { icon: ShieldCheck, label: 'Licensed' },
@@ -29,8 +29,8 @@ const trust = [
 const serviceCards = [
   { key: 'home-renovations', image: cardRenovation, alt: 'Completed Falcon living room renovation in a Calgary home.', body: 'Transform your home with expert renovations, modern designs and quality craftsmanship.', cta: 'Explore Renovations' },
   { key: 'basement-development', image: cardBasement, alt: 'Finished basement developed by Falcon Contracting.', body: 'Unlock your basement’s potential with functional living spaces and legal secondary suites.', cta: 'Explore Basements' },
-  { key: 'detached-garages', image: cardGarage, alt: 'Detached garage built by Falcon Contracting.', body: 'Custom-built garages designed around your property, lifestyle and storage needs.', cta: 'Explore Garages' },
-  { key: 'landscaping-outdoor-living', image: cardLandscape, alt: 'Falcon landscaping project with finished outdoor surfaces.', body: 'Create beautiful, functional outdoor spaces that complement your home.', cta: 'Explore Landscaping' },
+  { key: 'detached-garages', image: cardGarage, alt: 'Completed detached double-car garage in Calgary built by Falcon Contracting with dark siding and overhead garage door.', body: 'Custom-built garages designed around your property, lifestyle and storage needs.', cta: 'Explore Garages' },
+  { key: 'landscaping-outdoor-living', image: cardLandscape, alt: 'Completed Calgary backyard paving stone patio beside raised garden beds and wood privacy fencing.', body: 'Create beautiful, functional outdoor spaces that complement your home.', cta: 'Explore Landscaping' },
 ];
 
 const reasons = [
