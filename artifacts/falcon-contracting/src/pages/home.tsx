@@ -137,6 +137,17 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* 09 CUSTOMER REVIEWS — existing Elfsight integration, unchanged and isolated in its iframe */}
+        <section id="reviews" aria-label="Customer Reviews" className="f-grey f-anchor-target border-y border-[hsl(var(--paper-line))] py-14 md:py-16">
+          <div className="container-wide">
+            <GoogleReviewsWidget />
+            <div className="mt-8 flex justify-center">
+              <a href={reviewSearchUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackFalconEvent('reviews_click', { location: 'home_reviews' })} className="f-btn f-btn-ghost" data-testid="link-read-all-reviews">Read All Google Reviews <ArrowUpRight size={15} /></a>
+              {/* "Leave Us a Review" requires the verified Google Business Profile review URL (Place ID) — pending from owner. */}
+            </div>
+          </div>
+        </section>
+
         {/* 08 WHY CHOOSE FALCON */}
         <section className="f-dark py-20 md:py-28">
           <div className="container-wide">
@@ -155,22 +166,6 @@ export default function HomePage() {
               ))}
             </div>
             <div className="mt-12 text-center"><EstimateLink location="home_why" className="f-btn f-btn-gold" testId="button-home-why-cta">Let’s Discuss Your Project <ArrowRight size={15} /></EstimateLink></div>
-          </div>
-        </section>
-
-        {/* 09 CUSTOMER REVIEWS — existing Elfsight integration, unchanged and isolated in its iframe */}
-        <section id="reviews" className="f-grey f-anchor-target pt-20 pb-14 md:pt-28">
-          <div className="container-wide">
-            <Reveal className="mx-auto max-w-3xl text-center">
-              <Kicker>Customer Reviews</Kicker>
-              <h2 className="f-h2 mt-4">Trusted by Calgary Homeowners</h2>
-              <p className="mt-5 text-[17px] leading-8 f-muted-light">Our reputation is built on quality work, lasting relationships and the experiences of our clients. See what homeowners have to say about working with Falcon Contracting.</p>
-            </Reveal>
-            <div className="mt-10"><GoogleReviewsWidget /></div>
-            <div className="mt-8 flex justify-center">
-              <a href={reviewSearchUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackFalconEvent('reviews_click', { location: 'home_reviews' })} className="f-btn f-btn-ghost" data-testid="link-read-all-reviews">Read All Google Reviews <ArrowUpRight size={15} /></a>
-              {/* "Leave Us a Review" requires the verified Google Business Profile review URL (Place ID) — pending from owner. */}
-            </div>
           </div>
         </section>
 
