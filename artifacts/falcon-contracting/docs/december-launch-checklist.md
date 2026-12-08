@@ -159,6 +159,19 @@ Netlify's current documentation says Forms are free and unlimited on credit-base
 - Added `CollectionPage` + `BreadcrumbList` JSON-LD structured data, representative actual Falcon project WebP `og:image`, and updated division/service `View Our Projects` / `View All Projects` links to preselect their corresponding main division.
 - **Gallery administration infrastructure pending owner decision**: the live site is currently a static Vite build on Netlify (`netlify.toml`) with no backend CMS or media server. Gallery photo data is structured in a CMS-ready module (`src/data/ourProjectsGallery.ts`); confirm the preferred administration approach (e.g., free Git-backed Decap/Sveltia CMS on Netlify vs. cloud media CMS) and any cost/access preferences before implementing the admin UI.
 
+## Landscaping & Outdoor Living individual service pages (Template C — Phase C4)
+
+- All five Landscaping & Outdoor Living individual service pages now use the standardized four-section Template C layout (no process, FAQ, or review sections), completing all 15 Template C individual service pages across all four divisions:
+  - Deck Construction (`/services/deck-building`, alias `/portfolio/deck`) — SEO title `Deck Builders Calgary | Falcon Contracting Inc.`
+  - Fence Construction (`/services/fence-installations`, alias `/portfolio/fence`) — SEO title `Fence Builders Calgary | Falcon Contracting Inc.`
+  - Patios & Paving Stones (`/services/paving-stones`, alias `/portfolio/paving-stone`) — SEO title `Paving Stone Contractors Calgary | Falcon Contracting Inc.`
+  - Retaining Walls (`/services/retaining-walls`, alias `/portfolio/retaining-wall`) — SEO title `Retaining Wall Contractors Calgary | Falcon Contracting Inc.`
+  - Complete Landscaping (`/services/complete-landscaping`) — SEO title `Landscape Construction Calgary | Falcon Contracting Inc.`
+- Retained the Landscaping & Outdoor Living Overview (Template B) SEO title (`Landscaping & Outdoor Living Calgary | Falcon Contracting Inc.`).
+- Every page has unique title, meta description, self-referencing canonical, unique actual project WebP Open Graph image, four-level `BreadcrumbList` (`Home / Services / Landscaping & Outdoor Living / [Service]`), `Service` schema (`Calgary, Alberta, Canada`), no `FAQPage` schema, division-preselected `/gallery?category=landscaping` links, and editable `Landscaping & Outdoor Living` + specific service estimate preselection.
+- **Review hold noted in brief**: Deck Construction, Fence Construction, and Patios & Paving Stones use the reconstructed scope drafts supplied in the brief; confirm final copy, Shaheen's curated photo placements, and SEO refinements before publishing.
+
+
 
 
 

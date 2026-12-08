@@ -48,6 +48,7 @@ import ServiceDetailPage from '@/pages/service-detail-page';
 import { homeRenovationServices } from '@/data/homeRenovationServices';
 import { basementDevelopmentServices } from '@/data/basementDevelopmentServices';
 import { detachedGarageServices } from '@/data/detachedGarageServices';
+import { landscapingServices } from '@/data/landscapingServices';
 import type { ServiceDetailData } from '@/components/service-detail';
 import SitemapPage, { type SitemapGroup } from '@/pages/sitemap';
 import OurProjectsPage from '@/pages/gallery';
@@ -56,6 +57,7 @@ export const templateCServices: Record<string, ServiceDetailData> = {
   ...homeRenovationServices,
   ...basementDevelopmentServices,
   ...detachedGarageServices,
+  ...landscapingServices,
 };
 import { ThankYou } from '@/components/thank-you';
 
@@ -391,11 +393,11 @@ export const serviceSeo: Record<string, { title: string; canonical: string; desc
   'accessory-residential-buildings': { title: 'Accessory Residential Buildings Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/accessory-residential-buildings' },
   'kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
   landscaping: { title: 'Landscaping & Outdoor Living Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/landscaping', description: 'Professional landscaping in Calgary, including custom decks, fences, paving stone patios, retaining walls and complete landscaping. Get a free estimate.' },
-  'complete-landscaping': { title: 'Complete Landscaping Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/complete-landscaping', description: 'Plan a coordinated Calgary yard transformation combining soft landscaping, hardscaping, grading, sod, artificial grass and outdoor construction.' },
-  'retaining-walls': { title: 'Retaining Wall Builders Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/retaining-walls' },
-  'paving-stones': { title: 'Paving Stone Installation Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/paving-stones' },
-  'fence-installations': { title: 'Fence Installation in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/fence-installations' },
-  'deck-building': { title: 'Custom Deck Builders in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/deck-building' },
+  'complete-landscaping': { title: 'Landscape Construction Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/complete-landscaping', description: 'Complete residential landscaping in Calgary. Custom yard transformations, sod, artificial grass, irrigation and outdoor living. Get a free estimate.' },
+  'retaining-walls': { title: 'Retaining Wall Contractors Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/retaining-walls', description: 'Professional retaining wall construction in Calgary. Concrete block and timber walls, terraced landscaping, drainage and wall replacements. Get a free estimate.' },
+  'paving-stones': { title: 'Paving Stone Contractors Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/paving-stones', description: 'Professional paving stone patios, walkways and driveways in Calgary, including custom patterns and base preparation. Get a free estimate.' },
+  'fence-installations': { title: 'Fence Builders Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/fence-installations', description: 'Residential wood fence construction in Calgary, including pressure-treated and cedar fences, custom gates and replacements. Get a free estimate.' },
+  'deck-building': { title: 'Deck Builders Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/deck-building', description: 'Custom pressure-treated and composite deck construction in Calgary, including replacements, extensions, stairs and railings. Get a free estimate.' },
 };
 
 const extendService = (slug: string, details: Omit<typeof serviceContent[string], 'intro' | 'sections' | 'scope'> & { sections?: { title: string; body: string }[] }) => {
