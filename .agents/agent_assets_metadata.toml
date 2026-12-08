@@ -336,3 +336,17 @@ mtime_ms = 1796087267700
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/ee626406-25ce-48c8-880d-a3ac5a2d993c/469d5006-58bf-4d8a-9297-fafffe2dde30"
 storage_version_token = "1796093013203823"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "4yMqizAnfkfVIUOmYdmr5"
+uri = "file://generated-artifacts/falcon-contracting-netlify-deploy.zip"
+type = "unspecified"
+title = "Falcon Contracting Netlify Deploy (ZIP)"
+description = "Built static site bundle ready for Netlify Drop, including Home Renovations, Basement Development, Detached Garages Template C pages, and the redesigned Our Projects gallery."
+logical_id = "b5e1abaa-4a67-42ab-a3a5-d6456ae62adb"
+content_hash = "sha256:f8fc2679b88e18eb12fce80b461a968fb35239974d106d4a6915887acef138d3"
+size = 14976698
+mtime_ms = 1796695739808
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/b5e1abaa-4a67-42ab-a3a5-d6456ae62adb/6db27af6-027f-482b-a4a3-ba1b6b94bee1"
+storage_version_token = "1796695851914411"
+content_type = "application/octet-stream"
