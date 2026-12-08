@@ -65,7 +65,7 @@ export const divisions: Division[] = [
       { label: 'Fence Construction', href: '/services/fence-installations', slug: 'fence-installations' },
       { label: 'Patios & Paving Stones', href: '/services/paving-stones', slug: 'paving-stones' },
       { label: 'Retaining Walls', href: '/services/retaining-walls', slug: 'retaining-walls' },
-      { label: 'Complete Landscaping', href: '/services/landscaping', slug: 'landscaping', note: 'No dedicated page; uses Landscaping division page.' },
+      { label: 'Complete Landscaping', href: '/services/complete-landscaping', slug: 'complete-landscaping' },
     ],
   },
 ];

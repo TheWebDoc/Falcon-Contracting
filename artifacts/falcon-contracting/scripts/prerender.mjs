@@ -22,10 +22,12 @@ try {
   const { homeRenovationFaqs } = await vite.ssrLoadModule('/src/data/homeRenovations.ts');
   const { basementDevelopmentFaqs } = await vite.ssrLoadModule('/src/data/basementDevelopment.ts');
   const { detachedGarageFaqs } = await vite.ssrLoadModule('/src/data/detachedGarages.ts');
+  const { landscapingFaqs } = await vite.ssrLoadModule('/src/data/landscapingOutdoorLiving.ts');
   const divisionOverviews = {
     '/services/home-renovations': { name: 'Home Renovations', faqs: homeRenovationFaqs },
     '/services/basement-development': { name: 'Basement Development', faqs: basementDevelopmentFaqs },
     '/services/garages': { name: 'Detached Garages', faqs: detachedGarageFaqs },
+    '/services/landscaping': { name: 'Landscaping & Outdoor Living', faqs: landscapingFaqs },
   };
 
   for (const route of publicRoutes) {

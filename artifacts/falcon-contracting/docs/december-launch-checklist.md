@@ -111,4 +111,14 @@ Netlify's current documentation says Forms are free and unlimited on credit-base
 - Hero, process, and closing estimate buttons link to the central homepage form with editable **Detached Garages** category preselection (`/?category=Detached%20Garages#estimate`), preserving originating page and campaign attribution without emitting premature lead events.
 - Three existing actual Falcon garage project WebP photographs are used; review photo selection, crops, Calgary permit/code statements, and the minimum three-year workmanship warranty terms with the owner before publishing.
 
+## Landscaping & Outdoor Living division overview: final Template B brief
+
+- The December 4 Landscaping & Outdoor Living brief supplies the nine-section Template B design, completing all four division overview pages. It is implemented at the existing `/services/landscaping` URL (and `/landscaping-service`).
+- To prevent the Complete Landscaping CTA from looping back to the overview, the existing detailed landscaping content is preserved at `/services/complete-landscaping` (mirroring `/services/full-home-renovations`) and included in both HTML and XML sitemaps. Review this URL mapping with the owner.
+- The five service sections link to Deck Construction (`/services/deck-building`), Fence Construction (`/services/fence-installations`), Patios & Paving Stones (`/services/paving-stones`), Retaining Walls (`/services/retaining-walls`), and Complete Landscaping (`/services/complete-landscaping`).
+- SEO title (`Landscaping & Outdoor Living Calgary | Falcon Contracting Inc.`), meta description, canonical URL, BreadcrumbList, Service schema, and FAQPage schema (all ten FAQs in crawlable static HTML) are implemented and verified.
+- Hero, process, and closing estimate buttons link to the central homepage form with editable **Landscaping & Outdoor Living** category preselection (`/?category=Landscaping%20%26%20Outdoor%20Living#estimate`), preserving originating page and campaign attribution without emitting premature lead events.
+- Six existing actual Falcon outdoor project WebP photographs are used (Retaining Walls uses the closest existing timber garden retaining-wall photo in the library; confirm if a dedicated concrete block wall photo should be swapped in). Confirm expanded copy and capabilities (including cedar fencing, paving stone driveways, timber walls, planting, and irrigation), Calgary municipal requirements, and warranty exclusions for living materials and natural movement before publishing.
+
+
 

@@ -42,6 +42,8 @@ import BasementDevelopmentPage from '@/pages/basement-development';
 import { basementDevelopmentFaqs } from '@/data/basementDevelopment';
 import DetachedGaragesPage from '@/pages/detached-garages';
 import { detachedGarageFaqs } from '@/data/detachedGarages';
+import LandscapingOutdoorLivingPage from '@/pages/landscaping-outdoor-living';
+import { landscapingFaqs } from '@/data/landscapingOutdoorLiving';
 import SitemapPage, { type SitemapGroup } from '@/pages/sitemap';
 import { ThankYou } from '@/components/thank-you';
 
@@ -126,6 +128,7 @@ const primaryServices = [
       { slug: 'paving-stones', title: 'Paving stones', short: 'Carefully prepared patios and walkways with a clean, lasting finish.', number: '04.2' },
       { slug: 'fence-installations', title: 'Fence installations', short: 'Straight, durable fencing that improves privacy and defines the property.', number: '04.3' },
       { slug: 'deck-building', title: 'Deck building', short: 'Outdoor living spaces built for gathering, access, and long-term use.', number: '04.4' },
+      { slug: 'complete-landscaping', title: 'Complete landscaping', short: 'Coordinated yard transformations combining soft landscaping, hardscaping, grading and outdoor construction.', number: '04.5' },
     ],
   },
 ].sort((a, b) => {
@@ -375,7 +378,8 @@ export const serviceSeo: Record<string, { title: string; canonical: string; desc
   'garage-flooring': { title: 'Epoxy Garage Flooring Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/garage-flooring' },
   'accessory-residential-buildings': { title: 'Accessory Residential Buildings Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/accessory-residential-buildings' },
   'kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
-  landscaping: { title: 'Landscaping Construction in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/landscaping' },
+  landscaping: { title: 'Landscaping & Outdoor Living Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/landscaping', description: 'Professional landscaping in Calgary, including custom decks, fences, paving stone patios, retaining walls and complete landscaping. Get a free estimate.' },
+  'complete-landscaping': { title: 'Complete Landscaping Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/complete-landscaping', description: 'Plan a coordinated Calgary yard transformation combining soft landscaping, hardscaping, grading, sod, artificial grass and outdoor construction.' },
   'retaining-walls': { title: 'Retaining Wall Builders Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/retaining-walls' },
   'paving-stones': { title: 'Paving Stone Installation Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/paving-stones' },
   'fence-installations': { title: 'Fence Installation in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/fence-installations' },
@@ -504,6 +508,12 @@ serviceContent['full-home-renovations'] = {
   seo: serviceSeo['full-home-renovations'],
 };
 
+// Preserve the existing detailed landscaping content behind the overview's Complete Landscaping CTA.
+serviceContent['complete-landscaping'] = {
+  ...serviceContent['landscaping'],
+  seo: serviceSeo['complete-landscaping'],
+};
+
 const galleryItems = [
   { image: falconKitchen, width: 1360, height: 612, category: 'Kitchens', label: 'Kitchens · Calgary area', title: 'A kitchen made for the everyday.', caption: 'Scope: kitchen renovation. Design challenge: coordinate an inviting work zone with storage and durable finishes. Materials shown: white cabinetry, light counters and stainless appliances. Location: Calgary area.', alt: 'Completed Calgary-area kitchen renovation with white cabinets, counters and stainless steel appliances.' },
   { image: falconLivingRoom, width: 768, height: 1020, category: 'Framing & renovations', label: 'Framing & renovations · Calgary area', title: 'Room to gather, room to live.', caption: 'Scope: main living-space renovation. Design challenge: connect living and dining areas while keeping the room comfortable for daily use. Finishes shown: fireplace surround, warm flooring and neutral surfaces. Location: Calgary area.', alt: 'Open-concept living and dining room renovation with a fireplace, seating and warm wood floors.' },
@@ -531,6 +541,7 @@ function getImageDimensions(image: string) {
 
 function getServiceProjectSlides(slug: string): ProjectSlide[] {
   if (slug === 'full-home-renovations') slug = 'home-renovations';
+  if (slug === 'complete-landscaping') slug = 'landscaping';
   if (slug === 'garage-flooring') return [];
   const extras: Record<string, ProjectSlide[]> = {
     'home-renovations': [...renovationProjectPhotos, ...kitchenProjectPhotos, ...bathroomProjectPhotos],
@@ -586,7 +597,7 @@ export const pageMeta: Record<string, { title: string; description: string; cano
   '/services/home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting Inc.', description: 'Professional home renovations in Calgary, including kitchens, bathrooms, full home renovations, structural modifications and additions. Get your free estimate.', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
   '/services/kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', description: 'Plan Calgary kitchen and bathroom renovations around layouts, cabinetry, countertops, tile, fixtures, lighting and practical storage upgrades.', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
   '/services/garages': { title: 'Detached Garage Builders Calgary | Falcon Contracting Inc.', description: 'Professional detached garage construction and finishing in Calgary. Custom garages, insulation, drywall and interior upgrades. Get a free estimate.', canonical: 'https://falconcontractinginc.com/services/garages' },
-  '/services/landscaping': { title: 'Landscaping Construction in Calgary | Falcon Contracting', description: 'Complete your Calgary property with practical landscaping construction, outdoor spaces, hard-working surfaces and details built for local seasons.', canonical: 'https://falconcontractinginc.com/services/landscaping' },
+  '/services/landscaping': { title: 'Landscaping & Outdoor Living Calgary | Falcon Contracting Inc.', description: 'Professional landscaping in Calgary, including custom decks, fences, paving stone patios, retaining walls and complete landscaping. Get a free estimate.', canonical: 'https://falconcontractinginc.com/services/landscaping' },
   '/services/framing': { title: 'Framing Contractor Calgary | Falcon Contracting', description: 'Start your residential construction project with accurate, dependable framing for basements, suites, renovations and additions in Calgary.', canonical: 'https://falconcontractinginc.com/services/framing' },
   '/services/roofing': { title: 'Roofing Contractor Calgary | Falcon Contracting', description: 'Protect your Calgary home with dependable residential roofing work, clear scope and careful installation from Falcon Contracting.', canonical: 'https://falconcontractinginc.com/services/roofing' },
   '/blog': { title: 'Calgary Home Renovation Ideas Blog | Falcon Contracting', description: 'Read practical Calgary renovation advice about basement costs, secondary suites, structural walls, kitchens and roof damage after hail.', canonical: 'https://falconcontractinginc.com/blog' },
@@ -966,6 +977,15 @@ function DetachedGarages() {
     <>
       <Seo {...pageMeta['/services/garages']} schemaType="service" serviceName="Detached Garages" faqs={detachedGarageFaqs} />
       <DetachedGaragesPage />
+    </>
+  );
+}
+
+function LandscapingOutdoorLiving() {
+  return (
+    <>
+      <Seo {...pageMeta['/services/landscaping']} schemaType="service" serviceName="Landscaping & Outdoor Living" faqs={landscapingFaqs} />
+      <LandscapingOutdoorLivingPage />
     </>
   );
 }
@@ -1498,7 +1518,8 @@ function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
         <Route path="/services/full-home-renovations"><ServicePage slug="full-home-renovations" /></Route>
         <Route path="/services/kitchens-bathrooms"><ServicePage slug="kitchens-bathrooms" /></Route>
         <Route path="/services/garages" component={DetachedGarages} />
-        <Route path="/services/landscaping"><ServicePage slug="landscaping" /></Route>
+        <Route path="/services/landscaping" component={LandscapingOutdoorLiving} />
+        <Route path="/services/complete-landscaping"><ServicePage slug="complete-landscaping" /></Route>
         <Route path="/services/framing"><ServicePage slug="framing" /></Route>
         <Route path="/services/roofing"><ServicePage slug="roofing" /></Route>
         <Route path="/blog" component={Blog} />
@@ -1519,7 +1540,7 @@ function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
         <Route path="/basement-renovation-design-ideas-calgary"><GuidePage slug="basement-renovation-design-ideas-calgary" /></Route>
         <Route path="/basement-development-cost-in-calgary"><GuidePage slug="basement-development-cost-in-calgary" /></Route>
         <Route path="/renovation" component={HomeRenovations} />
-        <Route path="/landscaping-service"><ServicePage slug="landscaping" /></Route>
+        <Route path="/landscaping-service" component={LandscapingOutdoorLiving} />
         <Route path="/detached-garage-calgary" component={DetachedGarages} />
         <Route path="/contact-us" component={Contact} />
         <Route path="/projects" component={Gallery} />
