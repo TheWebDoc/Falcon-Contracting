@@ -53,3 +53,4 @@ Thumbs.db
 
 # Downloadable static-site build archives.
 /exports/
+/generated-artifacts/

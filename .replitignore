@@ -9,3 +9,4 @@
 
 # Downloadable build archives are not application files.
 /exports/
+/generated-artifacts/
