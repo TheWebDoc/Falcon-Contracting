@@ -90,10 +90,10 @@ export default function HomePage() {
             </div>
           </div>
           {/* Trust strip — owner-provided claims; launch hold point pending verification. */}
-          <div className="border-t border-[hsl(var(--primary)/.4)] bg-[hsl(0_0%_5%)]">
+          <div className="border-t border-[hsl(var(--paper-line))] bg-[hsl(var(--paper))]">
             <ul className="container-wide grid grid-cols-2 lg:grid-cols-4" data-testid="list-trust-indicators">
               {trust.map(({ icon: Icon, label }, i) => (
-                <li key={label} className={`flex items-center gap-3 px-2 py-5 sm:px-5 ${i % 2 === 1 ? 'border-l border-[hsl(0_0%_16%)]' : ''} ${i === 2 ? 'lg:border-l' : ''} ${i > 1 ? 'border-t border-[hsl(0_0%_16%)] lg:border-t-0' : ''}`}>
+                <li key={label} className={`flex items-center gap-3 px-2 py-5 sm:px-5 ${i % 2 === 1 ? 'border-l border-[hsl(var(--paper-line))]' : ''} ${i === 2 ? 'lg:border-l' : ''} ${i > 1 ? 'border-t border-[hsl(var(--paper-line))] lg:border-t-0' : ''}`}>
                   <Icon size={22} className="shrink-0 text-[hsl(var(--primary))]" aria-hidden="true" />
                   <span className="text-[13px] font-bold leading-tight sm:text-sm">{label}</span>
                 </li>

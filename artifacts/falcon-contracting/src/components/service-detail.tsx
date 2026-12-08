@@ -204,7 +204,7 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
           style={{ objectPosition: data.hero.photo.position ?? '50% 50%' }}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-black/70" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/35 to-black/50" aria-hidden="true" />
         <div className="container-wide relative z-10 py-14 md:py-20">
           <nav aria-label="Breadcrumb" className="mb-10 flex justify-center">
             <ol className="flex flex-wrap items-center justify-center gap-2 text-xs text-white/75">
@@ -287,14 +287,14 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
       </section>
 
       {/* 03 — OUR PAST PROJECTS */}
-      <section id="past-projects" className="scroll-mt-24 border-t border-white/10 bg-[hsl(var(--charcoal))] py-16 text-white md:py-24" aria-labelledby="past-projects-heading">
+      <section id="past-projects" className="scroll-mt-24 border-t border-[hsl(var(--paper-line))] bg-[hsl(var(--paper-grey))] py-16 text-[hsl(var(--ink))] md:py-24" aria-labelledby="past-projects-heading">
         <div className="container-wide">
           <div className="mx-auto max-w-3xl text-center">
             <p className="f-kicker">{data.projects.kicker}</p>
             <h2 id="past-projects-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
               {data.projects.title}
             </h2>
-            <p className="mt-4 text-[15px] leading-7 text-white/78">{data.projects.intro}</p>
+            <p className="mt-4 text-[15px] leading-7 text-[hsl(var(--ink-soft))]">{data.projects.intro}</p>
           </div>
 
           {photos.length > 0 && (
@@ -304,7 +304,7 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
                 aria-roledescription="carousel"
                 aria-label={`${data.serviceName} project photos`}
                 tabIndex={multiple ? 0 : undefined}
-                className="relative overflow-hidden border border-white/15 bg-black/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(var(--primary))]"
+                className="relative overflow-hidden border border-[hsl(var(--paper-line))] bg-black/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(var(--primary))]"
                 style={{ touchAction: 'pan-y pinch-zoom' }}
                 onKeyDown={(event) => {
                   if (!multiple) return;
@@ -361,7 +361,7 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
                           </span>
                         </button>
                       </div>
-                      <figcaption className="border-t border-white/10 bg-[hsl(var(--charcoal-soft))] px-5 py-4 text-sm leading-6 text-white/80">
+                      <figcaption className="border-t border-[hsl(var(--paper-line))] bg-[hsl(var(--paper))] px-5 py-4 text-sm leading-6 text-[hsl(var(--ink-soft))]">
                         {photo.caption}
                       </figcaption>
                     </figure>

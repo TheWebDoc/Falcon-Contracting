@@ -272,32 +272,32 @@ export default function OurProjectsPage({ seoNode }: { seoNode?: React.ReactNode
         {/* 01 — COMPACT TEXT-ONLY HERO */}
         <section
           aria-labelledby="our-projects-heading"
-          className="bg-[#161719] px-4 py-10 text-center text-white md:flex md:min-h-[250px] md:items-center md:py-12"
+          className="bg-[hsl(var(--paper-grey))] px-4 py-10 text-center text-[hsl(var(--ink))] md:flex md:min-h-[250px] md:items-center md:py-12"
         >
           <div className="container-wide mx-auto max-w-3xl">
-            <nav aria-label="Breadcrumb" className="mb-3 flex items-center justify-center gap-2 text-xs text-white/70">
+            <nav aria-label="Breadcrumb" className="mb-3 flex items-center justify-center gap-2 text-xs text-[hsl(var(--ink-soft))]">
               <Link href="/" className="transition-colors hover:text-[hsl(var(--primary))]">
                 Home
               </Link>
               <span aria-hidden="true">/</span>
-              <span aria-current="page" className="font-medium text-[hsl(var(--primary))]">
+              <span aria-current="page" className="font-medium text-[hsl(var(--gold-ink))]">
                 Our Projects
               </span>
             </nav>
 
-            <p className="font-mono-brand text-[11px] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--primary))]">
+            <p className="font-mono-brand text-[11px] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--gold-ink))]">
               OUR WORK SPEAKS FOR ITSELF
             </p>
             <h1
               id="our-projects-heading"
-              className="mt-2 font-display text-[32px] font-bold leading-tight tracking-tight text-white sm:text-[36px] md:text-[48px]"
+              className="mt-2 font-display text-[32px] font-bold leading-tight tracking-tight text-[hsl(var(--ink))] sm:text-[36px] md:text-[48px]"
             >
               Our Projects
             </h1>
-            <p className="mt-2 text-base font-medium text-[hsl(var(--primary))] md:text-lg">
+            <p className="mt-2 text-base font-medium text-[hsl(var(--gold-ink))] md:text-lg">
               Built with Precision. Designed to Last.
             </p>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/80 md:text-[15px]">
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[hsl(var(--ink-soft))] md:text-[15px]">
               Explore our portfolio of home renovations, basement developments, detached garages and outdoor living
               projects across Calgary. Discover the quality, craftsmanship and attention to detail behind every Falcon
               transformation.
