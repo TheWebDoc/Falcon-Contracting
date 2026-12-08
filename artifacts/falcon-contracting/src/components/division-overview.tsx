@@ -20,6 +20,13 @@ export function DivisionOverview({ data }: { data: DivisionOverviewData }) {
   };
 
   const { hero } = data;
+  const desktopCols: Record<number, string> = {
+    2: 'lg:grid-cols-2',
+    3: 'lg:grid-cols-3',
+    4: 'lg:grid-cols-4',
+    5: 'lg:grid-cols-5',
+  };
+  const navColsClass = desktopCols[data.services.length] ?? 'lg:grid-cols-3';
   return (
     <>
       {/* 01 HERO */}
@@ -50,8 +57,8 @@ export function DivisionOverview({ data }: { data: DivisionOverviewData }) {
             </div>
           </div>
 
-          <nav aria-label="Jump to a renovation service" className="mt-12 lg:mt-16">
-            <ul className="grid grid-cols-2 border-t border-[hsl(var(--primary)/.4)] lg:grid-cols-5">
+          <nav aria-label={hero.navAriaLabel ?? 'Jump to a service'} className="mt-12 lg:mt-16">
+            <ul className={`grid grid-cols-2 border-t border-[hsl(var(--primary)/.4)] ${navColsClass}`}>
               {data.services.map(({ anchor, navLabel, navIcon: Icon }, i) => (
                 <li key={anchor} className={i === data.services.length - 1 && data.services.length % 2 === 1 ? 'col-span-2 flex justify-center lg:col-span-1 lg:block' : ''}>
                   <a href={`#${anchor}`} onClick={(e) => jump(e, anchor)} className="f-focus group flex h-full flex-col items-center gap-3 px-3 py-6 text-center lg:py-7" data-testid={`link-division-jump-${anchor}`}>
@@ -91,6 +98,7 @@ export function DivisionOverview({ data }: { data: DivisionOverviewData }) {
             ))}
           </ol>
           <div className="mt-14 text-center">
+            {data.process.closingLine && <p className="mb-5 font-display text-xl font-extrabold text-[hsl(42_20%_96%)]">{data.process.closingLine}</p>}
             <EstimateLink href={estimate} location={`${t}_process`} className="f-btn f-btn-gold w-full sm:w-auto" testId="button-division-process-estimate">{data.process.cta} <ArrowRight size={15} /></EstimateLink>
           </div>
         </div>

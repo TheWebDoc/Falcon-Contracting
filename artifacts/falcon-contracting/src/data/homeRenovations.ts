@@ -23,9 +23,9 @@ export type ProcessStep = { title: string; body: string; icon: LucideIcon };
 
 export type DivisionOverviewData = {
   breadcrumb: { label: string; href?: string }[];
-  hero: { kicker: string; title: string; paragraphs: string[]; cta: string; photo: DivisionPhoto };
+  hero: { kicker: string; title: string; paragraphs: string[]; cta: string; navAriaLabel?: string; photo: DivisionPhoto };
   services: DivisionService[];
-  process: { anchor: string; kicker: string; title: string; intro: string; steps: ProcessStep[]; cta: string };
+  process: { anchor: string; kicker: string; title: string; intro: string; steps: ProcessStep[]; closingLine?: string; cta: string };
   faq: { anchor: string; kicker: string; title: string; intro: string; items: FaqItem[]; closingTitle: string; closingBody: string; cta: string };
   closing: { anchor: string; kicker: string; title: string; paragraphs: string[]; primary: string; secondary: string };
   estimatePreselect: { category: string };
@@ -55,6 +55,7 @@ export const homeRenovationsOverview: DivisionOverviewData = {
       'With quality craftsmanship and professional project management, we bring your renovation plans to life from initial consultation to final completion.',
     ],
     cta: 'Get a Free Estimate',
+    navAriaLabel: 'Jump to a renovation service',
     photo: { src: photoHeroKitchen, alt: 'Renovated Calgary kitchen by Falcon Contracting with a large island, grey shaker cabinets and stainless steel appliances.', width: 1800, height: 1013 },
   },
   services: [

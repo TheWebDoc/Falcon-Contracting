@@ -38,6 +38,10 @@ import AboutPage from '@/pages/about';
 import ServicesPage from '@/pages/services';
 import HomeRenovationsPage from '@/pages/home-renovations';
 import { homeRenovationFaqs } from '@/data/homeRenovations';
+import BasementDevelopmentPage from '@/pages/basement-development';
+import { basementDevelopmentFaqs } from '@/data/basementDevelopment';
+import DetachedGaragesPage from '@/pages/detached-garages';
+import { detachedGarageFaqs } from '@/data/detachedGarages';
 import SitemapPage, { type SitemapGroup } from '@/pages/sitemap';
 import { ThankYou } from '@/components/thank-you';
 
@@ -361,11 +365,11 @@ export const serviceSeo: Record<string, { title: string; canonical: string; desc
   'load-bearing-wall-removal': { title: 'Load-Bearing Wall Removal Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/load-bearing-wall-removal' },
   'bathroom-renovations': { title: 'Bathroom Renovation Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/bathroom-renovations' },
   'home-additions': { title: 'Home Addition Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/home-additions' },
-  'basement-development': { title: 'Basement Development Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-development' },
+  'basement-development': { title: 'Basement Development Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/basement-development', description: 'Professional basement development in Calgary, including basement finishing, renovations and legal secondary suites. Request your free estimate today.' },
   'basement-finishing': { title: 'Calgary Basement Finishing Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-finishing' },
   'secondary-suites': { title: 'Secondary Suite Builders in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
   'basement-renovations': { title: 'Basement Renovations in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-renovations' },
-  garages: { title: 'Garage Construction in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garages' },
+  garages: { title: 'Detached Garage Builders Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/garages', description: 'Professional detached garage construction and finishing in Calgary. Custom garages, insulation, drywall and interior upgrades. Get a free estimate.' },
   'detached-garage-builds': { title: 'Detached Garage Builds Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/detached-garage-builds' },
   'garage-renovations': { title: 'Custom Garage Renovations in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garage-renovations' },
   'garage-flooring': { title: 'Epoxy Garage Flooring Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/garage-flooring' },
@@ -577,11 +581,11 @@ export const posts = [averageBasementCostArticle, accessibleBasementArticle, hom
 
 export const pageMeta: Record<string, { title: string; description: string; canonical?: string }> = {
   '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.', canonical: 'https://falconcontractinginc.com/' },
-  '/services/basement-development': { title: 'Basement Development Services Calgary | Falcon Contracting', description: 'Plan and build a more useful Calgary basement with Falcon Contracting, from layout and framing through finishing details and final cleanup.', canonical: 'https://falconcontractinginc.com/services/basement-development' },
+  '/services/basement-development': { title: 'Basement Development Calgary | Falcon Contracting Inc.', description: 'Professional basement development in Calgary, including basement finishing, renovations and legal secondary suites. Request your free estimate today.', canonical: 'https://falconcontractinginc.com/services/basement-development' },
   '/services/secondary-suites': { title: 'Secondary Suites Calgary | Falcon Contracting', description: 'Build a thoughtful secondary suite in Calgary with practical layouts, durable finishes and a clear residential construction process.', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
   '/services/home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting Inc.', description: 'Professional home renovations in Calgary, including kitchens, bathrooms, full home renovations, structural modifications and additions. Get your free estimate.', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
   '/services/kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', description: 'Plan Calgary kitchen and bathroom renovations around layouts, cabinetry, countertops, tile, fixtures, lighting and practical storage upgrades.', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
-  '/services/garages': { title: 'Garage Construction in Calgary | Falcon Contracting', description: 'Add useful, durable garage space to your Calgary property with a construction approach shaped around storage, access and everyday use.', canonical: 'https://falconcontractinginc.com/services/garages' },
+  '/services/garages': { title: 'Detached Garage Builders Calgary | Falcon Contracting Inc.', description: 'Professional detached garage construction and finishing in Calgary. Custom garages, insulation, drywall and interior upgrades. Get a free estimate.', canonical: 'https://falconcontractinginc.com/services/garages' },
   '/services/landscaping': { title: 'Landscaping Construction in Calgary | Falcon Contracting', description: 'Complete your Calgary property with practical landscaping construction, outdoor spaces, hard-working surfaces and details built for local seasons.', canonical: 'https://falconcontractinginc.com/services/landscaping' },
   '/services/framing': { title: 'Framing Contractor Calgary | Falcon Contracting', description: 'Start your residential construction project with accurate, dependable framing for basements, suites, renovations and additions in Calgary.', canonical: 'https://falconcontractinginc.com/services/framing' },
   '/services/roofing': { title: 'Roofing Contractor Calgary | Falcon Contracting', description: 'Protect your Calgary home with dependable residential roofing work, clear scope and careful installation from Falcon Contracting.', canonical: 'https://falconcontractinginc.com/services/roofing' },
@@ -944,6 +948,24 @@ function HomeRenovations() {
     <>
       <Seo {...pageMeta['/services/home-renovations']} schemaType="service" serviceName="Home Renovations" faqs={homeRenovationFaqs} />
       <HomeRenovationsPage />
+    </>
+  );
+}
+
+function BasementDevelopment() {
+  return (
+    <>
+      <Seo {...pageMeta['/services/basement-development']} schemaType="service" serviceName="Basement Development" faqs={basementDevelopmentFaqs} />
+      <BasementDevelopmentPage />
+    </>
+  );
+}
+
+function DetachedGarages() {
+  return (
+    <>
+      <Seo {...pageMeta['/services/garages']} schemaType="service" serviceName="Detached Garages" faqs={detachedGarageFaqs} />
+      <DetachedGaragesPage />
     </>
   );
 }
@@ -1470,12 +1492,12 @@ function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
         <Route path="/services" component={Services} />
         <Route path="/thank-you" component={ThankYou} />
         <Route path="/sitemap" component={HtmlSitemap} />
-        <Route path="/services/basement-development"><ServicePage slug="basement-development" /></Route>
+        <Route path="/services/basement-development" component={BasementDevelopment} />
         <Route path="/services/secondary-suites"><ServicePage slug="secondary-suites" /></Route>
         <Route path="/services/home-renovations" component={HomeRenovations} />
         <Route path="/services/full-home-renovations"><ServicePage slug="full-home-renovations" /></Route>
         <Route path="/services/kitchens-bathrooms"><ServicePage slug="kitchens-bathrooms" /></Route>
-        <Route path="/services/garages"><ServicePage slug="garages" /></Route>
+        <Route path="/services/garages" component={DetachedGarages} />
         <Route path="/services/landscaping"><ServicePage slug="landscaping" /></Route>
         <Route path="/services/framing"><ServicePage slug="framing" /></Route>
         <Route path="/services/roofing"><ServicePage slug="roofing" /></Route>
@@ -1498,12 +1520,12 @@ function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
         <Route path="/basement-development-cost-in-calgary"><GuidePage slug="basement-development-cost-in-calgary" /></Route>
         <Route path="/renovation" component={HomeRenovations} />
         <Route path="/landscaping-service"><ServicePage slug="landscaping" /></Route>
-        <Route path="/detached-garage-calgary"><ServicePage slug="garages" /></Route>
+        <Route path="/detached-garage-calgary" component={DetachedGarages} />
         <Route path="/contact-us" component={Contact} />
         <Route path="/projects" component={Gallery} />
         <Route path="/portfolio/kitchen-renovation"><ServicePage slug="kitchen-renovations" /></Route>
         <Route path="/portfolio/house-addition"><ServicePage slug="home-additions" /></Route>
-        <Route path="/portfolio/basement-development"><ServicePage slug="basement-development" /></Route>
+        <Route path="/portfolio/basement-development" component={BasementDevelopment} />
         <Route path="/portfolio/load-bearing-wall-removal"><ServicePage slug="load-bearing-wall-removal" /></Route>
         <Route path="/portfolio/bathroom-renovation"><ServicePage slug="bathroom-renovations" /></Route>
         <Route path="/portfolio/paving-stone"><ServicePage slug="paving-stones" /></Route>

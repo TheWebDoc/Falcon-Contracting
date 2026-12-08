@@ -20,6 +20,13 @@ try {
   const { legacyArticleBodies } = await vite.ssrLoadModule('/src/data/legacyArticleBodies.ts');
   const { homeFaqs, servicesFaqs } = await vite.ssrLoadModule('/src/data/pageFaqs.ts');
   const { homeRenovationFaqs } = await vite.ssrLoadModule('/src/data/homeRenovations.ts');
+  const { basementDevelopmentFaqs } = await vite.ssrLoadModule('/src/data/basementDevelopment.ts');
+  const { detachedGarageFaqs } = await vite.ssrLoadModule('/src/data/detachedGarages.ts');
+  const divisionOverviews = {
+    '/services/home-renovations': { name: 'Home Renovations', faqs: homeRenovationFaqs },
+    '/services/basement-development': { name: 'Basement Development', faqs: basementDevelopmentFaqs },
+    '/services/garages': { name: 'Detached Garages', faqs: detachedGarageFaqs },
+  };
 
   for (const route of publicRoutes) {
     const seo = seoForPath(route);
@@ -44,8 +51,8 @@ try {
     if (route === '/thank-you') {
       page = page.replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />');
     }
-    const isRenovationOverview = route === '/services/home-renovations';
-    const faqs = route === '/' ? homeFaqs : route === '/services' ? servicesFaqs : isRenovationOverview ? homeRenovationFaqs : [];
+    const division = divisionOverviews[route];
+    const faqs = route === '/' ? homeFaqs : route === '/services' ? servicesFaqs : division ? division.faqs : [];
     if (faqs.length) {
       page = page.replace(/(<script id="falcon-jsonld" type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_match, opening, json, closing) => {
         const business = JSON.parse(json);
@@ -54,13 +61,13 @@ try {
           '@context': 'https://schema.org',
           '@graph': [
             business,
-            ...(isRenovationOverview ? [
+            ...(division ? [
               { '@type': 'BreadcrumbList', itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
                 { '@type': 'ListItem', position: 2, name: 'Services', item: `${siteOrigin}/services` },
-                { '@type': 'ListItem', position: 3, name: 'Home Renovations', item: pageUrl },
+                { '@type': 'ListItem', position: 3, name: division.name, item: pageUrl },
               ] },
-              { '@type': 'Service', name: 'Home Renovations', description: seo.description, url: pageUrl, areaServed: 'Calgary', provider: { '@type': 'GeneralContractor', name: 'Falcon Contracting Inc.', url: `${siteOrigin}/` } },
+              { '@type': 'Service', name: division.name, description: seo.description, url: pageUrl, areaServed: 'Calgary', provider: { '@type': 'GeneralContractor', name: 'Falcon Contracting Inc.', url: `${siteOrigin}/` } },
             ] : []),
             { '@type': 'FAQPage', '@id': `${pageUrl}#faq`, mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
           ],

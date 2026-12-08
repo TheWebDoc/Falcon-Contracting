@@ -92,3 +92,23 @@ Netlify's current documentation says Forms are free and unlimited on credit-base
 - The browser journey passed at desktop (1440), tablet (820) and mobile (402) widths: no horizontal overflow, correct image/content ordering, mobile capability and button layouts, working keyboard anchor navigation below the sticky header, all five service destinations, and multi-open FAQs with labelled controls/panels.
 - The process estimate button was exercised end-to-end to the central form: category preselection remained editable, Specific Service remained blank, source page and campaign attribution were retained, and no successful-lead event was emitted. The other two overview estimate buttons share the same component and destination and were checked statically rather than clicked separately.
 - Reduced-motion handling was checked in source, not successfully emulated in the browser. Accessibility checks covered semantics, focus, labels, keyboard interaction and contrast-safe FAQ text; they are not a real screen-reader certification. Live form submission, email delivery and advertising-platform deduplication remain unverified as described above.
+
+## Basement Development division overview: subsequent brief
+
+- The December 4 Basement Development brief supplies the seven-section Template B design. It is implemented at the existing `/services/basement-development` URL (and `/portfolio/basement-development`); the remaining two division pages (Detached Garages and Landscaping & Outdoor Living) await their own briefs and have not been restyled.
+- The reusable division layout now supports dynamic desktop column counts for the hero service navigation (three equal columns on desktop, two columns with the third centered on mobile), with smooth anchor scrolling below the sticky header and accessible labels.
+- The three service sections link to the preserved existing service URLs: Basement Finishing (`/services/basement-finishing`), Basement Renovations (`/services/basement-renovations`), and Legal Secondary Suites (`/services/secondary-suites`).
+- SEO title (`Basement Development Calgary | Falcon Contracting Inc.`), meta description, canonical URL, BreadcrumbList, Service schema, and FAQPage schema (all ten FAQs in crawlable static HTML) are implemented and verified.
+- Hero, process, and closing estimate buttons link to the central homepage form with editable **Basement Development** category preselection (`/?category=Basement%20Development#estimate`), preserving originating page and campaign attribution without emitting premature lead events.
+- Four existing actual Falcon basement/suite project WebP photographs are used; review photo selection, crops, permit/code statements, and the minimum three-year workmanship warranty terms with the owner before publishing.
+
+## Detached Garages division overview: subsequent brief
+
+- The December 4 Detached Garages brief supplies the six-section Template B design. It is implemented at the existing `/services/garages` URL (and `/detached-garage-calgary`); the final division page (Landscaping & Outdoor Living) awaits its own brief and has not been restyled.
+- The hero displays two equal gold icon jump links in a single row on both desktop and mobile, smooth-scrolling below the sticky header to Detached Garage Construction (`#detached-garage-construction`) and Garage Finishing (`#garage-finishing`).
+- The two service sections link to the preserved existing service URLs: Detached Garage Construction (`/services/detached-garage-builds`) and Garage Finishing (`/services/garage-renovations`).
+- SEO title (`Detached Garage Builders Calgary | Falcon Contracting Inc.`), meta description, canonical URL, BreadcrumbList, Service schema, and FAQPage schema (all ten FAQs in crawlable static HTML) are implemented and verified.
+- Hero, process, and closing estimate buttons link to the central homepage form with editable **Detached Garages** category preselection (`/?category=Detached%20Garages#estimate`), preserving originating page and campaign attribution without emitting premature lead events.
+- Three existing actual Falcon garage project WebP photographs are used; review photo selection, crops, Calgary permit/code statements, and the minimum three-year workmanship warranty terms with the owner before publishing.
+
+
