@@ -120,5 +120,48 @@ Netlify's current documentation says Forms are free and unlimited on credit-base
 - Hero, process, and closing estimate buttons link to the central homepage form with editable **Landscaping & Outdoor Living** category preselection (`/?category=Landscaping%20%26%20Outdoor%20Living#estimate`), preserving originating page and campaign attribution without emitting premature lead events.
 - Six existing actual Falcon outdoor project WebP photographs are used (Retaining Walls uses the closest existing timber garden retaining-wall photo in the library; confirm if a dedicated concrete block wall photo should be swapped in). Confirm expanded copy and capabilities (including cedar fencing, paving stone driveways, timber walls, planting, and irrigation), Calgary municipal requirements, and warranty exclusions for living materials and natural movement before publishing.
 
+## Home Renovations individual service pages (Template C)
+
+- All five Home Renovations individual service pages now use the standardized four-section Template C layout (Hero, Description & 10 Capabilities, Our Past Projects carousel with full-screen lightbox, and Get a Free Estimate CTA) with no process, FAQ, or review sections:
+  - Kitchen Renovations (`/services/kitchen-renovations`, alias `/portfolio/kitchen-renovation`)
+  - Bathroom Renovations (`/services/bathroom-renovations`, alias `/portfolio/bathroom-renovation`)
+  - Full Home Renovations (`/services/full-home-renovations`)
+  - Load-Bearing Wall Removal (`/services/load-bearing-wall-removal`, alias `/portfolio/load-bearing-wall-removal`)
+  - Home Additions (`/services/home-additions`, alias `/portfolio/house-addition`)
+- Every page has unique title, meta description, self-referencing canonical, unique actual project WebP Open Graph image, four-level `BreadcrumbList` (`Home / Services / Home Renovations / [Service]`), `Service` schema (`Calgary, Alberta, Canada`), and no `FAQPage` schema.
+- Both hero and closing estimate CTAs preselect **Home Renovations** and the specific service (`/?category=Home%20Renovations&service=...#estimate`), editable by the user, preserving attribution and UTM parameters.
+- Before publishing, confirm photo assignments/rights, advertised capabilities, contextual anchor links, and engineering/permit statements with the owner and SEO team.
+
+## Basement Development individual service pages (Template C)
+
+- All three Basement Development individual service pages now use the standardized four-section Template C layout (no process, FAQ, or review sections):
+  - Basement Finishing (`/services/basement-finishing`)
+  - Basement Renovations (`/services/basement-renovations`)
+  - Legal Secondary Suites (`/services/secondary-suites`)
+- Every page has unique title, meta description, self-referencing canonical, unique actual project WebP Open Graph image, four-level `BreadcrumbList` (`Home / Services / Basement Development / [Service]`), `Service` schema (`Calgary, Alberta, Canada`), and no `FAQPage` schema.
+- Both hero and closing estimate CTAs preselect **Basement Development** and the specific service (`/?category=Basement%20Development&service=...#estimate`), editable by the user, preserving attribution and UTM parameters.
+- Before publishing, confirm photo assignments/rights (including adding authentic before/after pairs for Basement Renovations or separate-entrance/egress photos for Legal Secondary Suites if available), advertised capabilities, current Calgary secondary-suite regulatory/permit requirements, and keyword differentiation with the owner and SEO team.
+
+## Detached Garages individual service pages (Template C) & Template B title revision
+
+- Updated the Detached Garages Overview (`/services/garages`) SEO title to `Detached Garages & Finishing Calgary | Falcon Contracting Inc.` to differentiate it from the construction page.
+- Both Detached Garages individual service pages now use the standardized four-section Template C layout (no process, FAQ, or review sections):
+  - Detached Garage Construction (`/services/detached-garage-builds`, alias `/portfolio/detached-garage-portfolio`) — SEO title `Detached Garage Builders Calgary | Falcon Contracting Inc.`
+  - Garage Finishing (`/services/garage-renovations`) — SEO title `Garage Finishing Calgary | Falcon Contracting Inc.`, positioned for both attached and detached residential garages
+- Every page has unique title, meta description, self-referencing canonical, unique actual project WebP Open Graph image, four-level `BreadcrumbList` (`Home / Services / Detached Garages / [Service]`), `Service` schema (`Calgary, Alberta, Canada`), and no `FAQPage` schema.
+- Both hero and closing estimate CTAs preselect **Detached Garages** and the specific service (`/?category=Detached%20Garages&service=...#estimate`), editable by the user, preserving attribution and UTM parameters.
+- Before publishing, confirm photo assignments/rights (Garage Finishing currently shows 2 existing interior photos — framing and taped drywall/shelving — until insulation, painting, heating, or epoxy floor photos are supplied), advertised capabilities, and keyword differentiation across all three garage pages with the owner and SEO team.
+
+## Our Projects page (`/gallery`, Phase 4)
+
+- Renamed and redesigned the Gallery page as **Our Projects** while preserving the existing `/gallery` URL (and `/projects` alias), standard header (`Our Projects` active), and standard footer.
+- Implemented compact dark charcoal text-only hero (`Home / Our Projects`, `OUR WORK SPEAKS FOR ITSELF`, `Our Projects`, `Built with Precision. Designed to Last.`, approved description), five main division filter controls (`All Projects`, `Home Renovations`, `Basement Development`, `Detached Garages`, `Landscaping & Outdoor Living`) with gold icons and mobile full-width All Projects + 2x2 grid, shareable `?category=...` query parameters with browser back/forward restoration, uniform 4/3/2-column 4:3 thumbnail grid with hover zoom & magnifying icon (no visible captions or project cards), 24-photo Load More batching, deduplicated multi-category catalog, accessible full-screen lightbox preserving original proportions with swipe/keyboard/focus/scroll restoration, and dark charcoal closing Estimate CTA with division-only preselection (no preselection on All Projects) and click-to-call phone link.
+- Added `CollectionPage` + `BreadcrumbList` JSON-LD structured data, representative actual Falcon project WebP `og:image`, and updated division/service `View Our Projects` / `View All Projects` links to preselect their corresponding main division.
+- **Gallery administration infrastructure pending owner decision**: the live site is currently a static Vite build on Netlify (`netlify.toml`) with no backend CMS or media server. Gallery photo data is structured in a CMS-ready module (`src/data/ourProjectsGallery.ts`); confirm the preferred administration approach (e.g., free Git-backed Decap/Sveltia CMS on Netlify vs. cloud media CMS) and any cost/access preferences before implementing the admin UI.
+
+
+
+
+
 
 

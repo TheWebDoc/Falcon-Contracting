@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import App, { businessName, guideContent, pageMeta, posts, serviceSeo, services } from './App';
+import App, { businessName, guideContent, pageMeta, posts, serviceSeo, services, templateCServices } from './App';
 import { articleSeoTitles } from './data/articleSeoTitles';
+import { ourProjectsGalleryOgImage } from './data/ourProjectsGallery';
 
 const siteOrigin = 'https://falconcontractinginc.com';
 
@@ -54,18 +55,33 @@ export function seoForPath(url: string) {
   const serviceSlug = canonicalPath.startsWith('/services/') ? canonicalPath.slice('/services/'.length) : '';
   const service = services.find((item) => item.slug === serviceSlug);
   const serviceMeta = serviceSeo[serviceSlug];
+  const templateC = templateCServices[serviceSlug];
   const result = canonicalPath === '/thank-you'
     ? { title: 'Thank You | Falcon Contracting Inc.', description: 'Contact Falcon Contracting about your home improvement project.', canonical: `${siteOrigin}/thank-you` }
     : guide
     ? { title: guide.title, description: guide.description, canonical: guide.canonical }
     : article
       ? { title: `${article.title} | Falcon Field Notes`, description: article.seoDescription, canonical: `${siteOrigin}/${article.slug}` }
-      : pageMeta[canonicalPath] ?? (service
+      : templateC
         ? {
-            title: serviceMeta?.title ?? `${service.title} Calgary | Falcon Contracting`,
-            description: service.short,
-            canonical: serviceMeta?.canonical ?? `${siteOrigin}${canonicalPath}`,
+            title: templateC.seo.title,
+            description: templateC.seo.description,
+            canonical: templateC.seo.canonical,
+            ogImage: templateC.hero.photo.src,
+            ogImageAlt: templateC.hero.photo.alt,
           }
-        : pageMeta['/']);
+        : canonicalPath === '/gallery'
+          ? {
+              ...pageMeta['/gallery'],
+              ogImage: ourProjectsGalleryOgImage.src,
+              ogImageAlt: ourProjectsGalleryOgImage.alt,
+            }
+          : pageMeta[canonicalPath] ?? (service
+          ? {
+              title: serviceMeta?.title ?? `${service.title} Calgary | Falcon Contracting`,
+              description: serviceMeta?.description ?? service.short,
+              canonical: serviceMeta?.canonical ?? `${siteOrigin}${canonicalPath}`,
+            }
+          : pageMeta['/']);
   return { ...result, title: (article && articleSeoTitles[article.slug]) || businessName(result.title), description: businessName(result.description) };
 }

@@ -42,7 +42,7 @@ for (const anchor of ['landscaping-process', 'landscaping-faqs', 'get-started'])
 
 assert(html.includes('Ready to Transform Your Outdoor Space?'));
 assert.equal((html.match(/href="\/\?category=Landscaping%20%26%20Outdoor%20Living#estimate"/g) || []).length, 3);
-assert(html.includes('href="/gallery"'));
+assert(html.includes('href="/gallery?category=landscaping"'));
 assert(html.includes('href="/contact"'));
 assert(html.includes('href="tel:+15874357321"'));
 assert(html.includes('href="mailto:info@falconcontractinginc.com"'));

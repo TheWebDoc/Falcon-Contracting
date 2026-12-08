@@ -17,6 +17,7 @@ const vite = await createServer({
 
 try {
   const { render, seoForPath, publicRoutes } = await vite.ssrLoadModule('/src/ssr.tsx');
+  const { templateCServices } = await vite.ssrLoadModule('/src/App.tsx');
   const { legacyArticleBodies } = await vite.ssrLoadModule('/src/data/legacyArticleBodies.ts');
   const { homeFaqs, servicesFaqs } = await vite.ssrLoadModule('/src/data/pageFaqs.ts');
   const { homeRenovationFaqs } = await vite.ssrLoadModule('/src/data/homeRenovations.ts');
@@ -50,12 +51,40 @@ try {
         return builtFile ? `/assets/${builtFile}` : sourceFile;
       });
 
+    const resolveBuiltAsset = (rawPath) => {
+      if (!rawPath) return null;
+      const match = rawPath.match(/\/@fs\/.*?\/attached_assets\/([^"/?]+)/) || rawPath.match(/\/([^/]+)$/);
+      if (!match) return null;
+      const sourceFile = match[1];
+      const sourceStem = sourceFile.replace(/\.[^.]+$/, '');
+      const builtFile = builtAssets.find((asset) => asset.startsWith(`${sourceStem}-`) || asset === sourceFile);
+      return builtFile ? `/assets/${builtFile}` : null;
+    };
+
+    if (seo.ogImage) {
+      const resolvedOgAsset = resolveBuiltAsset(seo.ogImage);
+      if (resolvedOgAsset) {
+        const ogImageUrl = `${siteOrigin}${resolvedOgAsset}`;
+        const ogImageAlt = (seo.ogImageAlt || 'Falcon Contracting Inc. — Calgary residential construction').replace(/"/g, '&quot;');
+        const ogImageType = resolvedOgAsset.endsWith('.webp') ? 'image/webp' : resolvedOgAsset.endsWith('.png') ? 'image/png' : 'image/jpeg';
+        page = page
+          .replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${ogImageUrl}" />`)
+          .replace(/<meta property="og:image:type" content="[^"]*" \/>/, `<meta property="og:image:type" content="${ogImageType}" />`)
+          .replace(/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${ogImageAlt}" />`)
+          .replace(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${ogImageUrl}" />`)
+          .replace(/<meta name="twitter:image:alt" content="[^"]*" \/>/, `<meta name="twitter:image:alt" content="${ogImageAlt}" />`);
+      }
+    }
+
     if (route === '/thank-you') {
       page = page.replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />');
     }
     const division = divisionOverviews[route];
+    const templateCSlug = route.startsWith('/services/') ? route.slice('/services/'.length) : '';
+    const templateC = templateCServices[templateCSlug];
+    const isGallery = route === '/gallery';
     const faqs = route === '/' ? homeFaqs : route === '/services' ? servicesFaqs : division ? division.faqs : [];
-    if (faqs.length) {
+    if (faqs.length || templateC || isGallery) {
       page = page.replace(/(<script id="falcon-jsonld" type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_match, opening, json, closing) => {
         const business = JSON.parse(json);
         delete business['@context'];
@@ -63,6 +92,13 @@ try {
           '@context': 'https://schema.org',
           '@graph': [
             business,
+            ...(isGallery ? [
+              { '@type': 'BreadcrumbList', itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
+                { '@type': 'ListItem', position: 2, name: 'Our Projects', item: `${siteOrigin}/gallery` },
+              ] },
+              { '@type': 'CollectionPage', name: 'Our Projects', description: seo.description, url: `${siteOrigin}/gallery`, about: { '@type': 'GeneralContractor', name: 'Falcon Contracting Inc.', url: `${siteOrigin}/`, areaServed: 'Calgary, Alberta, Canada' } },
+            ] : []),
             ...(division ? [
               { '@type': 'BreadcrumbList', itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
@@ -71,7 +107,18 @@ try {
               ] },
               { '@type': 'Service', name: division.name, description: seo.description, url: pageUrl, areaServed: 'Calgary', provider: { '@type': 'GeneralContractor', name: 'Falcon Contracting Inc.', url: `${siteOrigin}/` } },
             ] : []),
-            { '@type': 'FAQPage', '@id': `${pageUrl}#faq`, mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+            ...(templateC ? [
+              { '@type': 'BreadcrumbList', itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
+                { '@type': 'ListItem', position: 2, name: 'Services', item: `${siteOrigin}/services` },
+                { '@type': 'ListItem', position: 3, name: templateC.division.name, item: `${siteOrigin}${templateC.division.href}` },
+                { '@type': 'ListItem', position: 4, name: templateC.serviceName, item: pageUrl },
+              ] },
+              { '@type': 'Service', name: templateC.serviceName, description: seo.description, url: pageUrl, areaServed: 'Calgary, Alberta, Canada', provider: { '@type': 'GeneralContractor', name: 'Falcon Contracting Inc.', url: `${siteOrigin}/` } },
+            ] : []),
+            ...(faqs.length ? [
+              { '@type': 'FAQPage', '@id': `${pageUrl}#faq`, mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+            ] : []),
           ],
         };
         return `${opening}${JSON.stringify(structuredData).replace(/</g, '\\u003c')}${closing}`;

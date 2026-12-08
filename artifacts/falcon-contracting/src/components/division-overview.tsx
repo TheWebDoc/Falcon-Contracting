@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { EstimateLink, FaqAccordion, Kicker, Reveal, useHashScroll } from '@/components/falcon-ui';
 import { estimateHref } from '@/data/serviceHierarchy';
+import { galleryHrefForDivision } from '@/data/ourProjectsGallery';
 import type { DivisionOverviewData, DivisionService } from '@/data/homeRenovations';
 import { email, emailHref, phone, phoneHref, scrollToId, trackFalconEvent } from '@/lib/falcon';
 
@@ -132,7 +133,7 @@ export function DivisionOverview({ data }: { data: DivisionOverviewData }) {
           <p className="mt-4 text-[16px] leading-8 f-muted-dark">{data.closing.paragraphs[1]}</p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <EstimateLink href={estimate} location={`${t}_cta`} className="f-btn f-btn-gold w-full sm:w-auto" testId="button-division-cta-estimate">{data.closing.primary} <ArrowRight size={15} /></EstimateLink>
-            <Link href="/gallery" onClick={() => trackFalconEvent('portfolio_click', { location: `${t}_cta` })} className="f-btn f-btn-ghost w-full sm:w-auto" data-testid="link-division-cta-projects">{data.closing.secondary}</Link>
+            <Link href={galleryHrefForDivision(data.estimatePreselect.category)} onClick={() => trackFalconEvent('portfolio_click', { location: `${t}_cta` })} className="f-btn f-btn-ghost w-full sm:w-auto" data-testid="link-division-cta-projects">{data.closing.secondary}</Link>
           </div>
           <div className="mt-12 grid gap-6 border-t border-[hsl(var(--charcoal-line))] pt-8 sm:grid-cols-2">
             <div><p className="f-kicker">Call Our Team</p><a href={phoneHref} onClick={() => trackFalconEvent('phone_click', { location: `${t}_cta` })} className="f-focus mt-2 inline-block text-lg font-bold hover:text-[hsl(var(--primary))]" data-testid="link-division-phone">{phone}</a></div>

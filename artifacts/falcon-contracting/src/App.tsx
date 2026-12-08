@@ -44,7 +44,19 @@ import DetachedGaragesPage from '@/pages/detached-garages';
 import { detachedGarageFaqs } from '@/data/detachedGarages';
 import LandscapingOutdoorLivingPage from '@/pages/landscaping-outdoor-living';
 import { landscapingFaqs } from '@/data/landscapingOutdoorLiving';
+import ServiceDetailPage from '@/pages/service-detail-page';
+import { homeRenovationServices } from '@/data/homeRenovationServices';
+import { basementDevelopmentServices } from '@/data/basementDevelopmentServices';
+import { detachedGarageServices } from '@/data/detachedGarageServices';
+import type { ServiceDetailData } from '@/components/service-detail';
 import SitemapPage, { type SitemapGroup } from '@/pages/sitemap';
+import OurProjectsPage from '@/pages/gallery';
+
+export const templateCServices: Record<string, ServiceDetailData> = {
+  ...homeRenovationServices,
+  ...basementDevelopmentServices,
+  ...detachedGarageServices,
+};
 import { ThankYou } from '@/components/thank-you';
 
 // Asset Imports
@@ -363,18 +375,18 @@ const serviceContent: Record<string, {
 
 export const serviceSeo: Record<string, { title: string; canonical: string; description?: string }> = {
   'home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/home-renovations', description: 'Professional home renovations in Calgary, including kitchens, bathrooms, full home renovations, structural modifications and additions. Get your free estimate.' },
-  'full-home-renovations': { title: 'Full Home Renovations Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/full-home-renovations', description: 'Plan coordinated whole-home and main-floor renovations in Calgary, including layout changes, structural work, interior finishes and trade coordination.' },
-  'kitchen-renovations': { title: 'Kitchen Renovation Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchen-renovations' },
-  'load-bearing-wall-removal': { title: 'Load-Bearing Wall Removal Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/load-bearing-wall-removal' },
-  'bathroom-renovations': { title: 'Bathroom Renovation Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/bathroom-renovations' },
-  'home-additions': { title: 'Home Addition Services Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/home-additions' },
+  'full-home-renovations': { title: 'Full Home Renovations Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/full-home-renovations', description: 'Transform your home with professional full home renovations in Calgary. Complete interior renovations, structural upgrades and custom layouts. Get a free estimate.' },
+  'kitchen-renovations': { title: 'Kitchen Renovations Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/kitchen-renovations', description: 'Transform your kitchen with Falcon Contracting Inc. Professional kitchen renovations in Calgary, including cabinetry, countertops and custom layouts. Get a free estimate.' },
+  'load-bearing-wall-removal': { title: 'Load-Bearing Wall Removal Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/load-bearing-wall-removal', description: 'Professional load-bearing wall removal in Calgary. Structural beam installation, engineering coordination and open-concept renovations. Get a free estimate.' },
+  'bathroom-renovations': { title: 'Bathroom Renovations Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/bathroom-renovations', description: 'Professional bathroom renovations in Calgary. Custom showers, bathtubs, vanities, tilework and complete bathroom transformations. Get a free estimate.' },
+  'home-additions': { title: 'Home Additions Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/home-additions', description: 'Expand your living space with professional home additions in Calgary. Custom home extensions, structural construction and interior finishing. Get a free estimate.' },
   'basement-development': { title: 'Basement Development Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/basement-development', description: 'Professional basement development in Calgary, including basement finishing, renovations and legal secondary suites. Request your free estimate today.' },
-  'basement-finishing': { title: 'Calgary Basement Finishing Contractor | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-finishing' },
-  'secondary-suites': { title: 'Secondary Suite Builders in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
-  'basement-renovations': { title: 'Basement Renovations in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/basement-renovations' },
-  garages: { title: 'Detached Garage Builders Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/garages', description: 'Professional detached garage construction and finishing in Calgary. Custom garages, insulation, drywall and interior upgrades. Get a free estimate.' },
-  'detached-garage-builds': { title: 'Detached Garage Builds Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/detached-garage-builds' },
-  'garage-renovations': { title: 'Custom Garage Renovations in Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/garage-renovations' },
+  'basement-finishing': { title: 'Basement Finishing Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/basement-finishing', description: 'Transform your unfinished basement with professional basement finishing in Calgary. Custom layouts, bathrooms, bedrooms and living spaces. Get a free estimate.' },
+  'secondary-suites': { title: 'Legal Secondary Suites Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/secondary-suites', description: 'Professional legal secondary suite development in Calgary. Complete basement suites, separate entrances, permit coordination and construction. Get a free estimate.' },
+  'basement-renovations': { title: 'Basement Renovations Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/basement-renovations', description: 'Transform your existing basement with professional basement renovations in Calgary. Layout modifications, bathroom upgrades and modern finishes. Get a free estimate.' },
+  garages: { title: 'Detached Garages & Finishing Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/garages', description: 'Professional detached garage construction and finishing in Calgary. Custom garages, insulation, drywall and interior upgrades. Get a free estimate.' },
+  'detached-garage-builds': { title: 'Detached Garage Builders Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/detached-garage-builds', description: 'Professional detached garage construction in Calgary. Custom single and double garages, concrete foundations, framing and exterior finishing. Get a free estimate.' },
+  'garage-renovations': { title: 'Garage Finishing Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/garage-renovations', description: 'Professional garage finishing in Calgary, including insulation, drywall, painting, epoxy flooring, lighting and heating solutions. Get a free estimate.' },
   'garage-flooring': { title: 'Epoxy Garage Flooring Calgary | Falcon Contracting Inc.', canonical: 'https://falconcontractinginc.com/services/garage-flooring' },
   'accessory-residential-buildings': { title: 'Accessory Residential Buildings Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/accessory-residential-buildings' },
   'kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
@@ -593,15 +605,15 @@ export const posts = [averageBasementCostArticle, accessibleBasementArticle, hom
 export const pageMeta: Record<string, { title: string; description: string; canonical?: string }> = {
   '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.', canonical: 'https://falconcontractinginc.com/' },
   '/services/basement-development': { title: 'Basement Development Calgary | Falcon Contracting Inc.', description: 'Professional basement development in Calgary, including basement finishing, renovations and legal secondary suites. Request your free estimate today.', canonical: 'https://falconcontractinginc.com/services/basement-development' },
-  '/services/secondary-suites': { title: 'Secondary Suites Calgary | Falcon Contracting', description: 'Build a thoughtful secondary suite in Calgary with practical layouts, durable finishes and a clear residential construction process.', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
+  '/services/secondary-suites': { title: 'Legal Secondary Suites Calgary | Falcon Contracting Inc.', description: 'Professional legal secondary suite development in Calgary. Complete basement suites, separate entrances, permit coordination and construction. Get a free estimate.', canonical: 'https://falconcontractinginc.com/services/secondary-suites' },
   '/services/home-renovations': { title: 'Home Renovations Calgary | Falcon Contracting Inc.', description: 'Professional home renovations in Calgary, including kitchens, bathrooms, full home renovations, structural modifications and additions. Get your free estimate.', canonical: 'https://falconcontractinginc.com/services/home-renovations' },
   '/services/kitchens-bathrooms': { title: 'Kitchen & Bathroom Renovations Calgary | Falcon Contracting', description: 'Plan Calgary kitchen and bathroom renovations around layouts, cabinetry, countertops, tile, fixtures, lighting and practical storage upgrades.', canonical: 'https://falconcontractinginc.com/services/kitchens-bathrooms' },
-  '/services/garages': { title: 'Detached Garage Builders Calgary | Falcon Contracting Inc.', description: 'Professional detached garage construction and finishing in Calgary. Custom garages, insulation, drywall and interior upgrades. Get a free estimate.', canonical: 'https://falconcontractinginc.com/services/garages' },
+  '/services/garages': { title: 'Detached Garages & Finishing Calgary | Falcon Contracting Inc.', description: 'Professional detached garage construction and finishing in Calgary. Custom garages, insulation, drywall and interior upgrades. Get a free estimate.', canonical: 'https://falconcontractinginc.com/services/garages' },
   '/services/landscaping': { title: 'Landscaping & Outdoor Living Calgary | Falcon Contracting Inc.', description: 'Professional landscaping in Calgary, including custom decks, fences, paving stone patios, retaining walls and complete landscaping. Get a free estimate.', canonical: 'https://falconcontractinginc.com/services/landscaping' },
   '/services/framing': { title: 'Framing Contractor Calgary | Falcon Contracting', description: 'Start your residential construction project with accurate, dependable framing for basements, suites, renovations and additions in Calgary.', canonical: 'https://falconcontractinginc.com/services/framing' },
   '/services/roofing': { title: 'Roofing Contractor Calgary | Falcon Contracting', description: 'Protect your Calgary home with dependable residential roofing work, clear scope and careful installation from Falcon Contracting.', canonical: 'https://falconcontractinginc.com/services/roofing' },
   '/blog': { title: 'Calgary Home Renovation Ideas Blog | Falcon Contracting', description: 'Read practical Calgary renovation advice about basement costs, secondary suites, structural walls, kitchens and roof damage after hail.', canonical: 'https://falconcontractinginc.com/blog' },
-  '/gallery': { title: 'Calgary Renovation Project Gallery | Falcon Contracting', description: 'Explore labelled Falcon Contracting renovation and landscaping project photography from Calgary-area residential work, with scope and finish details.', canonical: 'https://falconcontractinginc.com/gallery' },
+  '/gallery': { title: 'Our Projects | Calgary Contractor Portfolio | Falcon Contracting', description: "Explore Falcon Contracting's completed Calgary projects, including home renovations, basement developments, detached garages and custom landscaping.", canonical: 'https://falconcontractinginc.com/gallery' },
   '/contact': { title: 'Contact Calgary Renovation Contractors | Falcon Contracting', description: 'Contact Falcon Contracting about your Calgary renovation, basement, suite, garage or residential construction project and request a consultation.', canonical: 'https://falconcontractinginc.com/contact' },
   '/about': { title: 'About Falcon Contracting | Calgary Renovation Contractors', description: 'Learn how Falcon Contracting serves Calgary homeowners with residential renovations, basements, suites, garages, landscaping and careful project planning.', canonical: 'https://falconcontractinginc.com/about' },
   '/services': { title: 'Home Improvement & Construction Services Calgary | Falcon Contracting', description: 'Explore Falcon Contracting’s professional home renovation, basement development, detached garage and landscaping services in Calgary. Request your free estimate today.', canonical: 'https://falconcontractinginc.com/services' },
@@ -807,19 +819,25 @@ type SeoProps = {
   article?: boolean;
   schemaType?: 'website' | 'service' | 'article';
   serviceName?: string;
+  division?: { name: string; href: string };
+  ogImage?: string;
+  ogImageAlt?: string;
   articleDate?: string;
   articleCategory?: string;
   faqs?: { question: string; answer: string }[];
 };
 
-function Seo({ title, description, canonical: canonicalOverride, article = false, schemaType = 'website', serviceName, articleDate, articleCategory, faqs }: SeoProps) {
+function Seo({ title, description, canonical: canonicalOverride, article = false, schemaType = 'website', serviceName, division, ogImage, ogImageAlt, articleDate, articleCategory, faqs }: SeoProps) {
   const [location] = useLocation();
   useEffect(() => {
     const configuredOrigin = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim();
     const siteOrigin = (configuredOrigin || window.location.origin).replace(/\/+$/, '');
     const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
     const pageUrl = canonicalOverride || `${siteOrigin}${pathname}`;
-    const imageUrl = `${siteOrigin}/og-image.svg`;
+    const imageUrl = ogImage
+      ? (ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`)
+      : `${siteOrigin}/og-image.svg`;
+    const imageAlt = ogImageAlt || 'Falcon Contracting Inc. — Calgary residential construction';
     const currentArticle = article ? posts.find((post) => pathname.endsWith(post.slug)) : undefined;
     const resolvedSchemaType = article ? 'article' : schemaType;
     const resolvedTitle = (currentArticle && articleSeoTitles[currentArticle.slug]) || businessName(currentArticle?.title || title);
@@ -843,13 +861,13 @@ function Seo({ title, description, canonical: canonicalOverride, article = false
     setMeta('og:type', resolvedSchemaType === 'article' ? 'article' : 'website', true);
     setMeta('og:url', pageUrl, true);
     setMeta('og:image', imageUrl, true);
-    setMeta('og:image:alt', 'Falcon Contracting Inc. — Calgary residential construction', true);
+    setMeta('og:image:alt', imageAlt, true);
     setMeta('og:site_name', 'Falcon Contracting Inc.', true);
     setMeta('twitter:card', 'summary_large_image');
     setMeta('twitter:title', resolvedTitle);
     setMeta('twitter:description', resolvedDescription);
     setMeta('twitter:image', imageUrl);
-    setMeta('twitter:image:alt', 'Falcon Contracting Inc. — Calgary residential construction');
+    setMeta('twitter:image:alt', imageAlt);
     
     let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -858,7 +876,11 @@ function Seo({ title, description, canonical: canonicalOverride, article = false
     const businessId = `${siteOrigin}/#business`;
     const breadcrumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` }];
     
-    if (pathname.startsWith('/services/')) {
+    if (division && serviceName) {
+      breadcrumbs.push({ '@type': 'ListItem', position: 2, name: 'Services', item: `${siteOrigin}/services` });
+      breadcrumbs.push({ '@type': 'ListItem', position: 3, name: division.name, item: `${siteOrigin}${division.href}` });
+      breadcrumbs.push({ '@type': 'ListItem', position: 4, name: serviceName, item: pageUrl });
+    } else if (pathname.startsWith('/services/')) {
       breadcrumbs.push({ '@type': 'ListItem', position: 2, name: 'Services', item: `${siteOrigin}/services` });
       breadcrumbs.push({ '@type': 'ListItem', position: 3, name: serviceName || resolvedTitle.split('|')[0].trim(), item: pageUrl });
     } else if (resolvedSchemaType === 'article') {
@@ -1010,6 +1032,24 @@ function HtmlSitemap() {
 
 
 function ServicePage({ slug }: { slug: string }) {
+  const templateC = templateCServices[slug];
+  if (templateC) {
+    return (
+      <>
+        <Seo
+          title={templateC.seo.title}
+          description={templateC.seo.description}
+          canonical={templateC.seo.canonical}
+          schemaType="service"
+          serviceName={templateC.serviceName}
+          division={templateC.division}
+          ogImage={templateC.hero.photo.src}
+          ogImageAlt={templateC.hero.photo.alt}
+        />
+        <ServiceDetailPage data={templateC} />
+      </>
+    );
+  }
   const service = services.find((s) => s.slug === slug);
   if (!service) return <NotFound />;
   const content = serviceContent[slug];
@@ -1399,53 +1439,16 @@ function ServiceAreas() {
 }
 
 function Gallery() {
-  const [selectedPhoto, setSelectedPhoto] = useState<typeof galleryItems[number] | null>(null);
-  const closeLightbox = () => setSelectedPhoto(null);
-  const categories = ['All', 'Secondary suites', 'Basements', 'Kitchens', 'Bathrooms', 'Roofing', 'Framing & renovations', 'Landscaping', 'Garages & exteriors'].filter((category) => category === 'All' || galleryItems.some((item) => item.category === category));
-  const [activeCategory, setActiveCategory] = useState('All');
-  const visibleItems = activeCategory === 'All' ? galleryItems : galleryItems.filter((item) => item.category === activeCategory);
-
   return (
-    <div className="bg-noise min-h-screen">
-      <Seo title={pageMeta['/gallery'].title} description={pageMeta['/gallery'].description} canonical={pageMeta['/gallery'].canonical} />
-      <Header />
-      <main>
-        <section className="border-b border-[hsl(var(--border))] py-20 md:py-28">
-          <div className="container-wide grid gap-10 md:grid-cols-[1fr_.8fr] md:items-end">
-            <div>
-              <p className="eyebrow mb-4 text-[hsl(var(--primary))]">The Falcon gallery</p>
-              <h1 className="max-w-4xl font-display text-5xl font-medium tracking-tight md:text-7xl">Calgary renovation project gallery.</h1>
-            </div>
-            <p className="max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Browse our renovation and construction photography by service. Open any photo, then use the arrows or swipe to explore the selected category, from construction details to finished spaces.</p>
-          </div>
-        </section>
-        <section className="py-20 md:py-28">
-          <div className="container-wide">
-            <div className="mb-10 flex flex-wrap gap-2" aria-label="Project categories">
-              {categories.map((category) => <button key={category} type="button" onClick={() => { setSelectedPhoto(null); setActiveCategory(category); }} aria-pressed={activeCategory === category} data-testid={`button-gallery-category-${category.toLowerCase().replace(/[^a-z]+/g, '-')}`} className={`border px-4 py-2 text-[10px] font-bold uppercase tracking-[.12em] transition-colors ${activeCategory === category ? 'border-[hsl(var(--primary))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))]'}`}>{category}</button>)}
-            </div>
-            <div className="mb-10 border-l border-[hsl(var(--primary)/.55)] pl-5 text-sm leading-7 text-[hsl(var(--muted-foreground))]">
-              <p data-testid="text-gallery-category-count"><strong className="text-[hsl(var(--foreground))]">{activeCategory === 'All' ? 'All project photography' : activeCategory}</strong> · {visibleItems.length} photos. Open a photo to browse the collection with previous and next controls.</p>
-            </div>
-            {visibleItems.length > 0 ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleItems.map((item, index) => (
-                 <div key={`${item.label}-${index}`} className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}>
-                  <button type="button" onClick={() => setSelectedPhoto(item)} className={`group relative block w-full overflow-hidden bg-[hsl(var(--card))] text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[hsl(var(--primary))] ${index === 0 ? 'min-h-[400px]' : 'min-h-[300px]'}`} aria-label={`View ${item.title} larger`} data-testid={`button-gallery-photo-${index}`}>
-                    <img src={item.image} alt={item.alt} width={item.width} height={item.height} loading={index === 0 ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute right-6 top-6 rounded-full bg-black/40 p-2 text-white/80 backdrop-blur-md transition-transform group-hover:scale-110">
-                      <ArrowUpRight size={18} />
-                    </div>
-                  </button>
-                </div>
-              ))}
-            </div> : <div className="border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-8"><h2 className="font-display text-2xl">Verified {activeCategory.toLowerCase()} photography is coming next.</h2><p className="mt-3 max-w-xl text-sm leading-7 text-[hsl(var(--muted-foreground))]">No matching source photograph was supplied for this category yet. Contact Falcon to discuss the service or add approved project images to the gallery.</p><Link href="/contact" className="mt-6 inline-flex items-center gap-2 border-b border-[hsl(var(--primary))] pb-1 text-xs font-bold uppercase tracking-[.12em] text-[hsl(var(--primary))]">Request a consultation <ArrowUpRight size={14} /></Link></div>}
-          </div>
-        </section>
-        <CtaBand />
-      </main>
-      <Footer />
-      {selectedPhoto && <GalleryLightbox photos={visibleItems} initialIndex={visibleItems.indexOf(selectedPhoto)} onClose={closeLightbox} />}
-    </div>
+    <OurProjectsPage
+      seoNode={
+        <Seo
+          title={pageMeta['/gallery'].title}
+          description={pageMeta['/gallery'].description}
+          canonical={pageMeta['/gallery'].canonical}
+        />
+      }
+    />
   );
 }
 

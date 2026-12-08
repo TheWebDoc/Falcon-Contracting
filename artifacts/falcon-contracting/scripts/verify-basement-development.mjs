@@ -39,7 +39,7 @@ for (const anchor of ['basement-development-process', 'basement-development-faqs
 }
 
 assert.equal((html.match(/href="\/\?category=Basement%20Development#estimate"/g) || []).length, 3);
-assert(html.includes('href="/gallery"'));
+assert(html.includes('href="/gallery?category=basement-development"'));
 assert(html.includes('href="/contact"'));
 assert(html.includes('href="tel:+15874357321"'));
 assert(html.includes('href="mailto:info@falconcontractinginc.com"'));

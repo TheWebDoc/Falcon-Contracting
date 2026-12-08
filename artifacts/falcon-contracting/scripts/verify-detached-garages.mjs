@@ -14,7 +14,7 @@ const services = [
 assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
 assert(html.includes('Professional Detached Garage Construction &amp; Finishing in Calgary'));
 assert.equal((html.match(/<section[\s>]/g) || []).length, 6);
-assert(html.includes('<title>Detached Garage Builders Calgary | Falcon Contracting Inc.</title>'));
+assert(html.includes('<title>Detached Garages &amp; Finishing Calgary | Falcon Contracting Inc.</title>') || html.includes('<title>Detached Garages & Finishing Calgary | Falcon Contracting Inc.</title>'));
 assert(html.includes('content="Professional detached garage construction and finishing in Calgary. Custom garages, insulation, drywall and interior upgrades. Get a free estimate."'));
 assert(html.includes('rel="canonical" href="https://falconcontractinginc.com/services/garages"'));
 
@@ -39,7 +39,7 @@ for (const anchor of ['garage-process', 'garage-faqs', 'get-started']) {
 
 assert(html.includes('Ready to Get Your Garage Project Started?'));
 assert.equal((html.match(/href="\/\?category=Detached%20Garages#estimate"/g) || []).length, 3);
-assert(html.includes('href="/gallery"'));
+assert(html.includes('href="/gallery?category=detached-garages"'));
 assert(html.includes('href="/contact"'));
 assert(html.includes('href="tel:+15874357321"'));
 assert(html.includes('href="mailto:info@falconcontractinginc.com"'));
