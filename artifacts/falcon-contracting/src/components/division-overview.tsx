@@ -33,7 +33,7 @@ export function DivisionOverview({ data }: { data: DivisionOverviewData }) {
       {/* 01 HERO */}
       <section className="f-dark f-blueprint border-b border-[hsl(var(--primary)/.35)]" aria-labelledby="division-hero-heading">
         <div className="container-wide pb-12 pt-8 md:pb-16 md:pt-10">
-          <nav aria-label="Breadcrumb" className="text-[12px] text-[hsl(0_0%_66%)]">
+          <nav aria-label="Breadcrumb" className="text-[12px] text-[hsl(var(--ink-soft))]">
             <ol className="flex flex-wrap items-center gap-2">
               {data.breadcrumb.map((c, i) => (
                 <li key={c.label} className="flex items-center gap-2">
@@ -47,13 +47,13 @@ export function DivisionOverview({ data }: { data: DivisionOverviewData }) {
           <div className="mt-8 grid items-center gap-9 lg:mt-12 lg:grid-cols-[1.02fr_1fr] lg:gap-14">
             <div className="f-photo order-1 aspect-[16/10] bg-[hsl(var(--charcoal-2))] lg:order-2 lg:aspect-[4/3.4]">
               <img src={hero.photo.src} alt={hero.photo.alt} width={hero.photo.width} height={hero.photo.height} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: hero.photo.position }} data-testid="img-division-hero" />
-              <span className="absolute bottom-0 left-0 z-10 bg-[hsl(0_0%_6%)] px-3 py-2 font-mono-brand text-[10px] tracking-[.16em] text-[hsl(var(--primary))]">FALCON PROJECT / CALGARY</span>
+              <span className="f-photo-badge absolute bottom-0 left-0 z-10 bg-[hsl(0_0%_6%)] px-3 py-2 font-mono-brand text-[10px] tracking-[.16em] text-[hsl(var(--primary))]">FALCON PROJECT / CALGARY</span>
             </div>
             <div className="reveal order-2 lg:order-1">
               <Kicker>{hero.kicker}</Kicker>
               <h1 id="division-hero-heading" className="mt-5 font-display text-[2.25rem] font-extrabold leading-[1.05] tracking-[-.025em] text-[hsl(42_20%_96%)] sm:text-5xl lg:text-[3.35rem]">{hero.title}</h1>
               <span className="f-rule mt-7" />
-              {hero.paragraphs.map((p, i) => <p key={i} className={`max-w-xl text-[16.5px] leading-8 ${i === 0 ? 'mt-7 text-[hsl(0_0%_86%)]' : 'mt-4 f-muted-dark'}`}>{p}</p>)}
+              {hero.paragraphs.map((p, i) => <p key={i} className={`max-w-xl text-[16.5px] leading-8 ${i === 0 ? 'mt-7 text-[hsl(var(--ink))]' : 'mt-4 f-muted-dark'}`}>{p}</p>)}
               <EstimateLink href={estimate} location={`${t}_hero`} className="f-btn f-btn-gold mt-9 w-full sm:w-auto" testId="button-division-hero-estimate">{hero.cta} <ArrowRight size={15} /></EstimateLink>
             </div>
           </div>
@@ -64,7 +64,7 @@ export function DivisionOverview({ data }: { data: DivisionOverviewData }) {
                 <li key={anchor} className={i === data.services.length - 1 && data.services.length % 2 === 1 ? 'col-span-2 flex justify-center lg:col-span-1 lg:block' : ''}>
                   <a href={`#${anchor}`} onClick={(e) => jump(e, anchor)} className="f-focus group flex h-full flex-col items-center gap-3 px-3 py-6 text-center lg:py-7" data-testid={`link-division-jump-${anchor}`}>
                     <span className="flex h-14 w-14 items-center justify-center border border-[hsl(var(--primary))] text-[hsl(var(--primary))] transition-colors group-hover:bg-[hsl(var(--primary))] group-hover:text-[hsl(0_0%_6%)]"><Icon size={24} strokeWidth={1.5} aria-hidden="true" /></span>
-                    <span className="text-[14px] font-bold leading-snug text-[hsl(42_20%_94%)] group-hover:text-[hsl(var(--primary))]">{navLabel}</span>
+                    <span className="text-[14px] font-bold leading-snug text-[hsl(var(--ink))] group-hover:text-[hsl(var(--primary))]">{navLabel}</span>
                     <ChevronDown size={16} className="text-[hsl(var(--primary))] transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
                   </a>
                 </li>
@@ -129,7 +129,7 @@ export function DivisionOverview({ data }: { data: DivisionOverviewData }) {
         <div className="container-wide max-w-3xl">
           <Kicker>{data.closing.kicker}</Kicker>
           <h2 id={`${data.closing.anchor}-heading`} className="f-h2 mt-4 text-[hsl(42_20%_96%)]">{data.closing.title}</h2>
-          <p className="mt-6 text-[17px] leading-8 text-[hsl(0_0%_86%)]">{data.closing.paragraphs[0]}</p>
+          <p className="mt-6 text-[17px] leading-8 text-[hsl(var(--ink))]">{data.closing.paragraphs[0]}</p>
           <p className="mt-4 text-[16px] leading-8 f-muted-dark">{data.closing.paragraphs[1]}</p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <EstimateLink href={estimate} location={`${t}_cta`} className="f-btn f-btn-gold w-full sm:w-auto" testId="button-division-cta-estimate">{data.closing.primary} <ArrowRight size={15} /></EstimateLink>
@@ -152,7 +152,7 @@ function ServiceBlock({ service: s, index, total, track }: { service: DivisionSe
       <div className="container-wide grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
         <Reveal className={`f-photo aspect-[4/3] ${dark ? 'bg-[hsl(var(--charcoal-2))] lg:order-2' : 'bg-[hsl(var(--paper-grey))]'}`}>
           <img src={s.photo.src} alt={s.photo.alt} width={s.photo.width} height={s.photo.height} loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: s.photo.position }} data-testid={`img-division-${s.anchor}`} />
-          <span className="absolute bottom-0 left-0 z-10 bg-[hsl(0_0%_6%)] px-3 py-2 font-mono-brand text-[10px] tracking-[.16em] text-[hsl(var(--primary))]">0{index + 1} / 0{total}</span>
+          <span className="f-photo-badge absolute bottom-0 left-0 z-10 bg-[hsl(0_0%_6%)] px-3 py-2 font-mono-brand text-[10px] tracking-[.16em] text-[hsl(var(--primary))]">0{index + 1} / 0{total}</span>
         </Reveal>
         <Reveal delay={80} className={dark ? 'lg:order-1' : ''}>
           <Kicker>{s.kicker}</Kicker>
@@ -163,7 +163,7 @@ function ServiceBlock({ service: s, index, total, track }: { service: DivisionSe
             {s.capabilities.map(({ label, icon: Icon }) => (
               <li key={label} className="flex items-start gap-3 text-[15px] font-semibold leading-snug">
                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center border ${dark ? 'border-[hsl(var(--primary))] text-[hsl(var(--primary))]' : 'border-[hsl(40_72%_38%)] text-[hsl(40_72%_32%)]'}`}><Icon size={16} strokeWidth={1.6} aria-hidden="true" /></span>
-                <span className={`pt-1.5 ${dark ? 'text-[hsl(42_20%_92%)]' : 'text-[hsl(var(--ink))]'}`}>{label}</span>
+                <span className="pt-1.5 text-[hsl(var(--ink))]">{label}</span>
               </li>
             ))}
           </ul>

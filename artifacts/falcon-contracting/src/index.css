@@ -155,7 +155,7 @@
 .f-muted-light { color: hsl(var(--ink-soft)); }
 .f-muted-dark { color: hsl(var(--ink-soft)); }
 .f-kicker { font-family: var(--app-font-mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: hsl(var(--primary)); font-weight: 700; }
-.f-light .f-kicker, .f-grey .f-kicker { color: hsl(40 72% 34%); }
+.f-light .f-kicker, .f-grey .f-kicker, .f-kicker-light { color: hsl(40 72% 34%); }
 .f-dark .f-kicker { color: hsl(var(--gold-ink)); }
 .f-h2 { font-family: var(--app-font-serif); font-weight: 700; letter-spacing: -.02em; line-height: 1.08; font-size: clamp(1.9rem, 3.4vw, 2.85rem); }
 .f-rule { display: block; height: 2px; width: 3.5rem; background: hsl(var(--primary)); }
@@ -184,8 +184,11 @@
 .f-dark [class*="text-[hsl(0_0%_75%)"] {
   color: hsl(var(--ink)) !important;
 }
-.f-dark [class*="text-[hsl(var(--primary))"] {
+.f-dark [class*="text-[hsl(var(--primary))"]:not(.f-photo-badge) {
   color: hsl(var(--gold-ink)) !important;
+}
+.f-photo-badge {
+  color: hsl(var(--primary)) !important;
 }
 .f-dark .f-muted-dark { color: hsl(var(--ink-soft)); }
 .f-dark [class*="bg-[hsl(var(--charcoal))"],

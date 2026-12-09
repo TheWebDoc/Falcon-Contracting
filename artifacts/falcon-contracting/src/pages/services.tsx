@@ -47,7 +47,7 @@ export default function ServicesPage() {
         {/* 01 HERO & QUICK NAVIGATION */}
         <section className="f-dark f-blueprint">
           <div className="container-wide pb-14 pt-10 md:pb-16 md:pt-12">
-            <nav aria-label="Breadcrumb" className="text-[12px] text-[hsl(0_0%_62%)]">
+            <nav aria-label="Breadcrumb" className="text-[12px] text-[hsl(var(--ink-soft))]">
               <ol className="flex items-center gap-2"><li><Link href="/" className="f-focus hover:text-[hsl(var(--primary))]">Home</Link></li><li aria-hidden="true">/</li><li aria-current="page" className="text-[hsl(var(--primary))]">Services</li></ol>
             </nav>
             <div className="reveal mx-auto mt-10 max-w-4xl text-center">
@@ -80,7 +80,7 @@ export default function ServicesPage() {
               <div className="container-wide grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
                 <Reveal className={`f-photo aspect-[4/3] ${b.dark ? 'bg-[hsl(var(--charcoal-2))] lg:order-2' : 'bg-[hsl(var(--paper-grey))]'}`}>
                   <img src={b.image} alt={b.alt} width="1200" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" className="h-full w-full object-cover" />
-                  <span className="absolute bottom-0 left-0 z-10 bg-[hsl(0_0%_6%)] px-3 py-2 font-mono-brand text-[10px] tracking-[.16em] text-[hsl(var(--primary))]">0{i + 1} / 04</span>
+                  <span className="f-photo-badge absolute bottom-0 left-0 z-10 bg-[hsl(0_0%_6%)] px-3 py-2 font-mono-brand text-[10px] tracking-[.16em] text-[hsl(var(--primary))]">0{i + 1} / 04</span>
                 </Reveal>
                 <Reveal delay={80} className={b.dark ? 'lg:order-1' : ''}>
                   <Kicker>{b.kicker}</Kicker>
@@ -124,7 +124,7 @@ export default function ServicesPage() {
             </div>
             <div className="mt-10 flex flex-col items-start gap-2 border-l-[3px] border-[hsl(var(--primary))] bg-[hsl(0_0%_7%)] px-7 py-7 text-[hsl(42_20%_92%)] md:flex-row md:items-center md:justify-between md:px-10">
               <p className="font-display text-xl font-extrabold text-[hsl(var(--primary))] md:text-2xl">One Point of Contact. One Coordinated Team.</p>
-              <p className="text-[15px] f-muted-dark">A more organized construction experience from initial consultation to final completion.</p>
+              <p className="text-[15px] text-[hsl(42_20%_82%)]">A more organized construction experience from initial consultation to final completion.</p>
             </div>
           </div>
         </section>
@@ -151,7 +151,7 @@ export default function ServicesPage() {
           <div className="container-wide max-w-3xl">
             <Kicker>Let's Get Your Project Started</Kicker>
             <h2 className="f-h2 mt-4">Your Vision. Our Expertise. Let's Build.</h2>
-            <p className="mt-6 text-[17px] leading-8 text-[hsl(0_0%_85%)]">Whether you're planning a home renovation, developing your basement, building a detached garage or transforming your outdoor space, Falcon Contracting Inc. is ready to bring your vision to life.</p>
+            <p className="mt-6 text-[17px] leading-8 text-[hsl(var(--ink))]">Whether you're planning a home renovation, developing your basement, building a detached garage or transforming your outdoor space, Falcon Contracting Inc. is ready to bring your vision to life.</p>
             <p className="mt-4 text-[16px] leading-8 f-muted-dark">Tell us about your project and discover how our comprehensive construction services can help turn your ideas into reality.</p>
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
               <EstimateLink location="services_cta" className="f-btn f-btn-gold" testId="button-services-cta-estimate">Get a Free Estimate <ArrowRight size={15} /></EstimateLink>

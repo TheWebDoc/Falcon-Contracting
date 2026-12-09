@@ -57,12 +57,12 @@ export default function AboutPage() {
         <section className="f-dark f-blueprint">
           <div className="container-wide grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.05fr_.95fr]">
             <div className="reveal">
-              <nav aria-label="Breadcrumb" className="mb-8 text-[12px] text-[hsl(0_0%_62%)]">
+              <nav aria-label="Breadcrumb" className="mb-8 text-[12px] text-[hsl(var(--ink-soft))]">
                 <ol className="flex items-center gap-2"><li><Link href="/" className="f-focus hover:text-[hsl(var(--primary))]">Home</Link></li><li aria-hidden="true">/</li><li aria-current="page" className="text-[hsl(var(--primary))]">About Us</li></ol>
               </nav>
               <Kicker>About Falcon Contracting Inc.</Kicker>
               <h1 className="mt-5 font-display text-[2.4rem] font-extrabold leading-[1.04] tracking-[-.025em] sm:text-5xl lg:text-[3.6rem]">Built on Trust. <span className="text-[hsl(var(--primary))]">Driven by Quality.</span></h1>
-              <p className="mt-7 max-w-xl text-[17px] leading-8 text-[hsl(0_0%_82%)]">Falcon Contracting Inc. is a locally owned Calgary general contracting and home improvement company committed to quality craftsmanship, integrity and exceptional customer service.</p>
+              <p className="mt-7 max-w-xl text-[17px] leading-8 text-[hsl(var(--ink))]">Falcon Contracting Inc. is a locally owned Calgary general contracting and home improvement company committed to quality craftsmanship, integrity and exceptional customer service.</p>
               <p className="mt-4 max-w-xl text-[16px] leading-8 f-muted-dark">With expertise in home renovations, basement development, detached garages and outdoor living, we bring a professional, organized and personalized approach to every project.</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <EstimateLink location="about_hero" className="f-btn f-btn-gold" testId="button-about-hero-estimate">Get a Free Estimate <ArrowRight size={15} /></EstimateLink>
@@ -73,10 +73,10 @@ export default function AboutPage() {
               <img src={aboutHero} alt="Main-floor living room completed by Falcon Contracting in a Calgary home." loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
             </div>
           </div>
-          <div className="border-t border-[hsl(var(--primary)/.4)] bg-[hsl(0_0%_5%)]">
+          <div className="border-t border-[hsl(var(--paper-line))] bg-[hsl(var(--paper))]">
             <ul className="container-wide grid grid-cols-2 lg:grid-cols-4">
               {heroTrust.map(({ icon: Icon, label }, i) => (
-                <li key={label} className={`flex items-center gap-3 px-2 py-5 sm:px-5 ${i % 2 === 1 ? 'border-l border-[hsl(0_0%_16%)]' : ''} ${i === 2 ? 'lg:border-l' : ''} ${i > 1 ? 'border-t border-[hsl(0_0%_16%)] lg:border-t-0' : ''}`}>
+                <li key={label} className={`flex items-center gap-3 px-2 py-5 sm:px-5 ${i % 2 === 1 ? 'border-l border-[hsl(var(--paper-line))]' : ''} ${i === 2 ? 'lg:border-l' : ''} ${i > 1 ? 'border-t border-[hsl(var(--paper-line))] lg:border-t-0' : ''}`}>
                   <Icon size={22} className="shrink-0 text-[hsl(var(--primary))]" aria-hidden="true" /><span className="text-[13px] font-bold leading-tight sm:text-sm">{label}</span>
                 </li>
               ))}
@@ -126,7 +126,7 @@ export default function AboutPage() {
                   <span className="absolute left-0 top-0 h-full w-[3px] bg-[hsl(var(--primary))]" aria-hidden="true" />
                   <Icon size={36} strokeWidth={1.4} className="text-[hsl(var(--primary))]" aria-hidden="true" />
                   <h3 className="mt-6 font-display text-2xl font-extrabold text-[hsl(var(--primary))]">{title}</h3>
-                  <p className="mt-4 text-[16px] leading-8 text-[hsl(0_0%_90%)]">{body}</p>
+                  <p className="mt-4 text-[16px] leading-8 text-[hsl(var(--ink-soft))]">{body}</p>
                 </Reveal>
               ))}
             </div>
@@ -243,7 +243,7 @@ export default function AboutPage() {
           <div className="container-wide max-w-3xl">
             <Kicker>Let’s Get Started</Kicker>
             <h2 className="f-h2 mt-4">Let's Build Something Great Together.</h2>
-            <p className="mt-6 text-[17px] leading-8 text-[hsl(0_0%_85%)]">Whether you're planning a home renovation, developing your basement, building a detached garage or transforming your outdoor space, Falcon Contracting is ready to help bring your vision to life.</p>
+            <p className="mt-6 text-[17px] leading-8 text-[hsl(var(--ink))]">Whether you're planning a home renovation, developing your basement, building a detached garage or transforming your outdoor space, Falcon Contracting is ready to help bring your vision to life.</p>
             <p className="mt-4 text-[16px] leading-8 f-muted-dark">Contact our team today and take the first step toward your next home improvement project.</p>
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
               <EstimateLink location="about_cta" className="f-btn f-btn-gold" testId="button-about-cta-estimate">Get a Free Estimate <ArrowRight size={15} /></EstimateLink>

@@ -84,7 +84,7 @@ export default function HomePage() {
               {heroTiles.map((t, i) => (
                 <figure key={t.label} className={`group relative overflow-hidden bg-[hsl(var(--charcoal-2))] ${t.cls}`}>
                   <img src={t.image} alt={t.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" style={{ objectPosition: t.position }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
-                  <figcaption className="absolute bottom-0 left-0 bg-[hsl(0_0%_5%/.85)] px-3 py-1.5 font-mono-brand text-[9.5px] uppercase tracking-[.14em] text-[hsl(var(--primary))]">{t.label}</figcaption>
+                  <figcaption className="f-photo-badge absolute bottom-0 left-0 bg-[hsl(0_0%_5%/.85)] px-3 py-1.5 font-mono-brand text-[9.5px] uppercase tracking-[.14em] text-[hsl(var(--primary))]">{t.label}</figcaption>
                 </figure>
               ))}
             </div>

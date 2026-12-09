@@ -290,8 +290,8 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
       <section id="past-projects" className="scroll-mt-24 border-t border-[hsl(var(--paper-line))] bg-[hsl(var(--paper-grey))] py-16 text-[hsl(var(--ink))] md:py-24" aria-labelledby="past-projects-heading">
         <div className="container-wide">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="f-kicker">{data.projects.kicker}</p>
-            <h2 id="past-projects-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
+            <p className="f-kicker f-kicker-light">{data.projects.kicker}</p>
+            <h2 id="past-projects-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-[hsl(var(--ink))] sm:text-4xl">
               {data.projects.title}
             </h2>
             <p className="mt-4 text-[15px] leading-7 text-[hsl(var(--ink-soft))]">{data.projects.intro}</p>
@@ -394,7 +394,7 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
 
               {multiple && (
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                  <p className="font-mono-brand text-xs uppercase tracking-[.16em] text-white/65" aria-live="polite" aria-atomic="true">
+                  <p className="font-mono-brand text-xs uppercase tracking-[.16em] text-[hsl(var(--ink-soft))]" aria-live="polite" aria-atomic="true">
                     Photo {index + 1} of {photos.length}
                   </p>
                   <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Select project photo">
@@ -408,7 +408,7 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
                         onClick={() => setIndex(dotIndex)}
                         className={cn(
                           'h-2.5 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--primary))]',
-                          dotIndex === index ? 'w-7 bg-[hsl(var(--primary))]' : 'w-2.5 bg-white/30 hover:bg-white/60'
+                          dotIndex === index ? 'w-7 bg-[hsl(var(--primary))]' : 'w-2.5 bg-[hsl(var(--ink)/.25)] hover:bg-[hsl(var(--ink)/.5)]'
                         )}
                       />
                     ))}
@@ -422,7 +422,7 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
             <Link
               href={galleryHrefForDivision(data.division.name)}
               onClick={() => trackFalconEvent('projects_link_click', { location: `${data.trackPrefix}_projects` })}
-              className="f-btn f-btn-outline-gold w-full sm:w-auto"
+              className="f-btn f-btn-ghost w-full sm:w-auto text-[hsl(var(--ink))]"
               data-testid={`link-${data.slug}-view-all-projects`}
             >
               {data.projects.cta} <ArrowRight size={15} />
