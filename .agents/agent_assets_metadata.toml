@@ -350,3 +350,17 @@ mtime_ms = 1796695739808
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/b5e1abaa-4a67-42ab-a3a5-d6456ae62adb/6db27af6-027f-482b-a4a3-ba1b6b94bee1"
 storage_version_token = "1796695851914411"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "eX-ErjbeamXRsmaSoZDzz"
+uri = "file://generated-artifacts/falcon-contracting-netlify.zip"
+type = "unspecified"
+title = "Falcon Contracting — Netlify Production Build (ZIP)"
+description = "Static production build ready to drag-and-drop into Netlify, including all prerendered pages, Template C services, lighter color palette, updated homepage reviews placement, and unique homepage project photos."
+logical_id = "5f765566-27f1-460a-9b2d-42dce0a5243a"
+content_hash = "sha256:fcd2ba10f0a4f594e20e6b61a4d149a4668b87f45c4c6ebe3677791603692dfe"
+size = 14982501
+mtime_ms = 1796776646123
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:4a209419-f330-4041-806f-9c966cd9ba8c/5f765566-27f1-460a-9b2d-42dce0a5243a/a4ae4e39-b0c5-4c83-81c5-77edb6219851"
+storage_version_token = "1796776655136117"
+content_type = "application/octet-stream"
