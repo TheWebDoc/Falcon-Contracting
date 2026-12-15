@@ -1,5 +1,6 @@
 import type { ServiceDetailData } from '@/components/service-detail';
 
+import deckHero from '@assets/calgary-deck-construction-15_1797372052059.webp';
 import compositeDeck from '@assets/20250928_170229_1788207115440.webp';
 import woodDeck from '@assets/falcon4_1787964676730.webp';
 import cedarFence from '@assets/20251003_104810_1788207160724.webp';
@@ -27,11 +28,11 @@ export const landscapingServices: Record<string, ServiceDetailData> = {
       tagline: 'Elevate Your Outdoor Living Experience.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: compositeDeck,
-        alt: 'Completed dark composite residential deck with white railings built by Falcon Contracting in Calgary.',
-        width: 2000,
-        height: 900,
-        position: '50% 50%',
+        src: deckHero,
+        alt: 'Custom elevated Calgary composite deck built by Falcon Contracting with warm wood-tone decking and black aluminum picket railings overlooking green parkland.',
+        width: 1024,
+        height: 1024,
+        position: '50% 62%',
       },
     },
     description: {

@@ -1,11 +1,8 @@
 import type { ServiceDetailData } from '@/components/service-detail';
-import { garageProjectPhotos } from '@/data/garageProjectPhotos';
+import { detachedGarageCarouselPhotos, garageFinishingCarouselPhotos } from '@/data/garageProjectPhotos';
 
 import detachedGarageHero from '@assets/calgary-detached-garage-construction-01_1797371865828.webp';
-import detachedGarageCompleted from '@assets/falcon-detached-garage-completed-hero.webp';
-import detachedGarageSidingProgress from '@assets/falcon-detached-garage-siding-progress.webp';
-import garageRenovationsHero from '@assets/falcon-garage-renovations-hero.webp';
-import garageRenovationsRoof from '@assets/falcon-garage-renovations-roof.webp';
+import garageFinishingHero from '@assets/calgary-garage-finishing-01_1797371941896.webp';
 
 const DETACHED_GARAGES_DIVISION = { name: 'Detached Garages', href: '/services/garages' };
 
@@ -63,71 +60,7 @@ export const detachedGarageServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Detached Garage Projects',
       intro: 'From concrete foundations and structural framing to completed exterior finishes, discover the quality craftsmanship, construction expertise and attention to detail behind our detached garage projects.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: garageProjectPhotos[1].image,
-          alt: garageProjectPhotos[1].alt,
-          caption: garageProjectPhotos[1].caption,
-          width: garageProjectPhotos[1].width,
-          height: garageProjectPhotos[1].height,
-        },
-        {
-          src: garageProjectPhotos[2].image,
-          alt: garageProjectPhotos[2].alt,
-          caption: garageProjectPhotos[2].caption,
-          width: garageProjectPhotos[2].width,
-          height: garageProjectPhotos[2].height,
-        },
-        {
-          src: garageProjectPhotos[0].image,
-          alt: garageProjectPhotos[0].alt,
-          caption: garageProjectPhotos[0].caption,
-          width: garageProjectPhotos[0].width,
-          height: garageProjectPhotos[0].height,
-        },
-        {
-          src: garageProjectPhotos[4].image,
-          alt: garageProjectPhotos[4].alt,
-          caption: garageProjectPhotos[4].caption,
-          width: garageProjectPhotos[4].width,
-          height: garageProjectPhotos[4].height,
-        },
-        {
-          src: garageProjectPhotos[5].image,
-          alt: garageProjectPhotos[5].alt,
-          caption: garageProjectPhotos[5].caption,
-          width: garageProjectPhotos[5].width,
-          height: garageProjectPhotos[5].height,
-        },
-        {
-          src: garageProjectPhotos[3].image,
-          alt: garageProjectPhotos[3].alt,
-          caption: garageProjectPhotos[3].caption,
-          width: garageProjectPhotos[3].width,
-          height: garageProjectPhotos[3].height,
-        },
-        {
-          src: detachedGarageSidingProgress,
-          alt: 'Exterior siding installation in progress on a Calgary detached garage with house wrap and vertical trim.',
-          caption: 'Exterior siding installation stage showing weather barrier, trim details and horizontal siding work in progress.',
-          width: 832,
-          height: 1800,
-        },
-        {
-          src: garageRenovationsRoof,
-          alt: 'Completed grey asphalt shingle roof with ridge cap and roof vents on a Calgary detached garage.',
-          caption: 'Completed asphalt shingle garage roof with ridge cap and ventilation installed to suit Calgary weather conditions.',
-          width: 2000,
-          height: 924,
-        },
-        {
-          src: detachedGarageCompleted,
-          alt: 'Completed detached double-car garage in Calgary built by Falcon Contracting with dark siding, trim and overhead garage door.',
-          caption: 'Completed Calgary detached garage exterior with dark horizontal siding, clean fascia and trim, and an overhead garage door.',
-          width: 2000,
-          height: 924,
-        },
-      ],
+      photos: detachedGarageCarouselPhotos,
     },
     closing: {
       kicker: "Let's Build Your New Garage",
@@ -153,10 +86,10 @@ export const detachedGarageServices: Record<string, ServiceDetailData> = {
       tagline: 'Beyond Parking. Make More of Your Garage.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: garageRenovationsHero,
-        alt: 'Residential garage interior finishing in Calgary by Falcon Contracting featuring taped drywall walls and ceiling, overhead lighting, overhead door opener and custom wood storage shelving.',
-        width: 2000,
-        height: 924,
+        src: garageFinishingHero,
+        alt: 'Finished Calgary residential garage interior by Falcon Contracting featuring flake epoxy flooring, painted white drywall walls, bright LED lighting, workbench and custom wood storage shelving.',
+        width: 1024,
+        height: 473,
         position: '50% 50%',
       },
     },
@@ -192,22 +125,7 @@ export const detachedGarageServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Garage Finishing Projects',
       intro: 'From exposed framing and unfinished concrete floors to insulated, professionally finished interiors, discover how quality craftsmanship and thoughtful improvements can transform the functionality and appearance of a garage.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: garageProjectPhotos[4].image,
-          alt: 'Garage interior before finishing showing exposed wood wall framing, roof trusses, sheathing and window and entry-door openings.',
-          caption: 'Unfinished garage interior with exposed wall framing and roof trusses prior to insulation, vapour barrier and drywall installation.',
-          width: garageProjectPhotos[4].width,
-          height: garageProjectPhotos[4].height,
-        },
-        {
-          src: garageRenovationsHero,
-          alt: 'Garage interior finishing in Calgary with taped drywall walls and ceiling, ceiling light fixtures, overhead door opener and custom wood storage shelving.',
-          caption: 'Garage interior during finishing with drywall installation and joint taping on walls and ceiling, lighting, entry doors and custom wood overhead storage shelving.',
-          width: 2000,
-          height: 924,
-        },
-      ],
+      photos: garageFinishingCarouselPhotos,
     },
     closing: {
       kicker: 'Make More of Your Garage',
