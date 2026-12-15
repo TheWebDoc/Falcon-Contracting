@@ -215,7 +215,7 @@ export default function HomePage() {
               <h2 id="estimate-heading" className="f-h2 mt-4">Let’s Build Something Great Together</h2>
               <span className="f-rule mt-8" />
             </div>
-            <div className="min-w-0 border border-[hsl(var(--primary)/.45)] bg-[hsl(var(--card))] p-6 sm:p-8 md:p-10">
+            <div className="min-w-0 border border-[hsl(var(--paper-line))] border-t-4 border-t-[hsl(var(--primary))] bg-white p-7 shadow-[0_18px_48px_-24px_rgba(0,0,0,0.14)] sm:p-10 md:p-12">
               <ProjectInquiryForm />
             </div>
           </div>

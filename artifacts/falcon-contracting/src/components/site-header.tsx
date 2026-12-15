@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
-import falconLogo from '@assets/falcon-header-logo.png';
+import falconLogo from '@assets/falcon-contracting-full-wordmark.webp';
 import { divisions } from '@/data/serviceHierarchy';
 import { phone, phoneHref, trackFalconEvent } from '@/lib/falcon';
 import { EstimateLink } from '@/components/falcon-ui';
@@ -68,7 +68,7 @@ export function SiteHeader() {
       }} className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-[hsl(var(--primary))] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-black">Skip to content</a>
       <div className="container-wide flex h-[76px] items-center justify-between gap-4 xl:h-[var(--header-h)]">
         <Link href="/" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })} className="f-focus flex shrink-0 items-center" aria-label="Falcon Contracting Inc. homepage" data-testid="link-header-logo">
-          <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="369" height="480" className="h-[60px] w-auto object-contain xl:h-[72px]" data-testid="img-header-logo" />
+          <img src={falconLogo} alt="Falcon Contracting Inc. logo" width="1000" height="343" className="h-[40px] w-auto object-contain sm:h-[46px] xl:h-[54px]" data-testid="img-header-logo" />
         </Link>
 
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary navigation">

@@ -8,8 +8,8 @@ import { divisions } from '@/data/serviceHierarchy';
 import { email, emailHref, phone, phoneHref, reviewSearchUrl, trackFalconEvent } from '@/lib/falcon';
 
 // Actual Falcon photographs.
-import aboutHero from '@assets/falcon-house-main-living-room.webp';
-import storyPhoto from '@assets/falcon-house-interior-framing.webp';
+import aboutHero from '@assets/AB-01-Hero--IMG-20240226-WA0004_1797369795579.webp';
+import storyPhoto from '@assets/AB-02-Our-Story--20220729_154324_1797369813369.webp';
 // No rights-cleared Calgary skyline exists in the project assets; an existing Falcon outdoor project photo is used instead.
 import calgaryPhoto from '@assets/20250725_144702_1788207036749.webp';
 
@@ -69,8 +69,8 @@ export default function AboutPage() {
                 <Link href="/services" className="f-btn f-btn-ghost" data-testid="link-about-hero-services">Explore Our Services</Link>
               </div>
             </div>
-            <div className="reveal reveal-d2 f-photo aspect-[4/3.4] bg-[hsl(var(--charcoal-2))] lg:aspect-[4/4.3]">
-              <img src={aboutHero} alt="Main-floor living room completed by Falcon Contracting in a Calgary home." loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+            <div className="reveal reveal-d2 f-photo aspect-[4/3] bg-[hsl(var(--charcoal-2))]">
+              <img src={aboutHero} alt="Open-concept living and dining room renovation in Calgary by Falcon Contracting featuring a fireplace accent wall, recessed lighting and hardwood flooring." loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
             </div>
           </div>
           <div className="border-t border-[hsl(var(--paper-line))] bg-[hsl(var(--paper))]">
@@ -87,8 +87,8 @@ export default function AboutPage() {
         {/* 02 OUR STORY */}
         <section className="f-light py-20 md:py-28">
           <div className="container-wide grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
-            <Reveal className="f-photo aspect-[4/3.2] bg-[hsl(var(--paper-grey))] lg:aspect-[4/4.6]">
-              <img src={storyPhoto} alt="Interior framing underway on a Falcon Contracting residential project." loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            <Reveal className="f-photo aspect-[4/3.6] bg-[hsl(var(--paper-grey))] lg:aspect-square">
+              <img src={storyPhoto} alt="Interior basement framing, ceiling insulation, resilient channels and drywall installation underway on a Falcon Contracting project in Calgary." loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </Reveal>
             <Reveal delay={80}>
               <Kicker>Our Story</Kicker>

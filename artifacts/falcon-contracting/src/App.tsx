@@ -1486,7 +1486,7 @@ function Contact() {
             <div id="project-inquiry" className="min-w-0 scroll-mt-32 bg-[hsl(var(--card))] p-6 sm:p-8 md:p-12 border border-[hsl(var(--primary)/.45)]">
               <p className="font-mono-brand text-[10px] uppercase tracking-[.16em] text-[hsl(var(--primary))]">Free estimate</p>
               <h2 className="mt-4 font-display text-3xl font-medium md:text-4xl">Request your free estimate.</h2>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-[hsl(var(--muted-foreground))]">Our estimate request form lives on the homepage so every inquiry reaches the team in one place. Choose your service, add photos or plans, and share the details.</p>
+              <p className="mt-4 max-w-lg text-sm leading-7 text-[hsl(var(--muted-foreground))]">Our quote request form lives on the homepage so every inquiry reaches the team in one place. Share your contact details and project description, and our team will follow up with a free, no-obligation estimate.</p>
               <EstimateLink location="contact" className="f-btn f-btn-gold mt-8 w-full sm:w-auto" testId="link-contact-estimate">Get a Free Estimate <ArrowRight size={15} /></EstimateLink>
             </div>
           </div>
