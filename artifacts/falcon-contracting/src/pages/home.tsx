@@ -10,10 +10,10 @@ import { homeFaqs } from '@/data/pageFaqs';
 import { reviewSearchUrl, trackFalconEvent } from '@/lib/falcon';
 
 // Actual Falcon project photographs only.
-import heroRenovation from '@assets/falcon-kitchen-island-grey-cabinets.webp';
+import heroRenovation from '@assets/falcon-home-renovations-before-after.webp';
 import heroBasement from '@assets/falcon-peyman-basement-living-area.webp';
-import heroGarage from '@assets/falcon-home-garage-front.webp';
-import heroLandscape from '@assets/falcon-home-card-landscaping.webp';
+import heroGarage from '@assets/HP-03--garage_1797368908026.webp';
+import heroLandscape from '@assets/HP-04--IMG-20250625-WA0000_1797368989317.webp';
 import cardRenovation from '@assets/Falcon3_1787964656305.webp';
 import cardBasement from '@assets/falcon-home-card-basements.webp';
 import cardGarage from '@assets/falcon-detached-garage-completed-hero.webp';
@@ -51,10 +51,10 @@ const steps = [
 ];
 
 const heroTiles = [
-  { image: heroRenovation, label: 'Home Renovations', alt: 'Falcon kitchen renovation with a white island, grey cabinetry and pendant lighting.', cls: 'row-span-2', position: '55% center' },
+  { image: heroRenovation, label: 'Home Renovations', alt: 'Before and after home renovation by Falcon Contracting showing a walled-off room transformed into an open-concept kitchen and dining area.', cls: 'col-span-2', position: 'center top' },
   { image: heroBasement, label: 'Basement Development', alt: 'Furnished Falcon basement with a stone feature wall and recessed lighting.', cls: '', position: 'center 58%' },
-  { image: heroGarage, label: 'Detached Garages', alt: 'Front of a completed Falcon detached garage with a dark overhead door.', cls: '', position: 'center 55%' },
-  { image: heroLandscape, label: 'Landscaping & Outdoor Living', alt: 'Completed Falcon backyard with green lawn, raised planting beds and paving stones.', cls: 'col-span-2', position: 'center 60%' },
+  { image: heroGarage, label: 'Detached Garages', alt: 'Completed dark-siding detached garage built by Falcon Contracting with white overhead doors, side entry doors and concrete apron.', cls: '', position: 'center 55%' },
+  { image: heroLandscape, label: 'Landscaping & Outdoor Living', alt: 'Completed Calgary backyard landscaping by Falcon Contracting with a circular paving stone patio, gazebo, artificial turf, decorative rock and cedar privacy fence.', cls: 'col-span-2', position: 'center 62%' },
 ];
 
 export default function HomePage() {
@@ -80,7 +80,7 @@ export default function HomePage() {
                 Read our reviews on Google <ArrowUpRight size={14} />
               </a>
             </div>
-            <div className="reveal reveal-d2 grid h-[420px] grid-cols-2 grid-rows-[1fr_1fr_.8fr] gap-2.5 sm:h-[520px]">
+            <div className="reveal reveal-d2 grid h-[480px] grid-cols-2 grid-rows-[1.55fr_1fr_.85fr] gap-2.5 sm:h-[580px]">
               {heroTiles.map((t, i) => (
                 <figure key={t.label} className={`group relative overflow-hidden bg-[hsl(var(--charcoal-2))] ${t.cls}`}>
                   <img src={t.image} alt={t.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" style={{ objectPosition: t.position }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
