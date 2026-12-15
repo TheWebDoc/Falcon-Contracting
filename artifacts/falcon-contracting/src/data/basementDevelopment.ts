@@ -7,9 +7,9 @@ import type { FaqItem } from '@/components/falcon-ui';
 import type { DivisionOverviewData } from '@/data/homeRenovations';
 
 import photoHeroBasement from '@assets/falcon-peyman-basement-living-area.webp';
-import photoBasementFinishing from '@assets/falcon-basement-finishing-bar-hero.webp';
-import photoBasementRenovations from '@assets/falcon-basement-renovations-stair-slat-wall.webp';
-import photoSecondarySuites from '@assets/falcon-secondary-suites-hero.webp';
+import photoBasementFinishing from '@assets/bd-02-basement-finishing.webp';
+import photoBasementRenovations from '@assets/bd-03-basement-renovations.webp';
+import photoSecondarySuites from '@assets/bd-04-secondary-suites.webp';
 
 export const basementDevelopmentFaqs: FaqItem[] = [
   {
@@ -103,10 +103,10 @@ export const basementDevelopmentOverview: DivisionOverviewData = {
       tone: 'light',
       photo: {
         src: photoBasementFinishing,
-        alt: 'Finished Calgary basement by Falcon Contracting with a built-in wet bar, stone backsplash, sliding wood barn doors, plank flooring and recessed lighting.',
-        width: 1350,
-        height: 1800,
-        position: '50% 60%',
+        alt: 'Bright finished Calgary basement living space by Falcon Contracting with warm wood-look plank flooring, crisp white trim, panelled interior doors and recessed pot lights.',
+        width: 1600,
+        height: 900,
+        position: '50% 50%',
       },
     },
     {
@@ -134,9 +134,9 @@ export const basementDevelopmentOverview: DivisionOverviewData = {
       tone: 'dark',
       photo: {
         src: photoBasementRenovations,
-        alt: 'Renovated Calgary basement staircase and lower level by Falcon Contracting featuring a vertical wood slat accent wall, new plank flooring and recessed lights.',
-        width: 1350,
-        height: 1800,
+        alt: 'Modern renovated Calgary basement by Falcon Contracting featuring double sliding wood barn doors, a vertical wood slat accent wall, built-in wet bar and plank flooring.',
+        width: 1254,
+        height: 1254,
         position: '50% 55%',
       },
     },
@@ -165,9 +165,9 @@ export const basementDevelopmentOverview: DivisionOverviewData = {
       tone: 'light',
       photo: {
         src: photoSecondarySuites,
-        alt: 'Completed Calgary secondary suite living area by Falcon Contracting with luxury vinyl plank flooring, finished drywall bulkheads, interior doors and recessed lighting.',
-        width: 2000,
-        height: 1502,
+        alt: 'Completed Calgary legal secondary suite by Falcon Contracting featuring a bright living area, egress window, floating wood media cabinet, plank flooring and full suite kitchen.',
+        width: 1600,
+        height: 900,
         position: '50% 50%',
       },
     },
