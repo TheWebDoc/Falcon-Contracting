@@ -1,4 +1,5 @@
 import type { ServiceDetailData } from '@/components/service-detail';
+import { deckCarouselPhotos } from '@/data/landscapingCarouselPhotos';
 
 import deckHero from '@assets/calgary-deck-construction-15_1797372052059.webp';
 import compositeDeck from '@assets/20250928_170229_1788207115440.webp';
@@ -61,22 +62,7 @@ export const landscapingServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Deck Construction Projects',
       intro: 'Discover completed decks and the craftsmanship behind their construction.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: compositeDeck,
-          alt: 'Dark composite deck with white railings beside a Calgary residential home.',
-          caption: 'Completed dark composite residential deck with crisp white railings tailored to the home and backyard.',
-          width: 2000,
-          height: 900,
-        },
-        {
-          src: woodDeck,
-          alt: 'Completed wood deck with white railings leading into a fenced Calgary backyard.',
-          caption: 'Residential wood deck construction with white railings providing a clean transition into the backyard.',
-          width: 765,
-          height: 1020,
-        },
-      ],
+      photos: deckCarouselPhotos,
     },
     closing: {
       kicker: "Let's Build Your Deck",
