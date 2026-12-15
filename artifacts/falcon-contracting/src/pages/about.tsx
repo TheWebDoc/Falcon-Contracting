@@ -10,8 +10,7 @@ import { email, emailHref, phone, phoneHref, reviewSearchUrl, trackFalconEvent }
 // Actual Falcon photographs.
 import aboutHero from '@assets/AB-01-Hero--IMG-20240226-WA0004_1797369795579.webp';
 import storyPhoto from '@assets/AB-02-Our-Story--20220729_154324_1797369813369.webp';
-// No rights-cleared Calgary skyline exists in the project assets; an existing Falcon outdoor project photo is used instead.
-import calgaryPhoto from '@assets/20250725_144702_1788207036749.webp';
+import calgaryPhoto from '@assets/calgary-skyline-about.webp';
 
 const heroTrust = [
   { icon: ShieldCheck, label: 'Licensed' },
@@ -217,8 +216,8 @@ export default function AboutPage() {
               </ul>
               <Link href="/service-areas" className="f-btn f-btn-gold mt-10" data-testid="link-about-service-areas">Explore Our Service Areas <ArrowRight size={15} /></Link>
             </Reveal>
-            <Reveal delay={80} className="f-photo order-1 aspect-[4/3] bg-[hsl(var(--charcoal-2))] lg:order-2 lg:aspect-[4/4.4]">
-              <img src={calgaryPhoto} alt="Front-yard landscaping completed by Falcon Contracting at a Calgary-area home." loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            <Reveal delay={80} className="f-photo order-1 aspect-[4/3] bg-[hsl(var(--charcoal-2))] lg:order-2 lg:aspect-[4/3.2]">
+              <img src={calgaryPhoto} alt="Downtown Calgary skyline and Bow River at sunset, where Falcon Contracting serves homeowners across Calgary and surrounding communities." loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </Reveal>
           </div>
         </section>

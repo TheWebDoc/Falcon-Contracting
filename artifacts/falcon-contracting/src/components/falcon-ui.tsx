@@ -34,18 +34,19 @@ export function useHashScroll() {
 /** Restrained one-time reveal; content stays visible without JS (prerender) and with reduced motion. */
 export function Reveal({ children, className = '', as: Tag = 'div', delay = 0 }: { children: ReactNode; className?: string; as?: 'div' | 'li' | 'article'; delay?: number }) {
   const ref = useRef<HTMLElement | null>(null);
+  const [shown, setShown] = useState(false);
   useEffect(() => {
     document.documentElement.setAttribute('data-reveal-ready', '');
     const el = ref.current;
     if (!el) return;
-    if (!('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
+    if (!('IntersectionObserver' in window)) { setShown(true); return; }
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); } });
+      entries.forEach((entry) => { if (entry.isIntersecting) { setShown(true); io.unobserve(entry.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <Tag ref={ref as never} className={`f-reveal ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>{children}</Tag>;
+  return <Tag ref={ref as never} className={`f-reveal ${shown ? 'is-in' : ''} ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>{children}</Tag>;
 }
 
 export function Kicker({ children, className = '' }: { children: ReactNode; className?: string }) {
