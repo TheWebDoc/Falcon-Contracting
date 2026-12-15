@@ -8,7 +8,7 @@ import { homeAdditionProjectPhotos } from '@/data/homeAdditionProjectPhotos';
 import falconLivingRoom from '@assets/Falcon3_1787964656305.webp';
 import kitchenHeroPhoto from '@assets/Hero--calgary-kitchen-renovations-hero_1797370728623.webp';
 import bathroomHeroPhoto from '@assets/Hero--calgary-bathroom-renovations-hero_1797370818275.webp';
-import mainLivingRoom from '@assets/falcon-house-main-living-room.webp';
+import fullHomeHeroPhoto from '@assets/11--calgary-load-bearing-wall-removal-02-04-after_1797371172595.webp';
 import vinceteOpenLivingArea from '@assets/falcon-vincete-open-living-area.webp';
 import additionFinishedExterior from '@assets/falcon-addition-finished-exterior.webp';
 
@@ -155,10 +155,10 @@ export const homeRenovationServices: Record<string, ServiceDetailData> = {
       tagline: 'Reimagine Your Home. Redefine Your Living Space.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: mainLivingRoom,
-        alt: 'Completed Calgary full home renovation by Falcon Contracting showing a refreshed main living space with neutral walls, white trim and continuous wood-look flooring.',
-        width: 1800,
-        height: 1352,
+        src: fullHomeHeroPhoto,
+        alt: 'Completed open-concept Calgary full home renovation by Falcon Contracting uniting a bright white kitchen and dining space with wood-look flooring, structural beam opening and recessed lighting.',
+        width: 1024,
+        height: 768,
         position: '50% 50%',
       },
     },

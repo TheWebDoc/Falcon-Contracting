@@ -304,7 +304,7 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
                 aria-roledescription="carousel"
                 aria-label={`${data.serviceName} project photos`}
                 tabIndex={multiple ? 0 : undefined}
-                className="relative overflow-hidden border border-[hsl(var(--paper-line))] bg-black/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(var(--primary))]"
+                className="relative overflow-hidden border border-[hsl(var(--paper-line))] bg-[hsl(var(--paper))] shadow-[0_14px_38px_-24px_rgba(0,0,0,0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(var(--primary))]"
                 style={{ touchAction: 'pan-y pinch-zoom' }}
                 onKeyDown={(event) => {
                   if (!multiple) return;
@@ -337,7 +337,7 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
                       aria-label={`Photo ${photoIndex + 1} of ${photos.length}`}
                       aria-hidden={photoIndex !== index}
                     >
-                      <div className="relative aspect-[16/9] w-full bg-black/70">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[hsl(var(--paper-grey))]">
                         <button
                           type="button"
                           onClick={() => setLightboxIndex(photoIndex)}
@@ -353,7 +353,7 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
                             loading="lazy"
                             decoding="async"
                             draggable={false}
-                            className="h-full w-full object-contain"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                           />
                           <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 border border-white/25 bg-black/70 px-2.5 py-1.5 text-[11px] font-medium text-white/90 transition-colors group-hover:border-[hsl(var(--primary))] group-hover:text-[hsl(var(--primary))]">
                             <Maximize2 size={13} aria-hidden="true" />
