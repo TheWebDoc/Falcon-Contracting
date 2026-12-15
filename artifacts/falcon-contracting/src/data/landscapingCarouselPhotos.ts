@@ -51,3 +51,53 @@ export const deckCarouselPhotos = [
   { src: dk24, width: 1920, height: 864, alt: 'Custom Calgary deck construction by Falcon Contracting — project view 24.', caption: 'Completed custom deck and pergola structure extending usable outdoor living space.' },
   { src: dk25, width: 1920, height: 1081, alt: 'Custom Calgary deck construction by Falcon Contracting — project view 25.', caption: 'Turnkey Calgary deck construction delivered from design and footings to final walkthrough.' },
 ];
+
+import fn01 from '@assets/fence-carousel/01--calgary-fence-construction-01.webp';
+import fn02 from '@assets/fence-carousel/02--calgary-fence-construction-02.webp';
+import fn03 from '@assets/fence-carousel/03--calgary-fence-construction-03.webp';
+import fn04 from '@assets/fence-carousel/04--calgary-fence-construction-04.webp';
+import fn05 from '@assets/fence-carousel/05--calgary-fence-construction-05.webp';
+import fn06 from '@assets/fence-carousel/06--calgary-fence-construction-06.webp';
+import fn07 from '@assets/fence-carousel/07--calgary-fence-construction-07.webp';
+import fn08 from '@assets/fence-carousel/08--calgary-fence-construction-08.webp';
+import fn09 from '@assets/fence-carousel/09--calgary-fence-construction-09.webp';
+import fn10 from '@assets/fence-carousel/10--calgary-fence-construction-10.webp';
+import fn11 from '@assets/11--calgary-fence-construction-11_1797372191719.webp';
+import fn12 from '@assets/fence-carousel/12--calgary-fence-construction-12.webp';
+import fn13 from '@assets/fence-carousel/13--calgary-fence-construction-13.webp';
+import fn14 from '@assets/fence-carousel/14--calgary-fence-construction-14.webp';
+import fn15 from '@assets/fence-carousel/15--calgary-fence-construction-15.webp';
+import fn16 from '@assets/fence-carousel/16--calgary-fence-construction-16.webp';
+import fn17 from '@assets/fence-carousel/17--calgary-fence-construction-18.webp';
+import fn18 from '@assets/fence-carousel/18--calgary-fence-construction-19.webp';
+import fn19 from '@assets/fence-carousel/19--calgary-fence-construction-20.webp';
+import fn20 from '@assets/fence-carousel/20--calgary-fence-construction-21.webp';
+import fn21 from '@assets/fence-carousel/21--calgary-fence-construction-22.webp';
+import fn22 from '@assets/fence-carousel/22--calgary-fence-construction-23.webp';
+import fn23 from '@assets/fence-carousel/23--calgary-fence-construction-24.webp';
+
+export const fenceCarouselPhotos = [
+  { src: fn01, width: 1920, height: 1920, alt: 'Calgary wood fence construction by Falcon Contracting — project view 1.', caption: 'Custom residential wood privacy fence constructed with straight rail lines and durable framing.' },
+  { src: fn02, width: 1920, height: 1920, alt: 'Calgary wood fence construction by Falcon Contracting — project view 2.', caption: 'Full-privacy fence boards and sturdy post alignment built for Calgary wind and weather.' },
+  { src: fn03, width: 1920, height: 1920, alt: 'Calgary wood fence construction by Falcon Contracting — project view 3.', caption: 'Clean property-line wood fencing enhancing backyard privacy and security.' },
+  { src: fn04, width: 1920, height: 1920, alt: 'Calgary wood fence construction by Falcon Contracting — project view 4.', caption: 'Custom wood gate installation with heavy-duty hardware and reinforced framing.' },
+  { src: fn05, width: 1920, height: 1920, alt: 'Calgary wood fence construction by Falcon Contracting — project view 5.', caption: 'Stepped and sloped property-line fencing following residential grade cleanly.' },
+  { src: fn06, width: 1920, height: 1920, alt: 'Calgary wood fence construction by Falcon Contracting — project view 6.', caption: 'Pressure-treated wood privacy fence built for long-term structural strength.' },
+  { src: fn07, width: 1920, height: 1236, alt: 'Calgary wood fence construction by Falcon Contracting — project view 7.', caption: 'Long residential fence run with consistent top-cap trim and clean corner returns.' },
+  { src: fn08, width: 1920, height: 864, alt: 'Calgary wood fence construction by Falcon Contracting — project view 8.', caption: 'Wide backyard view showcasing a newly built perimeter privacy fence.' },
+  { src: fn09, width: 1920, height: 864, alt: 'Calgary wood fence construction by Falcon Contracting — project view 9.', caption: 'Clean cedar and pressure-treated fence panels enclosing a Calgary residential yard.' },
+  { src: fn10, width: 1920, height: 864, alt: 'Calgary wood fence construction by Falcon Contracting — project view 10.', caption: 'Freshly built wood privacy fencing integrated alongside backyard landscaping.' },
+  { src: fn11, width: 1920, height: 887, alt: 'Calgary wood fence construction by Falcon Contracting — project view 11.', caption: 'Completed residential privacy fence wrapping cleanly around a treed Calgary yard.' },
+  { src: fn12, width: 1920, height: 887, alt: 'Calgary wood fence construction by Falcon Contracting — project view 12.', caption: 'Precision board spacing, level rails and solid concrete-set posts.' },
+  { src: fn13, width: 1920, height: 838, alt: 'Calgary wood fence construction by Falcon Contracting — project view 13.', caption: 'Full-perimeter wood fence replacement transforming backyard usability and curb appeal.' },
+  { src: fn14, width: 1920, height: 1920, alt: 'Calgary wood fence construction by Falcon Contracting — project view 14.', caption: 'Detailed view of custom fence carpentry, post caps and clean rail joints.' },
+  { src: fn15, width: 1920, height: 864, alt: 'Calgary wood fence construction by Falcon Contracting — project view 15.', caption: 'Horizontal and vertical wood privacy fence craftsmanship across a Calgary lot.' },
+  { src: fn16, width: 1920, height: 865, alt: 'Calgary wood fence construction by Falcon Contracting — project view 16.', caption: 'Sturdy backyard fencing paired with clean grading and outdoor living zones.' },
+  { src: fn17, width: 1920, height: 864, alt: 'Calgary wood fence construction by Falcon Contracting — project view 17.', caption: 'Custom side-yard fence and gate entry providing secure residential access.' },
+  { src: fn18, width: 1920, height: 864, alt: 'Calgary wood fence construction by Falcon Contracting — project view 18.', caption: 'Clean corner framing and finished fence boards along a residential property boundary.' },
+  { src: fn19, width: 1920, height: 1081, alt: 'Calgary wood fence construction by Falcon Contracting — project view 19.', caption: 'Completed cedar privacy fence delivering warmth, durability and clean lines.' },
+  { src: fn20, width: 1920, height: 1920, alt: 'Calgary wood fence construction by Falcon Contracting — project view 20.', caption: 'Close-up of solid wood gate hardware, latch alignment and framing strength.' },
+  { src: fn21, width: 1920, height: 864, alt: 'Calgary wood fence construction by Falcon Contracting — project view 21.', caption: 'Wide backyard view of finished residential fencing along the full lot perimeter.' },
+  { src: fn22, width: 1920, height: 1081, alt: 'Calgary wood fence construction by Falcon Contracting — project view 22.', caption: 'Professionally constructed wood privacy fence designed to complement the home exterior.' },
+  { src: fn23, width: 1920, height: 1081, alt: 'Calgary wood fence construction by Falcon Contracting — project view 23.', caption: 'Turnkey Calgary fence construction delivered from post-hole digging to final cleanup.' },
+];

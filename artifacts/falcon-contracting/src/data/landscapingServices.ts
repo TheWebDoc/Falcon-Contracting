@@ -1,8 +1,9 @@
 import type { ServiceDetailData } from '@/components/service-detail';
-import { deckCarouselPhotos } from '@/data/landscapingCarouselPhotos';
+import { deckCarouselPhotos, fenceCarouselPhotos } from '@/data/landscapingCarouselPhotos';
 
 import deckHero from '@assets/calgary-deck-construction-15_1797372052059.webp';
 import fenceHero from '@assets/11--calgary-fence-construction-11_1797372191719.webp';
+import patioHero from '@assets/calgary-patios-paving-stones-01_1797372276434.webp';
 import compositeDeck from '@assets/20250928_170229_1788207115440.webp';
 import woodDeck from '@assets/falcon4_1787964676730.webp';
 import cedarFence from '@assets/20251003_104810_1788207160724.webp';
@@ -122,22 +123,7 @@ export const landscapingServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Fence Construction Projects',
       intro: 'Discover completed residential fences and the craftsmanship behind their construction.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: cedarFence,
-          alt: 'New cedar privacy fence enclosing a sunny Calgary residential backyard.',
-          caption: 'Completed residential cedar privacy fence constructed with clean lines and durable framing.',
-          width: 2000,
-          height: 924,
-        },
-        {
-          src: patioPaversGarden,
-          alt: 'Wood privacy fence enclosing a Calgary backyard beside paving stones and raised garden beds.',
-          caption: 'Wood privacy fencing integrated cleanly along a residential backyard patio and garden edge.',
-          width: 2000,
-          height: 1125,
-        },
-      ],
+      photos: fenceCarouselPhotos,
     },
     closing: {
       kicker: "Let's Build Your Fence",
@@ -163,11 +149,11 @@ export const landscapingServices: Record<string, ServiceDetailData> = {
       tagline: 'Beautiful Spaces Built to Last.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: patioPaversGarden,
-        alt: 'Completed Calgary backyard paving stone patio beside raised garden beds and privacy fencing.',
-        width: 2000,
-        height: 1125,
-        position: '50% 50%',
+        src: patioHero,
+        alt: 'Custom flagstone-style paving stone patio with curved charcoal border pavers and a built-in circular stone firepit constructed by Falcon Contracting.',
+        width: 1024,
+        height: 473,
+        position: '50% 55%',
       },
     },
     description: {
