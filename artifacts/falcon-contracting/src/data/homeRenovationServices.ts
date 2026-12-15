@@ -8,7 +8,7 @@ import { homeAdditionProjectPhotos } from '@/data/homeAdditionProjectPhotos';
 import kitchenHeroPhoto from '@assets/Hero--calgary-kitchen-renovations-hero_1797370728623.webp';
 import bathroomHeroPhoto from '@assets/Hero--calgary-bathroom-renovations-hero_1797370818275.webp';
 import fullHomeHeroPhoto from '@assets/11--calgary-load-bearing-wall-removal-02-04-after_1797371172595.webp';
-import vinceteOpenLivingArea from '@assets/falcon-vincete-open-living-area.webp';
+import wallRemovalHeroPhoto from '@assets/Hero--calgary-load-bearing-wall-removal-01-04-after_1797371369959.webp';
 import additionFinishedExterior from '@assets/falcon-addition-finished-exterior.webp';
 
 const HOME_RENOVATIONS_DIVISION = { name: 'Home Renovations', href: '/services/home-renovations' };
@@ -225,10 +225,10 @@ export const homeRenovationServices: Record<string, ServiceDetailData> = {
       tagline: 'Open Up Your Space. Transform the Way You Live.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: vinceteOpenLivingArea,
-        alt: 'Completed open-concept Calgary living space by Falcon Contracting after load-bearing wall removal, with an enclosed structural beam, recessed lighting and continuous wood-look flooring.',
-        width: 1800,
-        height: 1013,
+        src: wallRemovalHeroPhoto,
+        alt: 'Completed open-concept Calgary living and dining room by Falcon Contracting after load-bearing wall removal, featuring an enclosed structural beam opening, fireplace accent wall and recessed lighting.',
+        width: 1024,
+        height: 768,
         position: '50% 45%',
       },
     },
