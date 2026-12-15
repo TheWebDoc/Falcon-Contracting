@@ -6,14 +6,14 @@ import {
 } from 'lucide-react';
 import type { FaqItem } from '@/components/falcon-ui';
 
-import photoHeroKitchen from '@assets/SO-01-Home-Renovations--20221203_193136_1797369994546.webp';
+import photoHeroKitchen from '@assets/hr-01-hero-before-after.webp';
 import photoKitchen from '@assets/HR-02-_kitchen_1797370104454.webp';
-import photoBathroom from '@assets/falcon-bathroom-glass-shower-room.webp';
-import photoFullHome from '@assets/Falcon3_1787964656305.webp';
-import photoWallRemoval from '@assets/falcon-vincete-open-living-area.webp';
-import photoAddition from '@assets/falcon-addition-finished-exterior.webp';
+import photoBathroom from '@assets/hr-03-bathroom-before-after.webp';
+import photoFullHome from '@assets/hr-04-full-home-renovations.webp';
+import photoWallRemoval from '@assets/HR-05_—_Load-Bearing_Wall_Removal_1797370209031.webp';
+import photoAddition from '@assets/hr-06-home-additions.webp';
 
-export type DivisionPhoto = { src: string; alt: string; width: number; height: number; position?: string };
+export type DivisionPhoto = { src: string; alt: string; width: number; height: number; position?: string; frameClass?: string };
 export type Capability = { label: string; icon: LucideIcon };
 export type DivisionService = {
   anchor: string; navLabel: string; navIcon: LucideIcon; kicker: string; title: string; paragraphs: string[];
@@ -56,7 +56,7 @@ export const homeRenovationsOverview: DivisionOverviewData = {
     ],
     cta: 'Get a Free Estimate',
     navAriaLabel: 'Jump to a renovation service',
-    photo: { src: photoHeroKitchen, alt: 'Renovated Calgary bathroom by Falcon Contracting featuring a backlit oval mirror, glass vessel sink, dark vanity and wood-look tile flooring.', width: 1024, height: 1024 },
+    photo: { src: photoHeroKitchen, alt: 'Before and after Calgary home renovation by Falcon Contracting showing a traditional living room transformed into an open-concept living and dining area with a modern fireplace accent wall.', width: 1600, height: 901, position: 'center top', frameClass: 'aspect-video' },
   },
   services: [
     {
@@ -87,7 +87,7 @@ export const homeRenovationsOverview: DivisionOverviewData = {
         { label: 'Waterproofing & Moisture Protection', icon: Droplets }, { label: 'Ventilation & Heating', icon: Fan },
       ],
       cta: 'Explore Bathroom Renovations', href: '/services/bathroom-renovations', tone: 'dark',
-      photo: { src: photoBathroom, alt: 'Falcon bathroom renovation with dark porcelain tile, sliding glass shower door, modern vanity and backlit round mirror.', width: 1800, height: 1800, position: '50% 45%' },
+      photo: { src: photoBathroom, alt: 'Before and after Calgary bathroom renovation by Falcon Contracting transforming a dated beige tub bathroom into a modern dark-tile walk-in glass shower, vanity and backlit round mirror.', width: 1600, height: 901, position: 'center top', frameClass: 'aspect-video' },
     },
     {
       anchor: 'full-home-renovations', navLabel: 'Full Home Renovations', navIcon: Home, kicker: 'Reimagine Your Entire Home', title: 'Full Home Renovations',
@@ -102,7 +102,7 @@ export const homeRenovationsOverview: DivisionOverviewData = {
         { label: 'Structural Modifications', icon: Columns3 }, { label: 'Project Coordination', icon: ClipboardList },
       ],
       cta: 'Explore Full Home Renovations', href: '/services/full-home-renovations', tone: 'light',
-      photo: { src: photoFullHome, alt: 'Furnished open-concept main floor renovated by Falcon Contracting, with hardwood flooring, pot lights and a feature fireplace wall.', width: 768, height: 1020, position: '50% 62%' },
+      photo: { src: photoFullHome, alt: 'Completed open-concept main-floor renovation in Calgary by Falcon Contracting featuring a dining area, glass pendant lighting, structural beam, hardwood flooring and fireplace feature wall.', width: 1600, height: 900, position: '50% 50%' },
     },
     {
       anchor: 'load-bearing-wall-removal', navLabel: 'Load-Bearing Wall Removal', navIcon: Construction, kicker: 'Open Up Your Living Space', title: 'Load-Bearing Wall Removal',
@@ -117,7 +117,7 @@ export const homeRenovationsOverview: DivisionOverviewData = {
         { label: 'Drywall & Finish Restoration', icon: PaintRoller }, { label: 'Inspection Coordination', icon: ClipboardCheck },
       ],
       cta: 'Explore Load-Bearing Wall Removal', href: '/services/load-bearing-wall-removal', tone: 'dark',
-      photo: { src: photoWallRemoval, alt: 'Opened main floor after Falcon load-bearing wall removal, with a finished beam opening joining the kitchen and living area.', width: 1800, height: 1013 },
+      photo: { src: photoWallRemoval, alt: 'Installed structural LVL support beam during a Calgary load-bearing wall removal by Falcon Contracting opening the kitchen and living room.', width: 1024, height: 576 },
     },
     {
       anchor: 'home-additions', navLabel: 'Home Additions', navIcon: Warehouse, kicker: 'Make Room for What Matters', title: 'Home Additions',
@@ -132,7 +132,7 @@ export const homeRenovationsOverview: DivisionOverviewData = {
         { label: 'Insulation & Drywall', icon: Layers }, { label: 'Interior Finishes', icon: Hammer },
       ],
       cta: 'Explore Home Additions', href: '/services/home-additions', tone: 'light',
-      photo: { src: photoAddition, alt: 'Completed Falcon home addition in Calgary with matching stucco, new windows and integrated roofline beside a rear deck.', width: 1600, height: 1600, position: '50% 45%' },
+      photo: { src: photoAddition, alt: 'Framed and sheathed residential home addition on screw piles in Calgary by Falcon Contracting tied into the existing stucco home and roofline.', width: 1600, height: 900, position: '50% 45%' },
     },
   ],
   process: {

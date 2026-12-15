@@ -45,7 +45,7 @@ export function DivisionOverview({ data }: { data: DivisionOverviewData }) {
           </nav>
 
           <div className="mt-8 grid items-center gap-9 lg:mt-12 lg:grid-cols-[1.02fr_1fr] lg:gap-14">
-            <div className="f-photo order-1 aspect-[16/10] bg-[hsl(var(--charcoal-2))] lg:order-2 lg:aspect-[4/3.4]">
+            <div className={`f-photo order-1 bg-[hsl(var(--charcoal-2))] lg:order-2 ${hero.photo.frameClass ?? 'aspect-[16/10] lg:aspect-[4/3.4]'}`}>
               <img src={hero.photo.src} alt={hero.photo.alt} width={hero.photo.width} height={hero.photo.height} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: hero.photo.position }} data-testid="img-division-hero" />
               <span className="f-photo-badge absolute bottom-0 left-0 z-10 bg-[hsl(0_0%_6%)] px-3 py-2 font-mono-brand text-[10px] tracking-[.16em] text-[hsl(var(--primary))]">FALCON PROJECT / CALGARY</span>
             </div>
@@ -150,7 +150,7 @@ function ServiceBlock({ service: s, index, total, track }: { service: DivisionSe
   return (
     <section id={s.anchor} className={`${dark ? 'f-dark' : 'f-light'} f-anchor-target py-16 md:py-24`} aria-labelledby={`${s.anchor}-heading`}>
       <div className="container-wide grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
-        <Reveal className={`f-photo aspect-[4/3] ${dark ? 'bg-[hsl(var(--charcoal-2))] lg:order-2' : 'bg-[hsl(var(--paper-grey))]'}`}>
+        <Reveal className={`f-photo ${s.photo.frameClass ?? 'aspect-[4/3]'} ${dark ? 'bg-[hsl(var(--charcoal-2))] lg:order-2' : 'bg-[hsl(var(--paper-grey))]'}`}>
           <img src={s.photo.src} alt={s.photo.alt} width={s.photo.width} height={s.photo.height} loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: s.photo.position }} data-testid={`img-division-${s.anchor}`} />
           <span className="f-photo-badge absolute bottom-0 left-0 z-10 bg-[hsl(0_0%_6%)] px-3 py-2 font-mono-brand text-[10px] tracking-[.16em] text-[hsl(var(--primary))]">0{index + 1} / 0{total}</span>
         </Reveal>
