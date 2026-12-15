@@ -51,7 +51,7 @@ export function DivisionOverview({ data }: { data: DivisionOverviewData }) {
             </div>
             <div className="reveal order-2 lg:order-1">
               <Kicker>{hero.kicker}</Kicker>
-              <h1 id="division-hero-heading" className="mt-5 font-display text-[2.25rem] font-extrabold leading-[1.05] tracking-[-.025em] text-[hsl(42_20%_96%)] sm:text-5xl lg:text-[3.35rem]">{hero.title}</h1>
+              <h1 id="division-hero-heading" className="mt-4 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-.025em] text-[hsl(42_20%_96%)] sm:mt-5 sm:text-5xl sm:leading-[1.05] lg:text-[3.35rem]">{hero.title}</h1>
               <span className="f-rule mt-7" />
               {hero.paragraphs.map((p, i) => <p key={i} className={`max-w-xl text-[16.5px] leading-8 ${i === 0 ? 'mt-7 text-[hsl(var(--ink))]' : 'mt-4 f-muted-dark'}`}>{p}</p>)}
               <EstimateLink href={estimate} location={`${t}_hero`} className="f-btn f-btn-gold mt-9 w-full sm:w-auto" testId="button-division-hero-estimate">{hero.cta} <ArrowRight size={15} /></EstimateLink>

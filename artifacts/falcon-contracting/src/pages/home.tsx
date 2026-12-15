@@ -65,18 +65,18 @@ export default function HomePage() {
       <main id="main-content">
         {/* 03 HERO */}
         <section className="f-dark f-blueprint relative overflow-hidden">
-          <div className="container-wide grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
+          <div className="container-wide grid items-center gap-8 py-8 sm:gap-12 sm:py-14 md:py-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
             <div className="reveal">
-              <div className="mb-7 flex items-center gap-3"><span className="f-rule" /><Kicker>Calgary, Alberta</Kicker></div>
-              <h1 className="font-display text-[2.35rem] font-extrabold leading-[1.04] tracking-[-.025em] sm:text-5xl lg:text-[3.6rem]" data-testid="text-home-h1">
+              <div className="mb-4 flex items-center gap-3 sm:mb-7"><span className="f-rule" /><Kicker>Calgary, Alberta</Kicker></div>
+              <h1 className="font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-.025em] sm:text-5xl sm:leading-[1.04] lg:text-[3.6rem]" data-testid="text-home-h1">
                 Calgary’s Trusted Home Improvement &amp; <span className="text-[hsl(var(--primary))]">General Contracting</span> Company
               </h1>
-              <p className="mt-7 max-w-xl text-[17px] leading-8 f-muted-dark">From home renovations and basement development to detached garages and outdoor living spaces, Falcon Contracting brings your vision to life. We deliver quality craftsmanship, transparent pricing, and professional project management from start to finish.</p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <p className="mt-4 max-w-xl text-[14.5px] leading-6 f-muted-dark sm:mt-7 sm:text-[17px] sm:leading-8">From home renovations and basement development to detached garages and outdoor living spaces, Falcon Contracting brings your vision to life. We deliver quality craftsmanship, transparent pricing, and professional project management from start to finish.</p>
+              <div className="mt-6 flex flex-col gap-2.5 sm:mt-9 sm:flex-row sm:gap-3">
                 <EstimateLink location="home_hero" className="f-btn f-btn-gold" testId="button-home-hero-cta">Get a Free Estimate <ArrowRight size={15} /></EstimateLink>
                 <Link href="/gallery" onClick={() => trackFalconEvent('portfolio_click', { location: 'home_hero' })} className="f-btn f-btn-ghost" data-testid="link-hero-projects">View Our Projects</Link>
               </div>
-              <a href={reviewSearchUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackFalconEvent('reviews_click', { location: 'home_hero' })} className="f-focus mt-8 inline-flex items-center gap-3 text-[13px] text-[hsl(0_0%_75%)] hover:text-[hsl(var(--primary))]" data-testid="link-hero-google-reviews">
+              <a href={reviewSearchUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackFalconEvent('reviews_click', { location: 'home_hero' })} className="f-focus mt-5 inline-flex items-center gap-3 text-[12.5px] text-[hsl(0_0%_75%)] hover:text-[hsl(var(--primary))] sm:mt-8 sm:text-[13px]" data-testid="link-hero-google-reviews">
                 Read our reviews on Google <ArrowUpRight size={14} />
               </a>
             </div>
@@ -108,7 +108,7 @@ export default function HomePage() {
             <Reveal className="mx-auto max-w-3xl text-center">
               <Kicker>Our Expertise</Kicker>
               <h2 className="f-h2 mt-4">Complete Home Improvement Solutions</h2>
-              <p className="mt-5 text-[17px] leading-8 f-muted-light">From transforming your home’s interior to building functional outdoor spaces, Falcon Contracting provides comprehensive residential construction and renovation services across Calgary and surrounding communities.</p>
+              <p className="mt-4 text-[14.5px] leading-6 f-muted-light sm:mt-5 sm:text-[17px] sm:leading-8">From transforming your home’s interior to building functional outdoor spaces, Falcon Contracting provides comprehensive residential construction and renovation services across Calgary and surrounding communities.</p>
             </Reveal>
             <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {serviceCards.map((card, i) => {

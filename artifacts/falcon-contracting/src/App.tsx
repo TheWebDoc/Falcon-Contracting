@@ -31,6 +31,7 @@ import { bathroomProjectPhotos } from '@/data/bathroomProjectPhotos';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { EstimateLink } from '@/components/falcon-ui';
+import { ProjectInquiryForm } from '@/components/project-inquiry-form';
 import { estimateHref, estimatePreselect } from '@/data/serviceHierarchy';
 import { homeFaqs, servicesFaqs } from '@/data/pageFaqs';
 import HomePage from '@/pages/home';
@@ -1464,7 +1465,7 @@ function Contact() {
           <div className="container-wide grid grid-cols-[minmax(0,1fr)] gap-16 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1fr)]">
             <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="eyebrow mb-4">Contact Falcon</p>
-              <h1 className="mb-6 font-display text-5xl font-medium tracking-tight md:text-6xl">Start a project conversation.</h1>
+              <h1 className="mb-4 font-display text-3xl font-medium tracking-tight sm:mb-6 sm:text-5xl md:text-6xl">Start a project conversation.</h1>
               <p className="mb-12 max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Tell us the shape of your project and we’ll outline the logical next step. Good construction starts with a clear plan.</p>
               <div className="grid gap-6 border-l-2 border-[hsl(var(--primary))] pl-6">
                 <div>
@@ -1483,11 +1484,8 @@ function Contact() {
               <p className="mt-10 max-w-md text-sm leading-7 text-[hsl(var(--muted-foreground))]">One inquiry form for every service. Share the project details once, and Falcon can follow up with the right next step.</p>
             </div>
             
-            <div id="project-inquiry" className="min-w-0 scroll-mt-32 bg-[hsl(var(--card))] p-6 sm:p-8 md:p-12 border border-[hsl(var(--primary)/.45)]">
-              <p className="font-mono-brand text-[10px] uppercase tracking-[.16em] text-[hsl(var(--primary))]">Free estimate</p>
-              <h2 className="mt-4 font-display text-3xl font-medium md:text-4xl">Request your free estimate.</h2>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-[hsl(var(--muted-foreground))]">Our quote request form lives on the homepage so every inquiry reaches the team in one place. Share your contact details and project description, and our team will follow up with a free, no-obligation estimate.</p>
-              <EstimateLink location="contact" className="f-btn f-btn-gold mt-8 w-full sm:w-auto" testId="link-contact-estimate">Get a Free Estimate <ArrowRight size={15} /></EstimateLink>
+            <div id="project-inquiry" className="min-w-0 scroll-mt-32 border border-black/[0.08] border-t-[3px] border-t-[hsl(var(--primary))] bg-white p-6 shadow-[0_14px_40px_-24px_rgba(0,0,0,0.22)] sm:p-8 md:p-10">
+              <ProjectInquiryForm />
             </div>
           </div>
         </section>
