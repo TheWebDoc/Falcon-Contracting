@@ -1,6 +1,7 @@
 import type { ServiceDetailData } from '@/components/service-detail';
 import { garageProjectPhotos } from '@/data/garageProjectPhotos';
 
+import detachedGarageHero from '@assets/calgary-detached-garage-construction-01_1797371865828.webp';
 import detachedGarageCompleted from '@assets/falcon-detached-garage-completed-hero.webp';
 import detachedGarageSidingProgress from '@assets/falcon-detached-garage-siding-progress.webp';
 import garageRenovationsHero from '@assets/falcon-garage-renovations-hero.webp';
@@ -23,10 +24,10 @@ export const detachedGarageServices: Record<string, ServiceDetailData> = {
       tagline: 'Built for Your Property. Designed for Your Lifestyle.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: detachedGarageCompleted,
-        alt: 'Completed detached double-car garage in Calgary built by Falcon Contracting with dark siding, trim, overhead garage door and concrete apron.',
-        width: 2000,
-        height: 924,
+        src: detachedGarageHero,
+        alt: 'Completed detached garage in Calgary built by Falcon Contracting with charcoal horizontal siding, white overhead doors, entry doors, soffit lighting and concrete apron.',
+        width: 1024,
+        height: 473,
         position: '50% 50%',
       },
     },

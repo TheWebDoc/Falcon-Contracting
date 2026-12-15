@@ -1,15 +1,13 @@
 import type { ServiceDetailData } from '@/components/service-detail';
-import { basementProjectPhotos } from '@/data/basementProjectPhotos';
+import {
+  basementFinishingCarouselPhotos,
+  basementRenovationsCarouselPhotos,
+  secondarySuitesCarouselPhotos,
+} from '@/data/basementProjectPhotos';
 
-import peymanLivingArea from '@assets/falcon-peyman-basement-living-area.webp';
-import peymanFraming from '@assets/falcon-peyman-basement-framing.webp';
-import basementFinishingBar from '@assets/falcon-basement-finishing-bar-hero.webp';
-import basementRenovationsStair from '@assets/falcon-basement-renovations-stair-slat-wall.webp';
-import houseFinishedBasement from '@assets/falcon-house-finished-basement.webp';
-import secondarySuiteKitchen from '@assets/falcon-secondary-suite-kitchen-hero.webp';
-import secondarySuiteLiving from '@assets/falcon-secondary-suites-hero.webp';
-import secondarySuiteShower from '@assets/falcon-secondary-suite-shower-bathroom.webp';
-import secondarySuiteBathroom from '@assets/falcon-secondary-suite-bathroom.webp';
+import basementFinishingHero from '@assets/calgary-basement-finishing-2026-01-after-finished-basement-st_1797371607116.webp';
+import basementRenovationsHero from '@assets/calgary-basement-renovation-2024-01-after-staircase-and-wet-b_1797371680459.webp';
+import secondarySuiteHero from '@assets/calgary-legal-secondary-suite-01_1797371786038.webp';
 
 const BASEMENT_DEVELOPMENT_DIVISION = { name: 'Basement Development', href: '/services/basement-development' };
 
@@ -28,10 +26,10 @@ export const basementDevelopmentServices: Record<string, ServiceDetailData> = {
       tagline: 'From Unfinished Space to Exceptional Living.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: peymanLivingArea,
-        alt: 'Completed Calgary basement living space finished by Falcon Contracting with custom dark built-in cabinetry, a wet bar, recessed lighting and a linear fireplace.',
-        width: 1600,
-        height: 1600,
+        src: basementFinishingHero,
+        alt: 'Bright finished Calgary basement living space and wood-tread staircase by Falcon Contracting with plank flooring, recessed pot lights, egress window and crisp white trim.',
+        width: 1024,
+        height: 576,
         position: '50% 52%',
       },
     },
@@ -67,50 +65,7 @@ export const basementDevelopmentServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Basement Transformations',
       intro: 'From unfinished concrete spaces to beautifully completed living areas, discover how thoughtful planning, quality craftsmanship and professional construction bring our basement finishing projects to life.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: basementProjectPhotos[3].image,
-          alt: basementProjectPhotos[3].alt,
-          caption: basementProjectPhotos[3].caption,
-          width: basementProjectPhotos[3].width,
-          height: basementProjectPhotos[3].height,
-        },
-        {
-          src: basementProjectPhotos[0].image,
-          alt: basementProjectPhotos[0].alt,
-          caption: basementProjectPhotos[0].caption,
-          width: basementProjectPhotos[0].width,
-          height: basementProjectPhotos[0].height,
-        },
-        {
-          src: basementProjectPhotos[1].image,
-          alt: basementProjectPhotos[1].alt,
-          caption: basementProjectPhotos[1].caption,
-          width: basementProjectPhotos[1].width,
-          height: basementProjectPhotos[1].height,
-        },
-        {
-          src: basementProjectPhotos[2].image,
-          alt: basementProjectPhotos[2].alt,
-          caption: basementProjectPhotos[2].caption,
-          width: basementProjectPhotos[2].width,
-          height: basementProjectPhotos[2].height,
-        },
-        {
-          src: basementFinishingBar,
-          alt: 'Finished Calgary basement bar and entertaining space with stone backsplash, sliding wood barn doors, plank flooring and recessed lighting.',
-          caption: 'Completed Calgary basement entertaining area featuring a built-in wet bar, stone backsplash, sliding wood barn doors and plank flooring.',
-          width: 1350,
-          height: 1800,
-        },
-        {
-          src: houseFinishedBasement,
-          alt: 'Finished lower-level basement room in Calgary with wood-look flooring, neutral walls, white closet doors and a finished ceiling bulkhead.',
-          caption: 'Finished lower-level room with continuous wood-look flooring, neutral wall finishes, white closet doors and a drywall ceiling bulkhead.',
-          width: 1800,
-          height: 1352,
-        },
-      ],
+      photos: basementFinishingCarouselPhotos,
     },
     closing: {
       kicker: "Let's Unlock Your Basement's Potential",
@@ -136,11 +91,11 @@ export const basementDevelopmentServices: Record<string, ServiceDetailData> = {
       tagline: 'Reimagine Your Basement. Rediscover Its Potential.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: basementRenovationsStair,
-        alt: 'Modernized Calgary basement staircase and lower level renovated by Falcon Contracting with a vertical wood slat accent wall, plank flooring and recessed lighting.',
-        width: 1350,
-        height: 1800,
-        position: '50% 48%',
+        src: basementRenovationsHero,
+        alt: 'Renovated Calgary basement staircase, vertical wood-slat feature wall, custom wet bar with stone backsplash and sliding barn doors by Falcon Contracting.',
+        width: 1024,
+        height: 1024,
+        position: '50% 45%',
       },
     },
     description: {
@@ -179,43 +134,7 @@ export const basementDevelopmentServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Basement Renovation Projects',
       intro: 'Discover how outdated and underutilized basements can be transformed into modern, functional and beautifully renovated living spaces through thoughtful planning and quality craftsmanship.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: basementRenovationsStair,
-          alt: 'Renovated Calgary basement staircase and lower-level living area featuring a vertical wood slat accent wall, new plank flooring and recessed lighting.',
-          caption: 'Modernized Calgary basement staircase and lower level featuring a vertical wood slat accent wall, updated plank flooring and recessed lighting.',
-          width: 1350,
-          height: 1800,
-        },
-        {
-          src: houseFinishedBasement,
-          alt: 'Renovated lower-level basement room with wood-look flooring, neutral walls, white closet doors and finished ceiling bulkhead.',
-          caption: 'Refreshed lower-level room with new wood-look flooring, neutral painted walls, white closet doors and clean trim details.',
-          width: 1800,
-          height: 1352,
-        },
-        {
-          src: basementProjectPhotos[0].image,
-          alt: basementProjectPhotos[0].alt,
-          caption: basementProjectPhotos[0].caption,
-          width: basementProjectPhotos[0].width,
-          height: basementProjectPhotos[0].height,
-        },
-        {
-          src: basementProjectPhotos[1].image,
-          alt: basementProjectPhotos[1].alt,
-          caption: basementProjectPhotos[1].caption,
-          width: basementProjectPhotos[1].width,
-          height: basementProjectPhotos[1].height,
-        },
-        {
-          src: basementProjectPhotos[2].image,
-          alt: basementProjectPhotos[2].alt,
-          caption: basementProjectPhotos[2].caption,
-          width: basementProjectPhotos[2].width,
-          height: basementProjectPhotos[2].height,
-        },
-      ],
+      photos: basementRenovationsCarouselPhotos,
     },
     closing: {
       kicker: "Let's Reimagine Your Basement",
@@ -241,10 +160,10 @@ export const basementDevelopmentServices: Record<string, ServiceDetailData> = {
       tagline: "Create Independent Living Space. Unlock Your Property's Potential.",
       cta: 'Get a Free Estimate',
       photo: {
-        src: secondarySuiteKitchen,
-        alt: 'Completed secondary suite kitchen with custom cabinetry, light countertops, tile backsplash and stainless steel appliances in Calgary.',
-        width: 2000,
-        height: 924,
+        src: secondarySuiteHero,
+        alt: 'Completed Calgary legal secondary suite by Falcon Contracting featuring a bright open living space, floating storage cabinetry, plank flooring, recessed lighting and two-tone suite kitchen.',
+        width: 1024,
+        height: 576,
         position: '50% 50%',
       },
     },
@@ -289,43 +208,7 @@ export const basementDevelopmentServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Secondary Suite Projects',
       intro: 'Discover how thoughtful layouts, coordinated construction and quality craftsmanship come together to create comfortable, functional and professionally finished independent living spaces.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: secondarySuiteKitchen,
-          alt: 'Completed secondary suite kitchen with custom cabinetry, light countertops, tile backsplash and stainless steel appliances in Calgary.',
-          caption: 'Completed basement secondary suite kitchen featuring custom cabinetry, light countertops, tile backsplash and stainless steel appliances.',
-          width: 2000,
-          height: 924,
-        },
-        {
-          src: secondarySuiteLiving,
-          alt: 'Finished independent basement living area in Calgary with luxury vinyl plank flooring, drywall bulkheads, interior doors and recessed lighting.',
-          caption: 'Finished independent basement living area with luxury vinyl plank flooring, clean drywall bulkheads, interior doors and recessed lighting.',
-          width: 2000,
-          height: 1502,
-        },
-        {
-          src: secondarySuiteShower,
-          alt: 'Completed secondary suite bathroom with tiled shower, glass enclosure and modern vanity finishes in Calgary.',
-          caption: 'Completed secondary suite bathroom with tiled shower enclosure, modern vanity and coordinated flooring.',
-          width: 1800,
-          height: 1800,
-        },
-        {
-          src: secondarySuiteBathroom,
-          alt: 'Completed secondary suite bathroom featuring contemporary vanity storage, modern fixtures and tiled finishes in Calgary.',
-          caption: 'Secondary suite bathroom detail showing contemporary fixtures, vanity storage and clean tiled finishes.',
-          width: 1352,
-          height: 1800,
-        },
-        {
-          src: peymanFraming,
-          alt: 'Basement construction stage showing wood partition framing, framed openings, exposed ceiling joists and rough-in services over concrete floor.',
-          caption: 'Construction-stage basement partition framing and service rough-ins prior to insulation, fire and sound separation, and interior finishing.',
-          width: 1600,
-          height: 1600,
-        },
-      ],
+      photos: secondarySuitesCarouselPhotos,
     },
     closing: {
       kicker: "Unlock Your Property's Potential",
