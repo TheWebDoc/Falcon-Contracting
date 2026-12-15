@@ -2,14 +2,14 @@ import type { ServiceDetailData } from '@/components/service-detail';
 import { kitchenCarouselPhotos } from '@/data/kitchenProjectPhotos';
 import { bathroomCarouselPhotos } from '@/data/bathroomProjectPhotos';
 import { fullHomeCarouselPhotos } from '@/data/renovationProjectPhotos';
-import { wallRemovalProjectPhotos } from '@/data/wallRemovalProjectPhotos';
+import { wallRemovalCarouselPhotos } from '@/data/wallRemovalProjectPhotos';
 import { homeAdditionProjectPhotos } from '@/data/homeAdditionProjectPhotos';
 
 import kitchenHeroPhoto from '@assets/Hero--calgary-kitchen-renovations-hero_1797370728623.webp';
 import bathroomHeroPhoto from '@assets/Hero--calgary-bathroom-renovations-hero_1797370818275.webp';
 import fullHomeHeroPhoto from '@assets/11--calgary-load-bearing-wall-removal-02-04-after_1797371172595.webp';
 import wallRemovalHeroPhoto from '@assets/Hero--calgary-load-bearing-wall-removal-01-04-after_1797371369959.webp';
-import additionFinishedExterior from '@assets/falcon-addition-finished-exterior.webp';
+import additionFinishedExterior from '@assets/Hero--calgary-home-addition-project-01-05_1797371447909.webp';
 
 const HOME_RENOVATIONS_DIVISION = { name: 'Home Renovations', href: '/services/home-renovations' };
 
@@ -266,13 +266,7 @@ export const homeRenovationServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Structural Transformations',
       intro: 'From structural beam installations to complete open-concept transformations, discover the craftsmanship, technical expertise and attention to detail behind our load-bearing wall removal projects.',
       cta: 'View All Projects',
-      photos: wallRemovalProjectPhotos.map((photo) => ({
-        src: photo.image,
-        alt: photo.alt,
-        caption: photo.caption,
-        width: photo.width,
-        height: photo.height,
-      })),
+      photos: wallRemovalCarouselPhotos,
     },
     closing: {
       kicker: "Let's Open Up Your Living Space",
@@ -300,8 +294,8 @@ export const homeRenovationServices: Record<string, ServiceDetailData> = {
       photo: {
         src: additionFinishedExterior,
         alt: 'Completed rear home addition in Calgary by Falcon Contracting featuring light stucco, white trim, corner windows and roof integration beside the backyard deck.',
-        width: 1600,
-        height: 1600,
+        width: 1920,
+        height: 1920,
         position: '50% 45%',
       },
     },
