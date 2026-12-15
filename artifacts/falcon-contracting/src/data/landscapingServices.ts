@@ -2,6 +2,7 @@ import type { ServiceDetailData } from '@/components/service-detail';
 import { deckCarouselPhotos } from '@/data/landscapingCarouselPhotos';
 
 import deckHero from '@assets/calgary-deck-construction-15_1797372052059.webp';
+import fenceHero from '@assets/11--calgary-fence-construction-11_1797372191719.webp';
 import compositeDeck from '@assets/20250928_170229_1788207115440.webp';
 import woodDeck from '@assets/falcon4_1787964676730.webp';
 import cedarFence from '@assets/20251003_104810_1788207160724.webp';
@@ -88,11 +89,11 @@ export const landscapingServices: Record<string, ServiceDetailData> = {
       tagline: 'Privacy, Security & Style.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: cedarFence,
-        alt: 'New residential cedar privacy fence constructed by Falcon Contracting in Calgary.',
-        width: 2000,
-        height: 924,
-        position: '50% 50%',
+        src: fenceHero,
+        alt: 'New residential wood privacy fence constructed by Falcon Contracting along a spacious Calgary yard framed by mature spruce trees and autumn leaves.',
+        width: 1024,
+        height: 473,
+        position: '50% 45%',
       },
     },
     description: {
