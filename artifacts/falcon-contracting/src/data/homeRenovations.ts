@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import type { FaqItem } from '@/components/falcon-ui';
 
-import photoHeroKitchen from '@assets/falcon-kitchen-island-grey-cabinets.webp';
+import photoHeroKitchen from '@assets/SO-01-Home-Renovations--20221203_193136_1797369994546.webp';
 import photoKitchen from '@assets/falcon-kavan-kitchen-sink-backsplash.webp';
 import photoBathroom from '@assets/falcon-bathroom-glass-shower-room.webp';
 import photoFullHome from '@assets/Falcon3_1787964656305.webp';
@@ -56,7 +56,7 @@ export const homeRenovationsOverview: DivisionOverviewData = {
     ],
     cta: 'Get a Free Estimate',
     navAriaLabel: 'Jump to a renovation service',
-    photo: { src: photoHeroKitchen, alt: 'Renovated Calgary kitchen by Falcon Contracting with a large island, grey shaker cabinets and stainless steel appliances.', width: 1800, height: 1013 },
+    photo: { src: photoHeroKitchen, alt: 'Renovated Calgary bathroom by Falcon Contracting featuring a backlit oval mirror, glass vessel sink, dark vanity and wood-look tile flooring.', width: 1024, height: 1024 },
   },
   services: [
     {
