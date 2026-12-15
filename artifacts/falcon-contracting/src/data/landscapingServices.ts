@@ -1,18 +1,17 @@
 import type { ServiceDetailData } from '@/components/service-detail';
-import { deckCarouselPhotos, fenceCarouselPhotos } from '@/data/landscapingCarouselPhotos';
+import {
+  completeLandscapingCarouselPhotos,
+  deckCarouselPhotos,
+  fenceCarouselPhotos,
+  patiosCarouselPhotos,
+  retainingWallsCarouselPhotos,
+} from '@/data/landscapingCarouselPhotos';
 
 import deckHero from '@assets/calgary-deck-construction-15_1797372052059.webp';
 import fenceHero from '@assets/11--calgary-fence-construction-11_1797372191719.webp';
 import patioHero from '@assets/calgary-patios-paving-stones-01_1797372276434.webp';
-import compositeDeck from '@assets/20250928_170229_1788207115440.webp';
-import woodDeck from '@assets/falcon4_1787964676730.webp';
-import cedarFence from '@assets/20251003_104810_1788207160724.webp';
-import patioPaversGarden from '@assets/PXL_20250609_221959473_1788206953307.webp';
-import patioPaversFinished from '@assets/PXL_20250609_221615345_1788206995349.webp';
-import patioPaversAerial from '@assets/20250605_200900_1788206982005.webp';
-import frontLandscaping from '@assets/20250725_144702_1788207036749.webp';
-import backyardTransformation from '@assets/falcon-home-card-landscaping.webp';
-import residentialExterior from '@assets/falcon6_1787964708171.webp';
+import retainingWallHero from '@assets/calgary-retaining-walls-02_1797372363803.webp';
+import completeLandscapingHero from '@assets/calgary-complete-landscaping-02_1797372422258.webp';
 
 const LANDSCAPING_DIVISION = { name: 'Landscaping & Outdoor Living', href: '/services/landscaping' };
 
@@ -182,29 +181,7 @@ export const landscapingServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Patios & Paving Stone Projects',
       intro: 'Discover completed hardscaping and the construction quality behind our outdoor spaces.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: patioPaversGarden,
-          alt: 'Completed Calgary-area backyard patio with paving stones, raised garden bed and privacy fencing.',
-          caption: 'Completed residential paving stone patio laid with crisp edges beside raised garden beds and fencing.',
-          width: 2000,
-          height: 1125,
-        },
-        {
-          src: patioPaversFinished,
-          alt: 'Patterned patio pavers installed beside a backyard fence and timber garden bed in Calgary.',
-          caption: 'Patterned paving stone installation prepared with compacted base and clean transitions to surrounding yard features.',
-          width: 2000,
-          height: 1125,
-        },
-        {
-          src: patioPaversAerial,
-          alt: 'Newly installed paving stone patio viewed from above beside raised garden beds in Calgary.',
-          caption: 'Full-layout view of a Calgary backyard paving stone patio designed for durable everyday outdoor living.',
-          width: 2000,
-          height: 2000,
-        },
-      ],
+      photos: patiosCarouselPhotos,
     },
     closing: {
       kicker: "Let's Build Your Outdoor Space",
@@ -230,11 +207,11 @@ export const landscapingServices: Record<string, ServiceDetailData> = {
       tagline: 'Engineered for Stability. Designed for Beauty.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: patioPaversFinished,
-        alt: 'Raised timber garden retaining wall beside a newly paved Calgary backyard patio.',
-        width: 2000,
-        height: 1125,
-        position: '50% 50%',
+        src: retainingWallHero,
+        alt: 'Curved concrete block retaining wall with smooth capstones framing a landscaped Calgary front-yard spruce tree and dark rock bed constructed by Falcon Contracting.',
+        width: 1024,
+        height: 473,
+        position: '50% 60%',
       },
     },
     description: {
@@ -270,22 +247,7 @@ export const landscapingServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Retaining Wall Projects',
       intro: 'From decorative garden walls to functional retaining structures and terraced outdoor spaces, discover how thoughtful planning, quality materials and professional craftsmanship come together to transform challenging terrain into beautiful, usable landscapes.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: patioPaversFinished,
-          alt: 'Raised timber garden wall integrated beside paving stones and backyard fencing in Calgary.',
-          caption: 'Raised timber landscape wall framing a planting bed beside newly installed backyard paving stones.',
-          width: 2000,
-          height: 1125,
-        },
-        {
-          src: backyardTransformation,
-          alt: 'Timber-framed raised landscape garden wall with evergreens alongside backyard turf and stepping stones in Calgary.',
-          caption: 'Timber-framed raised garden wall defining planting elevation cleanly along a finished Calgary yard.',
-          width: 1600,
-          height: 900,
-        },
-      ],
+      photos: retainingWallsCarouselPhotos,
     },
     closing: {
       kicker: 'Build a Stronger Foundation for Your Landscape',
@@ -311,11 +273,11 @@ export const landscapingServices: Record<string, ServiceDetailData> = {
       tagline: 'Your Outdoor Vision. Our Expertise. Exceptional Results.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: frontLandscaping,
-        alt: 'Completed Calgary front-yard landscaping transformation with decorative rock, river stones and evergreen shrubs.',
-        width: 2000,
-        height: 900,
-        position: '50% 50%',
+        src: completeLandscapingHero,
+        alt: 'Complete Calgary backyard transformation by Falcon Contracting combining a composite deck, curved brick paver patio and walkway, fresh green lawn, dark mulch planting bed and wood privacy fence.',
+        width: 1024,
+        height: 1024,
+        position: '50% 58%',
       },
     },
     description: {
@@ -357,50 +319,7 @@ export const landscapingServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Complete Landscape Transformations',
       intro: 'From undeveloped yards to beautifully finished outdoor living spaces, discover how thoughtful planning, coordinated construction and quality craftsmanship bring our landscaping projects to life. Explore the possibilities for transforming your own property.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: backyardTransformation,
-          alt: 'Completed Calgary backyard landscaping transformation with artificial turf, timber-framed garden bed, evergreens, stepping stones and privacy fencing.',
-          caption: 'Multi-feature Calgary backyard transformation combining artificial grass, stepping stones, raised timber garden beds and fencing.',
-          width: 1600,
-          height: 900,
-        },
-        {
-          src: frontLandscaping,
-          alt: 'Front-yard landscaping in Calgary with decorative white rock, river stones and shaped evergreen shrubs.',
-          caption: 'Low-maintenance front-yard landscape installation featuring decorative rock, river stone borders and evergreen planting.',
-          width: 2000,
-          height: 900,
-        },
-        {
-          src: patioPaversGarden,
-          alt: 'Completed Calgary-area backyard patio with paving stones, raised garden bed and privacy fencing.',
-          caption: 'Coordinated backyard hardscaping and garden-bed construction enclosed by residential wood fencing.',
-          width: 2000,
-          height: 1125,
-        },
-        {
-          src: compositeDeck,
-          alt: 'Dark composite deck with white railings beside a Calgary residential home.',
-          caption: 'Custom composite deck integrated seamlessly into the surrounding residential yard.',
-          width: 2000,
-          height: 900,
-        },
-        {
-          src: cedarFence,
-          alt: 'New cedar privacy fence enclosing a sunny Calgary residential backyard.',
-          caption: 'New residential cedar privacy fence defining the yard perimeter cleanly.',
-          width: 2000,
-          height: 924,
-        },
-        {
-          src: residentialExterior,
-          alt: 'Finished Calgary residential front entry with stone, planting and front landscaping.',
-          caption: 'Coordinated front entry landscaping and exterior curb-appeal finish.',
-          width: 765,
-          height: 1020,
-        },
-      ],
+      photos: completeLandscapingCarouselPhotos,
     },
     closing: {
       kicker: "Let's Bring Your Outdoor Vision to Life",
