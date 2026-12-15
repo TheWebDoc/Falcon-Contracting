@@ -3,7 +3,7 @@ import { kitchenCarouselPhotos } from '@/data/kitchenProjectPhotos';
 import { bathroomCarouselPhotos } from '@/data/bathroomProjectPhotos';
 import { fullHomeCarouselPhotos } from '@/data/renovationProjectPhotos';
 import { wallRemovalCarouselPhotos } from '@/data/wallRemovalProjectPhotos';
-import { homeAdditionProjectPhotos } from '@/data/homeAdditionProjectPhotos';
+import { homeAdditionCarouselPhotos } from '@/data/homeAdditionProjectPhotos';
 
 import kitchenHeroPhoto from '@assets/Hero--calgary-kitchen-renovations-hero_1797370728623.webp';
 import bathroomHeroPhoto from '@assets/Hero--calgary-bathroom-renovations-hero_1797370818275.webp';
@@ -337,29 +337,7 @@ export const homeRenovationServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Home Addition Projects',
       intro: 'Discover how thoughtful planning, structural expertise and quality craftsmanship come together to create additional living spaces that complement and enhance existing homes.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: homeAdditionProjectPhotos[2].image,
-          alt: homeAdditionProjectPhotos[2].alt,
-          caption: homeAdditionProjectPhotos[2].caption,
-          width: homeAdditionProjectPhotos[2].width,
-          height: homeAdditionProjectPhotos[2].height,
-        },
-        {
-          src: homeAdditionProjectPhotos[0].image,
-          alt: homeAdditionProjectPhotos[0].alt,
-          caption: homeAdditionProjectPhotos[0].caption,
-          width: homeAdditionProjectPhotos[0].width,
-          height: homeAdditionProjectPhotos[0].height,
-        },
-        {
-          src: homeAdditionProjectPhotos[1].image,
-          alt: homeAdditionProjectPhotos[1].alt,
-          caption: homeAdditionProjectPhotos[1].caption,
-          width: homeAdditionProjectPhotos[1].width,
-          height: homeAdditionProjectPhotos[1].height,
-        },
-      ],
+      photos: homeAdditionCarouselPhotos,
     },
     closing: {
       kicker: "Let's Make Room for More",
