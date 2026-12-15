@@ -1,11 +1,10 @@
 import type { ServiceDetailData } from '@/components/service-detail';
-import { kitchenCarouselPhotos, kitchenProjectPhotos } from '@/data/kitchenProjectPhotos';
-import { bathroomCarouselPhotos, bathroomProjectPhotos } from '@/data/bathroomProjectPhotos';
-import { renovationProjectPhotos } from '@/data/renovationProjectPhotos';
+import { kitchenCarouselPhotos } from '@/data/kitchenProjectPhotos';
+import { bathroomCarouselPhotos } from '@/data/bathroomProjectPhotos';
+import { fullHomeCarouselPhotos } from '@/data/renovationProjectPhotos';
 import { wallRemovalProjectPhotos } from '@/data/wallRemovalProjectPhotos';
 import { homeAdditionProjectPhotos } from '@/data/homeAdditionProjectPhotos';
 
-import falconLivingRoom from '@assets/Falcon3_1787964656305.webp';
 import kitchenHeroPhoto from '@assets/Hero--calgary-kitchen-renovations-hero_1797370728623.webp';
 import bathroomHeroPhoto from '@assets/Hero--calgary-bathroom-renovations-hero_1797370818275.webp';
 import fullHomeHeroPhoto from '@assets/11--calgary-load-bearing-wall-removal-02-04-after_1797371172595.webp';
@@ -200,57 +199,7 @@ export const homeRenovationServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Home Transformations',
       intro: 'Discover how thoughtful planning, quality craftsmanship and coordinated construction come together to transform homes into beautiful, functional living spaces.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: renovationProjectPhotos[0].image,
-          alt: renovationProjectPhotos[0].alt,
-          caption: renovationProjectPhotos[0].caption,
-          width: renovationProjectPhotos[0].width,
-          height: renovationProjectPhotos[0].height,
-        },
-        {
-          src: falconLivingRoom,
-          alt: 'Open-concept Calgary living and dining room renovation with fireplace surround, seating and warm wood flooring.',
-          caption: 'Completed open-concept main living and dining room renovation with updated fireplace surround, warm flooring and neutral finishes.',
-          width: 768,
-          height: 1020,
-        },
-        {
-          src: renovationProjectPhotos[4].image,
-          alt: renovationProjectPhotos[4].alt,
-          caption: renovationProjectPhotos[4].caption,
-          width: renovationProjectPhotos[4].width,
-          height: renovationProjectPhotos[4].height,
-        },
-        {
-          src: renovationProjectPhotos[1].image,
-          alt: renovationProjectPhotos[1].alt,
-          caption: renovationProjectPhotos[1].caption,
-          width: renovationProjectPhotos[1].width,
-          height: renovationProjectPhotos[1].height,
-        },
-        {
-          src: renovationProjectPhotos[2].image,
-          alt: renovationProjectPhotos[2].alt,
-          caption: renovationProjectPhotos[2].caption,
-          width: renovationProjectPhotos[2].width,
-          height: renovationProjectPhotos[2].height,
-        },
-        {
-          src: wallRemovalProjectPhotos[5].image,
-          alt: wallRemovalProjectPhotos[5].alt,
-          caption: wallRemovalProjectPhotos[5].caption,
-          width: wallRemovalProjectPhotos[5].width,
-          height: wallRemovalProjectPhotos[5].height,
-        },
-        {
-          src: kitchenProjectPhotos[0].image,
-          alt: kitchenProjectPhotos[0].alt,
-          caption: kitchenProjectPhotos[0].caption,
-          width: kitchenProjectPhotos[0].width,
-          height: kitchenProjectPhotos[0].height,
-        },
-      ],
+      photos: fullHomeCarouselPhotos,
     },
     closing: {
       kicker: "Let's Transform Your Home",
