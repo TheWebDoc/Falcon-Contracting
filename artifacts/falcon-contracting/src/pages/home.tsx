@@ -15,7 +15,7 @@ import heroBasement from '@assets/falcon-peyman-basement-living-area.webp';
 import heroGarage from '@assets/HP-03--garage_1797368908026.webp';
 import heroLandscape from '@assets/HP-04--IMG-20250625-WA0000_1797368989317.webp';
 import cardRenovation from '@assets/Falcon3_1787964656305.webp';
-import cardBasement from '@assets/falcon-home-card-basements.webp';
+import cardBasement from '@assets/HP-06--20261123_175139_1797369197004.webp';
 import cardGarage from '@assets/falcon-detached-garage-completed-hero.webp';
 import cardLandscape from '@assets/PXL_20250609_221959473_1788206953307.webp';
 
@@ -28,7 +28,7 @@ const trust = [
 
 const serviceCards = [
   { key: 'home-renovations', image: cardRenovation, alt: 'Completed Falcon living room renovation in a Calgary home.', body: 'Transform your home with expert renovations, modern designs and quality craftsmanship.', cta: 'Explore Renovations' },
-  { key: 'basement-development', image: cardBasement, alt: 'Finished basement developed by Falcon Contracting.', body: 'Unlock your basement’s potential with functional living spaces and legal secondary suites.', cta: 'Explore Basements' },
+  { key: 'basement-development', image: cardBasement, alt: 'Completed Calgary basement development by Falcon Contracting featuring wood-look flooring, recessed lighting, floating media console and basement kitchen.', body: 'Unlock your basement’s potential with functional living spaces and legal secondary suites.', cta: 'Explore Basements' },
   { key: 'detached-garages', image: cardGarage, alt: 'Completed detached double-car garage in Calgary built by Falcon Contracting with dark siding and overhead garage door.', body: 'Custom-built garages designed around your property, lifestyle and storage needs.', cta: 'Explore Garages' },
   { key: 'landscaping-outdoor-living', image: cardLandscape, alt: 'Completed Calgary backyard paving stone patio beside raised garden beds and wood privacy fencing.', body: 'Create beautiful, functional outdoor spaces that complement your home.', cta: 'Explore Landscaping' },
 ];
