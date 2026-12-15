@@ -7,12 +7,12 @@ import {
 import type { FaqItem } from '@/components/falcon-ui';
 import type { DivisionOverviewData } from '@/data/homeRenovations';
 
-import photoHeroLandscaping from '@assets/falcon-home-card-landscaping.webp';
-import photoDeck from '@assets/20250928_170229_1788207115440.webp';
-import photoFence from '@assets/20251003_104810_1788207160724.webp';
-import photoPatio from '@assets/PXL_20250609_221959473_1788206953307.webp';
-import photoRetainingWall from '@assets/PXL_20250609_221615345_1788206995349.webp';
-import photoCompleteLandscaping from '@assets/20250725_144702_1788207036749.webp';
+import photoHeroLandscaping from '@assets/lo-01-hero.webp';
+import photoDeck from '@assets/lo-02-deck-construction.webp';
+import photoFence from '@assets/lo-03-fence-construction.webp';
+import photoPatio from '@assets/lo-04-patios-paving-stones.webp';
+import photoRetainingWall from '@assets/lo-05-retaining-walls.webp';
+import photoCompleteLandscaping from '@assets/lo-06-complete-landscaping.webp';
 
 export const landscapingFaqs: FaqItem[] = [
   {
@@ -74,10 +74,11 @@ export const landscapingOverview: DivisionOverviewData = {
     navAriaLabel: 'Jump to a landscaping and outdoor living service',
     photo: {
       src: photoHeroLandscaping,
-      alt: 'Completed Calgary backyard landscaping transformation by Falcon Contracting with artificial turf, a timber-framed raised garden bed with evergreens, stepping stones and privacy fencing.',
+      alt: 'Expansive Calgary backyard paving stone patio built by Falcon Contracting with warm string-lit stained wood privacy fencing, black rock edging and corner planting bed.',
       width: 1600,
-      height: 900,
-      position: '50% 50%',
+      height: 800,
+      position: '50% 45%',
+      frameClass: 'aspect-[16/9]',
     },
   },
   services: [
@@ -106,8 +107,8 @@ export const landscapingOverview: DivisionOverviewData = {
       tone: 'light',
       photo: {
         src: photoDeck,
-        alt: 'Completed dark composite deck with white aluminum railings and stairs built by Falcon Contracting beside a Calgary home.',
-        width: 2000,
+        alt: 'Elevated dark composite deck and stairs with white aluminum railings and concrete pile footings built by Falcon Contracting in Calgary.',
+        width: 1600,
         height: 900,
         position: '50% 50%',
       },
@@ -137,10 +138,10 @@ export const landscapingOverview: DivisionOverviewData = {
       tone: 'dark',
       photo: {
         src: photoFence,
-        alt: 'Completed cedar privacy fence built by Falcon Contracting enclosing a sunny Calgary backyard.',
-        width: 2000,
-        height: 924,
-        position: '45% 50%',
+        alt: 'Completed warm wood privacy fence with post caps and crisp horizontal framing built by Falcon Contracting in a sunny Calgary backyard.',
+        width: 1600,
+        height: 800,
+        position: '50% 50%',
       },
     },
     {
@@ -168,10 +169,10 @@ export const landscapingOverview: DivisionOverviewData = {
       tone: 'light',
       photo: {
         src: photoPatio,
-        alt: 'Completed Calgary paving stone patio by Falcon Contracting with dark border pavers, stepping-stone walkway and raised garden bed.',
-        width: 2000,
-        height: 1125,
-        position: '55% 55%',
+        alt: 'Curved flagstone-style patio with charcoal soldier-course paver border and built-in stone fire pit built by Falcon Contracting in Calgary.',
+        width: 1600,
+        height: 758,
+        position: '50% 45%',
       },
     },
     {
@@ -199,10 +200,10 @@ export const landscapingOverview: DivisionOverviewData = {
       tone: 'dark',
       photo: {
         src: photoRetainingWall,
-        alt: 'Timber garden retaining wall and raised planting bed built by Falcon Contracting beside a paved Calgary backyard patio and privacy fence.',
-        width: 2000,
-        height: 1125,
-        position: '55% 60%',
+        alt: 'Curved natural grey segmental block retaining wall with smooth capstones, dark crushed rock bed and feature boulder built by Falcon Contracting in Calgary.',
+        width: 1600,
+        height: 758,
+        position: '50% 55%',
       },
     },
     {
@@ -230,10 +231,10 @@ export const landscapingOverview: DivisionOverviewData = {
       tone: 'light',
       photo: {
         src: photoCompleteLandscaping,
-        alt: 'Completed Calgary front-yard landscaping by Falcon Contracting with decorative rock, river stone edging and shaped evergreen shrubs.',
-        width: 2000,
+        alt: 'Complete Calgary backyard landscaping transformation by Falcon Contracting featuring a paving stone patio, stepping-stone rock walkway, artificial turf, timber-framed planting beds with evergreens and dark privacy fencing.',
+        width: 1600,
         height: 900,
-        position: '50% 55%',
+        position: '50% 50%',
       },
     },
   ],

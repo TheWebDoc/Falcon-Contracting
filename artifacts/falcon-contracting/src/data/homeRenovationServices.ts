@@ -1,14 +1,13 @@
 import type { ServiceDetailData } from '@/components/service-detail';
-import { kitchenProjectPhotos } from '@/data/kitchenProjectPhotos';
-import { bathroomProjectPhotos } from '@/data/bathroomProjectPhotos';
+import { kitchenCarouselPhotos, kitchenProjectPhotos } from '@/data/kitchenProjectPhotos';
+import { bathroomCarouselPhotos, bathroomProjectPhotos } from '@/data/bathroomProjectPhotos';
 import { renovationProjectPhotos } from '@/data/renovationProjectPhotos';
 import { wallRemovalProjectPhotos } from '@/data/wallRemovalProjectPhotos';
 import { homeAdditionProjectPhotos } from '@/data/homeAdditionProjectPhotos';
 
-import falconKitchen from '@assets/falcon2_1787964570371.webp';
 import falconLivingRoom from '@assets/Falcon3_1787964656305.webp';
-import greyKitchenIsland from '@assets/falcon-kitchen-island-grey-cabinets.webp';
-import freestandingTub from '@assets/falcon-bathroom-freestanding-tub.webp';
+import kitchenHeroPhoto from '@assets/Hero--calgary-kitchen-renovations-hero_1797370728623.webp';
+import bathroomHeroPhoto from '@assets/Hero--calgary-bathroom-renovations-hero_1797370818275.webp';
 import mainLivingRoom from '@assets/falcon-house-main-living-room.webp';
 import vinceteOpenLivingArea from '@assets/falcon-vincete-open-living-area.webp';
 import additionFinishedExterior from '@assets/falcon-addition-finished-exterior.webp';
@@ -30,10 +29,10 @@ export const homeRenovationServices: Record<string, ServiceDetailData> = {
       tagline: 'Beautiful Spaces. Functional Designs. Exceptional Craftsmanship.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: greyKitchenIsland,
-        alt: 'Completed Calgary kitchen renovation by Falcon Contracting featuring grey shaker cabinetry, a light island countertop, black sink and faucet, subway-tile backsplash and glass pendant lighting.',
-        width: 1800,
-        height: 1013,
+        src: kitchenHeroPhoto,
+        alt: 'Completed modern Calgary kitchen renovation by Falcon Contracting featuring glossy white cabinetry with wood pulls, herringbone wood pantry, vertical tile backsplash, stainless range hood and built-in wall oven.',
+        width: 1024,
+        height: 768,
         position: '50% 50%',
       },
     },
@@ -69,43 +68,7 @@ export const homeRenovationServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Kitchen Renovation Projects',
       intro: 'Discover the quality craftsmanship, thoughtful designs and attention to detail behind our completed kitchen renovations.',
       cta: 'View All Projects',
-      photos: [
-        {
-          src: kitchenProjectPhotos[0].image,
-          alt: kitchenProjectPhotos[0].alt,
-          caption: kitchenProjectPhotos[0].caption,
-          width: kitchenProjectPhotos[0].width,
-          height: kitchenProjectPhotos[0].height,
-        },
-        {
-          src: kitchenProjectPhotos[1].image,
-          alt: kitchenProjectPhotos[1].alt,
-          caption: kitchenProjectPhotos[1].caption,
-          width: kitchenProjectPhotos[1].width,
-          height: kitchenProjectPhotos[1].height,
-        },
-        {
-          src: falconKitchen,
-          alt: 'Completed Calgary-area kitchen renovation with white cabinetry, light countertops and stainless steel appliances.',
-          caption: 'Completed Calgary kitchen renovation featuring white cabinetry, light countertops, coordinated backsplash and stainless steel appliances.',
-          width: 1360,
-          height: 612,
-        },
-        {
-          src: kitchenProjectPhotos[2].image,
-          alt: kitchenProjectPhotos[2].alt,
-          caption: kitchenProjectPhotos[2].caption,
-          width: kitchenProjectPhotos[2].width,
-          height: kitchenProjectPhotos[2].height,
-        },
-        {
-          src: kitchenProjectPhotos[3].image,
-          alt: kitchenProjectPhotos[3].alt,
-          caption: kitchenProjectPhotos[3].caption,
-          width: kitchenProjectPhotos[3].width,
-          height: kitchenProjectPhotos[3].height,
-        },
-      ],
+      photos: kitchenCarouselPhotos,
     },
     closing: {
       kicker: "Let's Transform Your Kitchen",
@@ -131,10 +94,10 @@ export const homeRenovationServices: Record<string, ServiceDetailData> = {
       tagline: 'Exceptional Comfort. Timeless Style. Quality Craftsmanship.',
       cta: 'Get a Free Estimate',
       photo: {
-        src: freestandingTub,
-        alt: 'Completed Calgary bathroom renovation by Falcon Contracting with a white freestanding bathtub, floor-mounted filler, marble-look wall tile and dark hexagonal flooring.',
-        width: 1800,
-        height: 832,
+        src: bathroomHeroPhoto,
+        alt: 'Completed Calgary bathroom renovation by Falcon Contracting with a freestanding soaking tub, brushed brass tub filler, marble-look wall tile, white vanity and arched black-framed mirror.',
+        width: 1024,
+        height: 576,
         position: '50% 55%',
       },
     },
@@ -166,13 +129,7 @@ export const homeRenovationServices: Record<string, ServiceDetailData> = {
       title: 'Explore Our Bathroom Renovation Projects',
       intro: 'Discover how thoughtful design, quality materials and professional craftsmanship come together in our completed bathroom renovations.',
       cta: 'View All Projects',
-      photos: bathroomProjectPhotos.map((photo) => ({
-        src: photo.image,
-        alt: photo.alt,
-        caption: photo.caption,
-        width: photo.width,
-        height: photo.height,
-      })),
+      photos: bathroomCarouselPhotos,
     },
     closing: {
       kicker: "Let's Transform Your Bathroom",

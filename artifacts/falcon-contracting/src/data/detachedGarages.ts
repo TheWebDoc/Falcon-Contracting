@@ -6,9 +6,9 @@ import {
 import type { FaqItem } from '@/components/falcon-ui';
 import type { DivisionOverviewData } from '@/data/homeRenovations';
 
-import photoHeroGarage from '@assets/falcon-gabled-garage-exterior.webp';
-import photoGarageConstruction from '@assets/falcon-single-garage-completed.webp';
-import photoGarageFinishing from '@assets/falcon-garage-renovations-hero.webp';
+import photoHeroGarage from '@assets/dg-01-hero.webp';
+import photoGarageConstruction from '@assets/dg-02-garage-construction.webp';
+import photoGarageFinishing from '@assets/dg-03-garage-finishing-before-after.webp';
 
 export const detachedGarageFaqs: FaqItem[] = [
   {
@@ -70,10 +70,11 @@ export const detachedGaragesOverview: DivisionOverviewData = {
     navAriaLabel: 'Jump to a detached garage service',
     photo: {
       src: photoHeroGarage,
-      alt: 'Completed Calgary detached garage built by Falcon Contracting with blue-grey horizontal siding, white gable trim, concrete apron and an adjoining wood fence.',
+      alt: 'Completed dark-siding multi-bay detached garage in Calgary built by Falcon Contracting with white overhead garage doors, side entry doors, soffit pot lights and concrete apron.',
       width: 1600,
-      height: 1600,
-      position: '50% 48%',
+      height: 738,
+      position: '50% 50%',
+      frameClass: 'aspect-[16/9]',
     },
   },
   services: [
@@ -102,10 +103,10 @@ export const detachedGaragesOverview: DivisionOverviewData = {
       tone: 'light',
       photo: {
         src: photoGarageConstruction,
-        alt: 'Completed Calgary detached garage by Falcon Contracting with white siding, dark trim, dark overhead door and concrete apron.',
-        width: 1800,
-        height: 1013,
-        position: '58% 50%',
+        alt: 'New Calgary double detached garage built by Falcon Contracting showing dark horizontal siding, gabled roof, concrete slab, structural wood framing and man door.',
+        width: 1448,
+        height: 1086,
+        position: '50% 50%',
       },
     },
     {
@@ -133,10 +134,11 @@ export const detachedGaragesOverview: DivisionOverviewData = {
       tone: 'dark',
       photo: {
         src: photoGarageFinishing,
-        alt: 'Insulated and drywalled Calgary garage interior finished by Falcon Contracting with taped drywall, ceiling lighting, overhead door opener and built-in wall shelving.',
-        width: 2000,
-        height: 924,
-        position: '50% 50%',
+        alt: 'Before and after Calgary garage finishing by Falcon Contracting transforming taped drywall and bare concrete into a bright painted interior with LED ceiling lights, epoxy flake flooring and organized storage.',
+        width: 1600,
+        height: 800,
+        position: 'center top',
+        frameClass: 'aspect-[2/1]',
       },
     },
   ],
