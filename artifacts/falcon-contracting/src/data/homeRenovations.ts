@@ -7,7 +7,7 @@ import {
 import type { FaqItem } from '@/components/falcon-ui';
 
 import photoHeroKitchen from '@assets/SO-01-Home-Renovations--20221203_193136_1797369994546.webp';
-import photoKitchen from '@assets/falcon-kavan-kitchen-sink-backsplash.webp';
+import photoKitchen from '@assets/HR-02-_kitchen_1797370104454.webp';
 import photoBathroom from '@assets/falcon-bathroom-glass-shower-room.webp';
 import photoFullHome from '@assets/Falcon3_1787964656305.webp';
 import photoWallRemoval from '@assets/falcon-vincete-open-living-area.webp';
@@ -72,7 +72,7 @@ export const homeRenovationsOverview: DivisionOverviewData = {
         { label: 'Structural Modifications', icon: Columns3 }, { label: 'Appliance Installation', icon: Refrigerator },
       ],
       cta: 'Explore Kitchen Renovations', href: '/services/kitchen-renovations', tone: 'light',
-      photo: { src: photoKitchen, alt: 'Falcon kitchen renovation with quartz countertops, marble-look hexagon backsplash, grey slab cabinets and black undermount sink.', width: 1800, height: 810 },
+      photo: { src: photoKitchen, alt: 'Renovated Calgary kitchen by Falcon Contracting with warm grey shaker cabinetry, white subway tile backsplash, chimney range hood, quartz island and black undermount sink.', width: 1024, height: 682 },
     },
     {
       anchor: 'bathroom-renovations', navLabel: 'Bathroom Renovations', navIcon: Bath, kicker: 'Comfort, Style & Functionality', title: 'Bathroom Renovations',
