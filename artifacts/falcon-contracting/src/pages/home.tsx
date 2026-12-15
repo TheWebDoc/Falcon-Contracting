@@ -54,7 +54,7 @@ const heroTiles = [
   { image: heroRenovation, label: 'Home Renovations', alt: 'Before and after home renovation by Falcon Contracting showing a walled-off room transformed into an open-concept kitchen and dining area.', cls: 'col-span-2', position: 'center top' },
   { image: heroBasement, label: 'Basement Development', alt: 'Furnished Falcon basement with a stone feature wall and recessed lighting.', cls: '', position: 'center 58%' },
   { image: heroGarage, label: 'Detached Garages', alt: 'Completed dark-siding detached garage built by Falcon Contracting with white overhead doors, side entry doors and concrete apron.', cls: '', position: 'center 55%' },
-  { image: heroLandscape, label: 'Landscaping & Outdoor Living', alt: 'Completed Calgary backyard landscaping by Falcon Contracting with a circular paving stone patio, gazebo, artificial turf, decorative rock and cedar privacy fence.', cls: 'col-span-2', position: 'center 62%' },
+  { image: heroLandscape, label: 'Landscaping & Outdoor Living', alt: 'Completed Calgary backyard landscaping by Falcon Contracting with a circular paving stone patio, gazebo, artificial turf, decorative rock and cedar privacy fence.', cls: 'col-span-2', position: 'center 50%' },
 ];
 
 export default function HomePage() {
@@ -80,7 +80,7 @@ export default function HomePage() {
                 Read our reviews on Google <ArrowUpRight size={14} />
               </a>
             </div>
-            <div className="reveal reveal-d2 grid h-[480px] grid-cols-2 grid-rows-[1.55fr_1fr_.85fr] gap-2.5 sm:h-[580px]">
+            <div className="reveal reveal-d2 grid h-[560px] grid-cols-2 grid-rows-[1.45fr_1fr_1.4fr] gap-2.5 sm:h-[660px]">
               {heroTiles.map((t, i) => (
                 <figure key={t.label} className={`group relative overflow-hidden bg-[hsl(var(--charcoal-2))] ${t.cls}`}>
                   <img src={t.image} alt={t.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" style={{ objectPosition: t.position }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
