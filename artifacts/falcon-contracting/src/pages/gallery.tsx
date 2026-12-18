@@ -18,11 +18,17 @@ import { SiteFooter } from '@/components/site-footer';
 import { EstimateLink } from '@/components/falcon-ui';
 import { estimateHref } from '@/data/serviceHierarchy';
 import {
+  getCategoryPhotoCount,
   getPublishedProjects,
+  getServicePhotoCount,
+  getServicesForDivision,
   parseGalleryCategory,
+  parseGalleryService,
   projectCategories,
   type GalleryPhotoRecord,
+  type ProjectDivisionKey,
   type ProjectFilterKey,
+  type ProjectServiceFilterKey,
 } from '@/data/ourProjectsGallery';
 import { phone, phoneHref, trackFalconEvent } from '@/lib/falcon';
 import { cn } from '@/lib/utils';
@@ -45,10 +51,15 @@ function CategoryIcon({ categoryKey, active }: { categoryKey: ProjectFilterKey; 
   }
 }
 
-function readCategoryFromLocation(): ProjectFilterKey {
-  if (typeof window === 'undefined') return 'all';
+function readFiltersFromLocation(): {
+  category: ProjectFilterKey;
+  service: ProjectServiceFilterKey;
+} {
+  if (typeof window === 'undefined') return { category: 'all', service: 'all' };
   const params = new URLSearchParams(window.location.search);
-  return parseGalleryCategory(params.get('category'));
+  const category = parseGalleryCategory(params.get('category'));
+  const service = parseGalleryService(params.get('service'), category);
+  return { category, service };
 }
 
 function ProjectsLightbox({
@@ -106,7 +117,7 @@ function ProjectsLightbox({
           event.preventDefault();
           move(1);
         } else if (event.key === 'Tab') {
-          const buttons = dialogRef.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)');
+          const buttons = dialogRef.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])');
           if (!buttons?.length) return;
           const first = buttons[0];
           const last = buttons[buttons.length - 1];
@@ -132,7 +143,7 @@ function ProjectsLightbox({
       </button>
 
       <div
-        className="flex max-h-[78vh] w-full max-w-6xl items-center justify-center"
+        className="flex max-h-[72vh] w-full max-w-6xl items-center justify-center"
         style={{ touchAction: 'pan-y pinch-zoom' }}
         onTouchStart={(event) => {
           touchStartX.current = event.touches.length === 1 ? event.touches[0].clientX : null;
@@ -153,12 +164,23 @@ function ProjectsLightbox({
           alt={photo.alt}
           width={photo.width}
           height={photo.height}
-          className="max-h-[76vh] max-w-full object-contain"
+          className="max-h-[70vh] max-w-full object-contain"
           data-testid="img-lightbox-photo"
         />
       </div>
 
-      <div className="mt-5 flex w-full max-w-6xl items-center justify-between gap-4 text-white">
+      <div className="mt-4 max-w-3xl text-center">
+        <span className="inline-block rounded-[2px] border border-[hsl(var(--primary))]/50 bg-[hsl(var(--primary))]/15 px-2.5 py-0.5 font-mono-brand text-[10px] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--primary))]">
+          {photo.serviceLabel}
+        </span>
+        {photo.caption && (
+          <p className="mt-2 text-xs leading-5 text-white/80 sm:text-sm sm:leading-6">
+            {photo.caption}
+          </p>
+        )}
+      </div>
+
+      <div className="mt-4 flex w-full max-w-6xl items-center justify-between gap-4 text-white">
         <button
           type="button"
           onClick={() => move(-1)}
@@ -188,7 +210,9 @@ function ProjectsLightbox({
 }
 
 export default function OurProjectsPage({ seoNode }: { seoNode?: React.ReactNode }) {
-  const [activeCategory, setActiveCategory] = useState<ProjectFilterKey>(readCategoryFromLocation);
+  const initialFilters = useMemo(() => readFiltersFromLocation(), []);
+  const [activeCategory, setActiveCategory] = useState<ProjectFilterKey>(initialFilters.category);
+  const [activeService, setActiveService] = useState<ProjectServiceFilterKey>(initialFilters.service);
   const [visibleCount, setVisibleCount] = useState<number>(BATCH_SIZE);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const triggerButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -196,8 +220,10 @@ export default function OurProjectsPage({ seoNode }: { seoNode?: React.ReactNode
 
   useEffect(() => {
     const handlePopState = () => {
+      const next = readFiltersFromLocation();
       setLightboxIndex(null);
-      setActiveCategory(readCategoryFromLocation());
+      setActiveCategory(next.category);
+      setActiveService(next.service);
       setVisibleCount(BATCH_SIZE);
     };
     window.addEventListener('popstate', handlePopState);
@@ -209,23 +235,57 @@ export default function OurProjectsPage({ seoNode }: { seoNode?: React.ReactNode
     [activeCategory],
   );
 
-  const filteredPhotos = useMemo(() => getPublishedProjects(activeCategory), [activeCategory]);
+  const divisionServices = useMemo(
+    () => getServicesForDivision(activeCategory),
+    [activeCategory],
+  );
+
+  const activeServiceMeta = useMemo(
+    () => divisionServices.find((svc) => svc.key === activeService),
+    [divisionServices, activeService],
+  );
+
+  const filteredPhotos = useMemo(
+    () => getPublishedProjects(activeCategory, activeService),
+    [activeCategory, activeService],
+  );
   const visiblePhotos = useMemo(() => filteredPhotos.slice(0, visibleCount), [filteredPhotos, visibleCount]);
   const hasMore = visiblePhotos.length < filteredPhotos.length;
 
+  const updateUrl = (category: ProjectFilterKey, service: ProjectServiceFilterKey) => {
+    if (typeof window === 'undefined') return;
+    if (category === 'all') {
+      window.history.pushState({ category, service: 'all' }, '', '/gallery');
+      return;
+    }
+    const params = new URLSearchParams({ category });
+    if (service !== 'all') params.set('service', service);
+    window.history.pushState({ category, service }, '', `/gallery?${params.toString()}`);
+  };
+
   const handleSelectCategory = (nextKey: ProjectFilterKey) => {
-    if (nextKey === activeCategory) return;
+    if (nextKey === activeCategory && activeService === 'all') return;
     setLightboxIndex(null);
     setActiveCategory(nextKey);
+    setActiveService('all');
     setVisibleCount(BATCH_SIZE);
-
-    if (typeof window !== 'undefined') {
-      const nextUrl = nextKey === 'all' ? '/gallery' : `/gallery?category=${encodeURIComponent(nextKey)}`;
-      window.history.pushState({ category: nextKey }, '', nextUrl);
-    }
+    updateUrl(nextKey, 'all');
 
     trackFalconEvent('gallery_category_select', {
       category: nextKey,
+    });
+  };
+
+  const handleSelectService = (nextService: ProjectServiceFilterKey) => {
+    if (nextService === activeService) return;
+    setLightboxIndex(null);
+    setActiveService(nextService);
+    setVisibleCount(BATCH_SIZE);
+    updateUrl(activeCategory, nextService);
+
+    trackFalconEvent('gallery_service_select', {
+      category: activeCategory,
+      service: nextService,
     });
   };
 
@@ -235,6 +295,7 @@ export default function OurProjectsPage({ seoNode }: { seoNode?: React.ReactNode
     setLightboxIndex(index);
     trackFalconEvent('gallery_photo_open', {
       category: activeCategory,
+      service: activeService,
       photo_id: filteredPhotos[index]?.id ?? '',
       position: String(index + 1),
     });
@@ -255,14 +316,22 @@ export default function OurProjectsPage({ seoNode }: { seoNode?: React.ReactNode
     setVisibleCount(nextCount);
     trackFalconEvent('gallery_load_more', {
       category: activeCategory,
+      service: activeService,
       visible_count: String(nextCount),
       total_count: String(filteredPhotos.length),
     });
   };
 
   const closingEstimateUrl = activeCategoryMeta.estimateCategory
-    ? estimateHref({ category: activeCategoryMeta.estimateCategory })
+    ? estimateHref({
+        category: activeCategoryMeta.estimateCategory,
+        service: activeServiceMeta?.estimateService,
+      })
     : '/#estimate';
+
+  const activeScopeLabel = activeServiceMeta
+    ? `${activeCategoryMeta.label} — ${activeServiceMeta.label}`
+    : activeCategoryMeta.label;
 
   return (
     <div className="min-h-screen bg-white text-[#161719]">
@@ -305,7 +374,7 @@ export default function OurProjectsPage({ seoNode }: { seoNode?: React.ReactNode
           </div>
         </section>
 
-        {/* 02 & 03 — CATEGORY FILTERS & UNIFORM PHOTO GRID */}
+        {/* 02 & 03 — DIVISION & SERVICE FILTERS + UNIFORM PHOTO GRID */}
         <section aria-label="Project photo gallery" className="bg-white py-8 md:py-12">
           <div className="container-wide">
             <div
@@ -316,6 +385,7 @@ export default function OurProjectsPage({ seoNode }: { seoNode?: React.ReactNode
               {projectCategories.map((category) => {
                 const isActive = activeCategory === category.key;
                 const isAll = category.key === 'all';
+                const count = getCategoryPhotoCount(category.key);
                 return (
                   <button
                     key={category.key}
@@ -333,17 +403,77 @@ export default function OurProjectsPage({ seoNode }: { seoNode?: React.ReactNode
                   >
                     <CategoryIcon categoryKey={category.key} active={isActive} />
                     <span className="leading-snug">{category.label}</span>
+                    <span
+                      className={cn(
+                        'rounded-full px-1.5 py-0.5 text-[11px] font-medium tabular-nums',
+                        isActive ? 'bg-[#161719]/15 text-[#161719]' : 'bg-black/5 text-[#4B5563]',
+                      )}
+                    >
+                      {count}
+                    </span>
                   </button>
                 );
               })}
             </div>
+
+            {/* Service sub-filters when a specific division is selected */}
+            {divisionServices.length > 0 && activeCategory !== 'all' && (
+              <div
+                role="group"
+                aria-label={`Filter ${activeCategoryMeta.label} by service`}
+                className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-[#E5E7EB] pt-3.5"
+                data-testid="gallery-service-subfilters"
+              >
+                <button
+                  type="button"
+                  aria-pressed={activeService === 'all'}
+                  onClick={() => handleSelectService('all')}
+                  data-testid="button-gallery-service-all"
+                  className={cn(
+                    'f-focus inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors',
+                    activeService === 'all'
+                      ? 'border-[#161719] bg-[#161719] text-white'
+                      : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[hsl(var(--primary))] hover:text-[#161719]',
+                  )}
+                >
+                  <span>All {activeCategoryMeta.label}</span>
+                  <span className={cn('text-[11px] tabular-nums', activeService === 'all' ? 'text-white/75' : 'text-[#6B7280]')}>
+                    ({getCategoryPhotoCount(activeCategory)})
+                  </span>
+                </button>
+                {divisionServices.map((service) => {
+                  const isActive = activeService === service.key;
+                  const count = getServicePhotoCount(activeCategory as ProjectDivisionKey, service.key);
+                  return (
+                    <button
+                      key={service.key}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => handleSelectService(service.key)}
+                      data-testid={`button-gallery-service-${service.key}`}
+                      className={cn(
+                        'f-focus inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors',
+                        isActive
+                          ? 'border-[#161719] bg-[#161719] text-white'
+                          : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[hsl(var(--primary))] hover:text-[#161719]',
+                      )}
+                    >
+                      <span>{service.label}</span>
+                      <span className={cn('text-[11px] tabular-nums', isActive ? 'text-white/75' : 'text-[#6B7280]')}>
+                        ({count})
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             <div className="mt-6 flex items-center justify-between text-xs text-[#4B5563] sm:text-sm">
               <p data-testid="text-gallery-category-count">
                 Showing <strong className="font-semibold text-[#161719]">{visiblePhotos.length}</strong> of{' '}
                 <strong className="font-semibold text-[#161719]">{filteredPhotos.length}</strong>{' '}
                 {filteredPhotos.length === 1 ? 'project photograph' : 'project photographs'}
-                {activeCategory !== 'all' ? ` in ${activeCategoryMeta.label}` : ''}
+                {activeCategory !== 'all' ? ` in ${activeScopeLabel}` : ''}
               </p>
             </div>
 
@@ -366,11 +496,19 @@ export default function OurProjectsPage({ seoNode }: { seoNode?: React.ReactNode
                         height={photo.height}
                         loading={index < 4 ? 'eager' : 'lazy'}
                         decoding="async"
-                        className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
+                        className="h-full w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
                       />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-200 group-hover:bg-black/30 group-hover:opacity-100 group-focus-visible:bg-black/30 group-focus-visible:opacity-100"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-black/70 via-black/25 to-transparent px-2.5 pb-2 pt-6 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                      >
+                        <span className="truncate text-[11px] font-medium text-white">
+                          {photo.serviceLabel}
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-200 group-hover:bg-black/20 group-hover:opacity-100 group-focus-visible:bg-black/20 group-focus-visible:opacity-100"
                       >
                         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#161719]/85 text-[hsl(var(--primary))]">
                           <Search size={18} />
@@ -399,7 +537,7 @@ export default function OurProjectsPage({ seoNode }: { seoNode?: React.ReactNode
                 data-testid="gallery-empty-state"
               >
                 <p className="text-base font-semibold text-[#161719]">
-                  No project photographs are currently available in {activeCategoryMeta.label}.
+                  No project photographs are currently available in {activeScopeLabel}.
                 </p>
                 <p className="mx-auto mt-2 max-w-md text-sm text-[#4B5563]">
                   Select All Projects to browse our complete portfolio, or contact Falcon Contracting Inc. to discuss

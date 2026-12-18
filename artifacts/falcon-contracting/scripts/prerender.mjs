@@ -45,7 +45,7 @@ try {
       .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${seo.title}" />`)
       .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${seo.description}" />`)
       .replace('<div id="root"></div>', `<div id="root">${markup}</div>`)
-      .replaceAll(/\/@fs\/.*?\/attached_assets\/([^"/?]+)/g, (_match, sourceFile) => {
+      .replaceAll(/\/@fs\/.*?\/attached_assets\/(?:[^"/?]+\/)*([^"/?]+)/g, (_match, sourceFile) => {
         const sourceStem = sourceFile.replace(/\.[^.]+$/, '');
         const builtFile = builtAssets.find((asset) => asset.startsWith(`${sourceStem}-`) || asset === sourceFile);
         return builtFile ? `/assets/${builtFile}` : sourceFile;
@@ -53,7 +53,7 @@ try {
 
     const resolveBuiltAsset = (rawPath) => {
       if (!rawPath) return null;
-      const match = rawPath.match(/\/@fs\/.*?\/attached_assets\/([^"/?]+)/) || rawPath.match(/\/([^/]+)$/);
+      const match = rawPath.match(/\/@fs\/.*?\/attached_assets\/(?:[^"/?]+\/)*([^"/?]+)/) || rawPath.match(/\/([^/]+)$/);
       if (!match) return null;
       const sourceFile = match[1];
       const sourceStem = sourceFile.replace(/\.[^.]+$/, '');

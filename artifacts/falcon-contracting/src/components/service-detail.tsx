@@ -337,11 +337,20 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
                       aria-label={`Photo ${photoIndex + 1} of ${photos.length}`}
                       aria-hidden={photoIndex !== index}
                     >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[hsl(var(--paper-grey))]">
+                      <div className="relative h-[280px] w-full overflow-hidden bg-[#F4F3EF] sm:h-[430px] md:h-[520px]">
+                        <img
+                          src={photo.src}
+                          alt=""
+                          aria-hidden="true"
+                          loading={photoIndex === 0 ? 'eager' : 'lazy'}
+                          decoding="async"
+                          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
+                        />
+                        <div className="pointer-events-none absolute inset-0 bg-[#F4F3EF]/55" aria-hidden="true" />
                         <button
                           type="button"
                           onClick={() => setLightboxIndex(photoIndex)}
-                          className="group relative flex h-full w-full items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[hsl(var(--primary))]"
+                          className="group relative z-[1] flex h-full w-full items-center justify-center p-2 sm:p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[hsl(var(--primary))]"
                           aria-label={`View full-screen photo: ${photo.caption}`}
                           tabIndex={photoIndex === index ? 0 : -1}
                         >
@@ -350,12 +359,12 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
                             alt={photo.alt}
                             width={photo.width}
                             height={photo.height}
-                            loading="lazy"
+                            loading={photoIndex === 0 ? 'eager' : 'lazy'}
                             decoding="async"
                             draggable={false}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                            className="max-h-full max-w-full h-auto w-auto object-contain shadow-[0_8px_28px_-12px_rgba(0,0,0,0.22)] transition-transform duration-500 group-hover:scale-[1.015]"
                           />
-                          <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 border border-white/25 bg-black/70 px-2.5 py-1.5 text-[11px] font-medium text-white/90 transition-colors group-hover:border-[hsl(var(--primary))] group-hover:text-[hsl(var(--primary))]">
+                          <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 border border-white/25 bg-black/70 px-2.5 py-1.5 text-[11px] font-medium text-white/90 transition-colors group-hover:border-[hsl(var(--primary))] group-hover:text-[hsl(var(--primary))]">
                             <Maximize2 size={13} aria-hidden="true" />
                             <span>Full screen</span>
                           </span>
