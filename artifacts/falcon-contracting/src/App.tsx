@@ -901,8 +901,13 @@ function Seo({ title, description, canonical: canonicalOverride, article = false
       url: `${siteOrigin}/`,
       telephone: phone,
       email,
-      logo: `${siteOrigin}/favicon.svg`,
+      logo: `${siteOrigin}/falcon-logo.png`,
       image: imageUrl,
+      sameAs: [
+        'https://www.instagram.com/falconcontractinginc/',
+        'https://www.facebook.com/p/Falcon-Contracting-Inc-100076181383221/',
+        'https://www.linkedin.com/in/falcon-contracting-inc-771855397/',
+      ],
       areaServed: ['Calgary', 'surrounding communities'],
     };
     

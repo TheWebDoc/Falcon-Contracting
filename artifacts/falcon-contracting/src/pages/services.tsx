@@ -52,7 +52,7 @@ export default function ServicesPage() {
             </nav>
             <div className="reveal mx-auto mt-10 max-w-4xl text-center">
               <Kicker>Our Services</Kicker>
-              <h1 className="mt-4 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-.025em] sm:mt-5 sm:text-5xl sm:leading-[1.06] lg:text-[3.4rem]">Complete Home Improvement &amp; Construction Services in Calgary</h1>
+              <h1 className="mt-4 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-.025em] sm:mt-5 sm:text-[2.35rem] sm:leading-[1.08] lg:text-[2.75rem]">Complete Home Improvement &amp; Construction Services in Calgary</h1>
               <p className="mx-auto mt-7 max-w-3xl text-[17px] leading-8 f-muted-dark">From transforming your home's interior to developing functional basements, building detached garages and creating beautiful outdoor spaces, Falcon Contracting delivers comprehensive residential construction and home improvement services across Calgary and surrounding communities.</p>
               <EstimateLink location="services_hero" className="f-btn f-btn-gold mt-9" testId="button-services-hero-estimate">Get a Free Estimate <ArrowRight size={15} /></EstimateLink>
             </div>

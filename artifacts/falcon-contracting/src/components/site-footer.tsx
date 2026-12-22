@@ -1,8 +1,39 @@
 import { Link } from 'wouter';
 import { Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import falconWordmark from '@assets/falcon-contracting-full-wordmark.webp';
-import { email, emailHref, phone, phoneHref, trackFalconEvent } from '@/lib/falcon';
+import { email, emailHref, phone, phoneHref, socialLinks, trackFalconEvent } from '@/lib/falcon';
 import { EstimateLink } from '@/components/falcon-ui';
+
+function SocialIcon({ kind }: { kind: (typeof socialLinks)[number]['key'] }) {
+  switch (kind) {
+    case 'instagram':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+        </svg>
+      );
+    case 'facebook':
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+        </svg>
+      );
+    case 'linkedin':
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+          <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z" />
+        </svg>
+      );
+    case 'google':
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+          <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z" />
+        </svg>
+      );
+  }
+}
 
 const serviceLinks = [
   { href: '/services/home-renovations', label: 'Home Renovations' },
@@ -36,7 +67,23 @@ export function SiteFooter() {
             <li className="flex items-center gap-2"><ShieldCheck size={15} className="text-[hsl(var(--primary))]" aria-hidden="true" />Licensed &amp; Fully Insured</li>
             <li className="flex items-center gap-2"><ShieldCheck size={15} className="text-[hsl(var(--primary))]" aria-hidden="true" />3-Year Workmanship Warranty</li>
           </ul>
-          {/* Instagram, Facebook and Google Business Profile links intentionally omitted until verified URLs are supplied. */}
+          <div className="mt-6 flex items-center gap-2.5" aria-label="Falcon Contracting Inc. social media">
+            {socialLinks.map((social) => (
+              <a
+                key={social.key}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackFalconEvent('social_click', { platform: social.key, location: 'footer' })}
+                aria-label={`Falcon Contracting Inc. on ${social.label}`}
+                title={social.label}
+                data-testid={`link-footer-social-${social.key}`}
+                className="f-focus flex h-9 w-9 items-center justify-center border border-[hsl(0_0%_22%)] bg-[hsl(0_0%_9%)] text-[hsl(0_0%_80%)] transition-colors hover:border-[hsl(var(--primary))] hover:bg-[hsl(var(--primary))] hover:text-[hsl(0_0%_6%)]"
+              >
+                <SocialIcon kind={social.key} />
+              </a>
+            ))}
+          </div>
         </div>
         <div>
           <p className={heading}>Our Services</p>

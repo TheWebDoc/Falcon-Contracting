@@ -1,12 +1,12 @@
 export const homeFaqs = [
-  { question: 'What services does Falcon Contracting offer?', answer: 'We provide comprehensive residential construction and home improvement services, including home renovations, basement development, legal secondary suites, detached garage construction, garage finishing, landscaping and outdoor living projects.' },
+  { question: 'What services does Falcon Contracting Inc. offer?', answer: 'We provide comprehensive residential construction and home improvement services, including home renovations, basement development, legal secondary suites, detached garage construction, garage finishing, landscaping and outdoor living projects.' },
   { question: 'Do you offer free estimates?', answer: 'Yes. We offer free project estimates. Contact us to discuss your requirements, and our team will arrange the appropriate next steps to assess your project and prepare an estimate.' },
   { question: 'Are you licensed and insured?', answer: 'Yes. Falcon Contracting Inc. is a licensed and insured general contracting company based in Calgary, Alberta.' },
   { question: 'Do you provide a warranty on your work?', answer: 'Yes. We provide a 3-year workmanship warranty, subject to the applicable warranty terms outlined in your construction agreement.' },
   { question: 'Do you handle building permits and inspections?', answer: 'Yes. Where required and included in the agreed scope of work, we coordinate permit applications and inspections throughout the construction process.' },
   { question: 'How much will my project cost?', answer: 'Project costs depend on the size, complexity, materials, existing site conditions and scope of work. We prepare detailed, project-specific estimates to help you understand the costs before construction begins.' },
   { question: 'How long will my project take?', answer: 'Construction timelines vary depending on the scope, material availability, permit requirements and site conditions. We establish an anticipated project schedule during the planning stage and communicate any necessary adjustments.' },
-  { question: 'What areas do you serve?', answer: 'Falcon Contracting serves homeowners throughout Calgary and surrounding communities. Contact us to confirm service availability in your area.' },
+  { question: 'What areas do you serve?', answer: 'Falcon Contracting Inc. serves homeowners throughout Calgary and surrounding communities. Contact us to confirm service availability in your area.' },
   { question: 'How are changes to the original scope of work handled?', answer: 'Changes to the agreed scope of work are documented through change orders, with associated pricing and schedule adjustments communicated for approval before proceeding.' },
   { question: 'How do I get started with my project?', answer: 'Simply submit a free estimate request or call us at 587-435-7321. Our team will contact you within one business day to discuss your project and the next steps.' },
 ];

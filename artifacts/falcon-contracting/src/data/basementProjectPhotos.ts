@@ -2,6 +2,9 @@ import peymanLivingArea from '@assets/falcon-peyman-basement-living-area.webp';
 import peymanWetBar from '@assets/falcon-peyman-basement-wet-bar.webp';
 import peymanBathroom from '@assets/falcon-peyman-basement-bathroom.webp';
 import peymanFraming from '@assets/falcon-peyman-basement-framing.webp';
+import basementBarHero from '@assets/falcon-basement-finishing-bar-hero.webp';
+import basementMediaKitchen from '@assets/HP-06--20261123_175139_1797369197004.webp';
+import finishedLowerRoom from '@assets/falcon-house-finished-basement.webp';
 
 import bf01 from '@assets/basement-finishing-carousel/01--calgary-basement-finishing-2026-02-after-finished-open-space.webp';
 import bf02 from '@assets/basement-finishing-carousel/02--calgary-basement-finishing-2026-03-after-bathroom-overview.webp';
@@ -156,8 +159,28 @@ export const basementRenovationsCarouselPhotos = [
 export const basementFinishingCarouselPhotos = [
   {
     src: bf01, width: 1600, height: 901,
-    alt: 'Finished open-concept Calgary basement living area by Falcon Contracting with plank flooring and recessed lighting.',
+    alt: 'Finished open-concept Calgary basement living area by Falcon Contracting Inc. with plank flooring and recessed lighting.',
     caption: 'After — Finished open-concept basement living area with continuous plank flooring and recessed lighting.',
+  },
+  {
+    src: peymanLivingArea, width: 1600, height: 1600,
+    alt: 'Finished Calgary basement living area with seating, built-in cabinetry, wet bar, recessed lights and a linear fireplace.',
+    caption: 'After — Finished basement recreation room featuring built-in storage, a linear fireplace, recessed lighting and a custom wet bar.',
+  },
+  {
+    src: basementMediaKitchen, width: 1600, height: 1200,
+    alt: 'Completed Calgary basement development with plank flooring, recessed lighting, floating media console and basement kitchen.',
+    caption: 'After — Modern finished basement combining an open entertainment area, floating media console and full lower-level kitchenette.',
+  },
+  {
+    src: basementBarHero, width: 2000, height: 924,
+    alt: 'Finished Calgary basement recreation space with custom wood bar, cabinetry and warm pendant lighting.',
+    caption: 'After — Custom wood basement bar with stone-accent cabinetry, bar seating and warm pendant lighting.',
+  },
+  {
+    src: peymanWetBar, width: 1600, height: 1600,
+    alt: 'Custom basement wet bar with dark cabinetry, light countertop, textured backsplash, sink and beverage fridge.',
+    caption: 'After — Custom basement wet bar with dark cabinetry, textured backsplash, undermount sink and integrated beverage fridge.',
   },
   {
     src: bf02, width: 1600, height: 901,
@@ -173,6 +196,16 @@ export const basementFinishingCarouselPhotos = [
     src: bf04, width: 1600, height: 901,
     alt: 'Finished Calgary basement bathroom vanity, countertop and lighting installation.',
     caption: 'After — Custom basement bathroom vanity with crisp countertop, mirror and lighting.',
+  },
+  {
+    src: peymanBathroom, width: 1600, height: 1600,
+    alt: 'Finished Calgary basement bathroom with floating dark vanity, glass vessel sink, illuminated mirror and curved glass shower.',
+    caption: 'After — Basement bathroom featuring a floating vanity, glass vessel sink, backlit oval mirror and curved glass shower enclosure.',
+  },
+  {
+    src: finishedLowerRoom, width: 1800, height: 1352,
+    alt: 'Finished lower-level bedroom and living room with wood-look flooring, neutral walls and closet doors.',
+    caption: 'After — Finished lower-level room with wood-look flooring, neutral walls, white closet doors and clean ceiling bulkhead detailing.',
   },
   {
     src: bf05, width: 901, height: 1600,
@@ -193,6 +226,11 @@ export const basementFinishingCarouselPhotos = [
     src: bf08, width: 1600, height: 901,
     alt: 'Interior partition wall framing during Calgary basement finishing project.',
     caption: 'During — Interior partition wall framing defining the living area, bedroom and utility rooms.',
+  },
+  {
+    src: peymanFraming, width: 1600, height: 1600,
+    alt: 'Basement framing stage showing wood partition walls, framed openings and exposed ceiling joists before drywall.',
+    caption: 'During — Partition wall framing and mechanical rough-ins prior to insulation, drywall and finishing.',
   },
   {
     src: bf09, width: 1600, height: 901,

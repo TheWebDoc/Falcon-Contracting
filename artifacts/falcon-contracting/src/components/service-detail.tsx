@@ -219,7 +219,7 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
           </nav>
 
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="font-display text-[1.65rem] font-bold leading-[1.12] tracking-tight text-white sm:text-5xl sm:leading-[1.1] lg:text-[3.4rem]">
+            <h1 className="font-display text-[1.65rem] font-bold leading-[1.12] tracking-tight text-white sm:text-[2.35rem] sm:leading-[1.1] lg:text-[2.75rem]">
               {data.hero.title}
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/90 sm:text-lg">

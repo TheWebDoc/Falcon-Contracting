@@ -4,6 +4,12 @@ export const email = 'info@falconcontractinginc.com';
 export const emailHref = `mailto:${email}`;
 /** Existing public Google review search used across the site. No Google Place ID is on file, so no direct "write a review" URL exists yet. */
 export const reviewSearchUrl = 'https://www.google.com/search?q=Falcon+Contracting+Inc.+Calgary+reviews';
+export const socialLinks = [
+  { key: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/falconcontractinginc/' },
+  { key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/p/Falcon-Contracting-Inc-100076181383221/' },
+  { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/falcon-contracting-inc-771855397/' },
+  { key: 'google', label: 'Google Business Profile', href: 'https://www.google.com/maps?cid=8278174168889957355' },
+] as const;
 export const ESTIMATE_HASH = '#estimate';
 
 type FalconEventDetails = Record<string, string | undefined>;

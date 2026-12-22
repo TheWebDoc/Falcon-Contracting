@@ -60,7 +60,7 @@ export default function AboutPage() {
                 <ol className="flex items-center gap-2"><li><Link href="/" className="f-focus hover:text-[hsl(var(--primary))]">Home</Link></li><li aria-hidden="true">/</li><li aria-current="page" className="text-[hsl(var(--primary))]">About Us</li></ol>
               </nav>
               <Kicker>About Falcon Contracting Inc.</Kicker>
-              <h1 className="mt-4 font-display text-[1.8rem] font-extrabold leading-[1.1] tracking-[-.025em] sm:mt-5 sm:text-5xl sm:leading-[1.04] lg:text-[3.6rem]">Built on Trust. <span className="text-[hsl(var(--primary))]">Driven by Quality.</span></h1>
+              <h1 className="mt-4 font-display text-[1.8rem] font-extrabold leading-[1.1] tracking-[-.025em] sm:mt-5 sm:text-[2.35rem] sm:leading-[1.08] lg:text-[2.75rem]">Built on Trust. <span className="text-[hsl(var(--primary))]">Driven by Quality.</span></h1>
               <p className="mt-7 max-w-xl text-[17px] leading-8 text-[hsl(var(--ink))]">Falcon Contracting Inc. is a locally owned Calgary general contracting and home improvement company committed to quality craftsmanship, integrity and exceptional customer service.</p>
               <p className="mt-4 max-w-xl text-[16px] leading-8 f-muted-dark">With expertise in home renovations, basement development, detached garages and outdoor living, we bring a professional, organized and personalized approach to every project.</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
