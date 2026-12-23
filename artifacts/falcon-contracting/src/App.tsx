@@ -1039,7 +1039,8 @@ function HtmlSitemap() {
 }
 
 
-function ServicePage({ slug }: { slug: string }) {
+function ServicePage({ slug: rawSlug }: { slug: string }) {
+  const slug = rawSlug.replace(/^\/+|\/+$/g, '');
   const templateC = templateCServices[slug];
   if (templateC) {
     return (
@@ -1295,7 +1296,8 @@ function Blog() {
 }
 
 function Article({ staticArticleBody }: { staticArticleBody?: string } = {}) {
-  const { slug } = useParams<{ slug: string }>();
+  const { slug: rawSlug } = useParams<{ slug: string }>();
+  const slug = (rawSlug || '').replace(/^\/+|\/+$/g, '');
   const post = posts.find((item) => item.slug === slug);
   const initialHtml = staticArticleBody ?? (slug ? authoredArticleBodies[slug] : null) ?? null;
   const [html, setHtml] = useState<string | null>(initialHtml);
@@ -1509,7 +1511,6 @@ function LegacyRedirect({ to }: { to: string }) {
 
 function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
   const [location] = useLocation();
-  const serviceSlug = location.replace('/services/', '');
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   }, [location]);
@@ -1569,7 +1570,7 @@ function Router({ staticArticleBody }: { staticArticleBody?: string } = {}) {
         <Route path="/portfolio/retaining-wall"><ServicePage slug="retaining-walls" /></Route>
         <Route path="/portfolio/accessory-residential-building"><ServicePage slug="accessory-residential-buildings" /></Route>
         <Route path="/portfolio/detached-garage-portfolio"><ServicePage slug="detached-garage-builds" /></Route>
-        <Route path="/services/:slug"><ServicePage slug={serviceSlug} /></Route>
+        <Route path="/services/:slug">{(params) => <ServicePage slug={params.slug} />}</Route>
         <Route path="/:slug"><Article staticArticleBody={staticArticleBody} /></Route>
         <Route component={NotFound} />
       </Switch>
