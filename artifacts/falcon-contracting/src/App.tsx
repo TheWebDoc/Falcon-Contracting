@@ -1,3 +1,4 @@
+import seoHubArticles from '@/data/seoHubArticles.json';
 import { useEffect, useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter, type BaseLocationHook } from 'wouter';
@@ -593,6 +594,7 @@ function getServiceProjectSlides(slug: string): ProjectSlide[] {
 }
 
 const authoredArticleBodies: Record<string, string> = {
+  ...Object.fromEntries(seoHubArticles.map((article) => [article.slug, article.body])),
   [averageBasementCostArticle.slug]: averageBasementCostArticleBody,
   [accessibleBasementArticle.slug]: accessibleBasementArticleBody,
   [basementFinishingArticle.slug]: basementFinishingArticleBody,
@@ -603,7 +605,7 @@ const authoredArticleBodies: Record<string, string> = {
   [calgaryBasementArticle.slug]: calgaryBasementArticleBody,
 };
 
-export const posts = [averageBasementCostArticle, accessibleBasementArticle, homeAdditionPlanningArticle, basementFinishingArticle, kitchenPlanningArticle, bathroomPlanningArticle, featuredArticle, calgaryBasementArticle, ...legacyPosts];
+export const posts = [...seoHubArticles, averageBasementCostArticle, accessibleBasementArticle, homeAdditionPlanningArticle, basementFinishingArticle, kitchenPlanningArticle, bathroomPlanningArticle, featuredArticle, calgaryBasementArticle, ...legacyPosts];
 
 export const pageMeta: Record<string, { title: string; description: string; canonical?: string }> = {
   '/': { title: 'Calgary Home Renovation Contractor | Falcon Contracting', description: 'Falcon Contracting helps Calgary-area homeowners plan home renovations, kitchens, bathrooms, basements, additions, suites and structural changes.', canonical: 'https://falconcontractinginc.com/' },
