@@ -4,3 +4,4 @@
 - [Third-party review embeds](third-party-review-embeds.md) — Isolate Elfsight from the host page rather than disabling runtime error reporting.
 - [Project photo selection](project-photo-selection.md) — For project photo archives, curate relevant views, avoid duplicates, and add selected images to the matching service pages and gallery.
 - [Website revision scope](website-revision-scope.md) — Reorganize the existing site without changing its vibe; lightening it is the user's suggestion, not a confirmed client request.
+- [Ignored attached_assets](ignored-attached-assets.md) — System gitignore hides new images; force-add them or Netlify builds fail.
